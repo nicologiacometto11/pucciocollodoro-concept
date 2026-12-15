@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Puccio Collodoro Architetti — Concept 7 · Isola</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..700&family=Newsreader:ital,opsz,wght@0,6..72,300..500;1,6..72,300..400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --sea:#0F3D45;      /* il mare delle carte nautiche */
+  --sea-2:#15505A;
+  --tufo:#E9DDC6;     /* pietra di tufo */
+  --tufo-2:#DCCBAA;
+  --street:#CDB68C;
+  --ink:#13262A;
+  --sulfur:#E9C646;   /* giallo zolfo siciliano */
+  --muted:#5E6B66;
+  --disp:"Bricolage Grotesque",system-ui,sans-serif;
+  --serif:"Newsreader",Georgia,serif;
+  --ease:cubic-bezier(.22,.7,.2,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--tufo);color:var(--ink);font-family:var(--serif);font-size:18px;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+img{display:block;max-width:100%}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--sulfur);outline-offset:3px}
+
+/* ================= l'app mappa ================= */
+.app{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(380px,1fr);height:100vh;min-height:620px}
+.map{position:relative;background:var(--sea);overflow:hidden;color:var(--tufo)}
+.map svg{position:absolute;inset:0;width:100%;height:100%}
+.map .waves{position:absolute;inset:0;opacity:.5;background-image:repeating-linear-gradient(0deg,transparent 0 13px,rgba(233,221,198,.05) 13px 14px)}
+#island{transition:opacity .7s ease}
+#coast{fill:var(--tufo);stroke:var(--tufo);stroke-width:1;stroke-linejoin:round}
+.grat line{stroke:rgba(233,221,198,.16);stroke-width:.6;stroke-dasharray:2 4}
+.grat text{fill:rgba(233,221,198,.5);font-family:var(--disp);font-size:7px}
+.city{cursor:pointer}
+.city circle.dot{fill:var(--sulfur);stroke:var(--ink);stroke-width:1.2;transition:r .4s var(--ease)}
+.city circle.halo{fill:none;stroke:var(--sulfur);stroke-width:.8;opacity:.0;animation:halo 2.6s ease-out infinite}
+.city text{font-family:var(--disp);fill:var(--ink);font-weight:600;font-size:11px;paint-order:stroke;stroke:var(--tufo);stroke-width:3px;stroke-linejoin:round}
+.city text.n{font-size:8px;font-weight:500;fill:var(--muted)}
+.city:hover circle.dot,.city:focus circle.dot{r:7}
+@keyframes halo{0%{r:5;opacity:.9}100%{r:22;opacity:0}}
+
+.citymap{opacity:0;pointer-events:none;transition:opacity .7s ease .15s}
+.citymap.on{opacity:1;pointer-events:auto}
+.citymap .land{fill:var(--tufo)}
+.citymap .sea{fill:var(--sea)}
+.citymap .st{fill:none;stroke:var(--street);stroke-width:9;stroke-linecap:round;stroke-linejoin:round}
+.citymap .st.s{stroke-width:5}
+.citymap .wall{fill:none;stroke:var(--muted);stroke-width:1.2;stroke-dasharray:5 5;opacity:.6}
+.citymap .lbl{font-family:var(--serif);font-style:italic;font-size:13px;fill:#7B6A4C}
+.citymap .lbl.sea-l{fill:rgba(233,221,198,.6);font-size:16px}
+.citymap .lbl.big{font-size:15px;fill:#6A5A3F}
+.pin{cursor:pointer}
+.pin circle{fill:var(--sulfur);stroke:var(--ink);stroke-width:2;transition:r .35s var(--ease)}
+.pin text{font-family:var(--disp);font-size:13px;font-weight:600;fill:var(--ink);opacity:0;transition:opacity .3s;paint-order:stroke;stroke:var(--tufo);stroke-width:4px}
+.pin.hot circle{r:13}
+.pin.hot text{opacity:1}
+.office rect{fill:var(--ink)}
+.office text{font-family:var(--disp);font-size:11px;font-weight:600;fill:var(--ink)}
+
+.map-head{position:absolute;z-index:3;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:22px clamp(18px,3vw,40px)}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none;font-family:var(--disp);font-weight:600;font-size:15px;color:var(--tufo)}
+.logo i{width:32px;height:32px;border-radius:50%;border:1.5px solid currentColor;display:grid;place-items:center;font-style:italic;font-family:var(--serif);font-size:19px}
+.back{white-space:nowrap;background:var(--tufo);color:var(--ink);border:0;border-radius:999px;padding:8px 16px;font-family:var(--disp);font-size:14px;font-weight:500;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .4s}
+.back.on{opacity:1;pointer-events:auto}
+.map-title{position:absolute;z-index:2;left:clamp(18px,3vw,40px);bottom:clamp(20px,4vh,44px);pointer-events:none;max-width:80%}
+.map-title h1,.map-title h2{font-family:var(--disp);font-weight:300;font-size:clamp(36px,4.4vw,72px);line-height:.98;letter-spacing:-.03em;color:var(--tufo)}
+.map-title h1 b,.map-title h2 b{font-weight:300}
+.map-title p{font-family:var(--serif);font-style:italic;font-size:16px;color:rgba(233,221,198,.75);margin-top:12px}
+.map-title .swap{transition:opacity .5s}
+.map.incity .logo{color:var(--ink)}
+.map.incity .map-title{background:var(--tufo);padding:16px 22px 14px;border-radius:3px;box-shadow:0 18px 40px -20px rgba(19,38,42,.5)}
+.map.incity .map-title h2{color:var(--ink)}
+.map.incity .map-title p{color:var(--muted)}
+.map.incity .note{color:var(--muted)}
+.note{position:absolute;z-index:2;right:clamp(18px,3vw,40px);bottom:clamp(20px,4vh,44px);font-family:var(--disp);font-size:12px;color:rgba(233,221,198,.5)}
+
+/* pannello */
+.panel{min-width:0;display:flex;flex-direction:column;overflow:auto;background:var(--tufo);border-left:1px solid var(--tufo-2)}
+.panel nav{display:flex;justify-content:flex-end;gap:22px;padding:24px clamp(18px,3vw,40px) 0;font-family:var(--disp);font-size:14px}
+.panel nav a{text-decoration:none}
+.panel nav a:hover{text-decoration:underline;text-underline-offset:4px}
+.pbody{min-width:0;padding:clamp(24px,4vh,48px) clamp(18px,3vw,40px) 40px;flex:1;display:flex;flex-direction:column}
+.view{animation:viewIn .55s var(--ease)}
+@keyframes viewIn{from{opacity:0;transform:translateY(14px)}}
+.intro p{font-size:clamp(19px,1.5vw,22px);line-height:1.5;max-width:30ch}
+.intro p+p{font-size:16px;color:var(--muted);margin-top:16px;max-width:38ch}
+.cities{margin-top:36px;border-top:1px solid var(--ink)}
+.cities button{width:100%;display:grid;grid-template-columns:1fr auto;align-items:baseline;gap:16px;background:none;border:0;border-bottom:1px solid var(--tufo-2);padding:18px 0;cursor:pointer;text-align:left}
+.cities b{font-family:var(--disp);font-weight:400;font-size:clamp(30px,2.6vw,42px);letter-spacing:-.02em;line-height:1;transition:transform .4s var(--ease)}
+.cities span{font-family:var(--disp);font-size:14px;color:var(--muted)}
+.cities button:hover b,.cities button:focus-visible b{transform:translateX(10px)}
+.preview{position:relative;aspect-ratio:3/2;overflow:hidden;background:var(--tufo-2);border-radius:2px}
+.preview img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .45s}
+.preview figcaption{position:absolute;left:12px;bottom:12px;background:var(--tufo);font-family:var(--disp);font-size:13px;padding:4px 10px;border-radius:999px}
+/* progetti della città: card da sfogliare */
+.deck{position:relative;display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:22px calc(-1*clamp(18px,3vw,40px)) 0;padding:0 clamp(18px,3vw,40px);scroll-padding-inline:clamp(18px,3vw,40px);overscroll-behavior-x:contain}
+.deck::-webkit-scrollbar{display:none}
+.pcard{flex:0 0 84%;scroll-snap-align:start;background:none;border:0;padding:0;text-align:left;cursor:pointer}
+.pcard figure{aspect-ratio:4/3;overflow:hidden;background:var(--tufo-2);border-radius:2px}
+.pcard img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}
+.pcard:hover img,.pcard:focus-visible img{transform:scale(1.04)}
+.pcard b{display:block;font-family:var(--disp);font-weight:500;font-size:24px;letter-spacing:-.015em;line-height:1.1;margin-top:14px}
+.pcard small{display:block;font-style:italic;color:var(--muted);font-size:15px;margin-top:2px}
+.pcard span{font-family:var(--disp);font-size:14px;color:var(--muted)}
+.pcard.hot b{text-decoration:underline;text-decoration-color:var(--sulfur);text-decoration-thickness:4px;text-underline-offset:5px}
+.deck-nav{display:flex;justify-content:space-between;align-items:center;margin-top:22px;padding-top:14px;border-top:1px solid var(--ink);font-family:var(--disp);font-size:14px}
+.deck-nav div{display:flex;gap:10px}
+.deck-nav button{width:40px;height:40px;border-radius:50%;border:1px solid var(--ink);background:none;cursor:pointer;font-size:18px;line-height:1}
+.deck-nav button:hover:not(:disabled){background:var(--ink);color:var(--tufo)}
+.deck-nav button:disabled{opacity:.3;cursor:default}
+.detail h3{font-family:var(--disp);font-weight:400;font-size:clamp(38px,3.6vw,58px);line-height:.98;letter-spacing:-.03em;margin:22px 0 6px}
+.detail .where{font-style:italic;color:var(--muted)}
+.detail p.d{margin-top:18px;max-width:42ch}
+.facts{display:grid;grid-template-columns:auto 1fr;gap:6px 20px;margin-top:24px;padding-top:16px;border-top:1px solid var(--ink);font-size:16px}
+.facts dt{font-family:var(--disp);font-size:14px;color:var(--muted);padding-top:2px}
+.detail-nav{display:flex;justify-content:space-between;margin-top:auto;padding-top:28px;font-family:var(--disp);font-size:14px}
+.detail-nav button{background:none;border:0;cursor:pointer;padding:6px 0;border-bottom:1px solid currentColor}
+.linkbtn{background:none;border:0;cursor:pointer;font-family:var(--disp);font-size:14px;border-bottom:1px solid currentColor;padding:0 0 2px}
+.pbody .kicker{font-family:var(--disp);font-size:14px;color:var(--muted);margin-bottom:14px;display:flex;justify-content:space-between}
+
+/* ================= sezioni ================= */
+.wrap{padding-left:clamp(18px,4vw,56px);padding-right:clamp(18px,4vw,56px)}
+.studio{padding-top:clamp(90px,11vw,160px);padding-bottom:clamp(90px,11vw,160px);display:grid;grid-template-columns:1fr 1.25fr;gap:clamp(40px,6vw,96px)}
+.studio h2,.contact h2{font-family:var(--disp);font-weight:300;font-size:clamp(40px,5vw,80px);line-height:.98;letter-spacing:-.03em}
+.studio .txt p{margin-top:22px;max-width:42ch}
+.studio .txt p:first-of-type{font-size:clamp(20px,1.7vw,24px);line-height:1.45}
+.team{display:grid;grid-template-columns:1fr 1fr;gap:28px 20px}
+.face{position:relative;aspect-ratio:4/5;overflow:hidden;background:var(--sea)}
+.face img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.1);mix-blend-mode:luminosity;opacity:.9}
+.face::after{content:"";position:absolute;inset:0;background:var(--sea);mix-blend-mode:color;opacity:.55;transition:opacity .6s}
+.member:hover .face::after{opacity:0}
+.member:hover .face img{filter:none;mix-blend-mode:normal;opacity:1}
+.member h3{font-family:var(--disp);font-weight:500;font-size:20px;margin-top:12px;letter-spacing:-.01em}
+.member p{font-size:15px;color:var(--muted);font-style:italic;max-width:30ch;line-height:1.45}
+
+.band{background:var(--sea);color:var(--tufo);padding-top:clamp(70px,9vw,130px);padding-bottom:clamp(70px,9vw,130px);display:flex;justify-content:space-between;align-items:end;gap:32px;flex-wrap:wrap}
+.band strong{font-family:var(--disp);font-weight:700;font-size:clamp(54px,10vw,170px);line-height:.85;letter-spacing:-.045em;color:var(--sulfur)}
+.band p{max-width:36ch;font-size:17px}
+.band a{color:var(--sulfur)}
+
+.contact{padding-top:clamp(90px,11vw,160px);padding-bottom:50px}
+.contact-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(40px,6vw,96px);margin-top:50px}
+.big{display:block;font-family:var(--disp);font-weight:400;font-size:clamp(26px,3vw,46px);letter-spacing:-.02em;text-decoration:none;line-height:1.15}
+.big:hover{text-decoration:underline;text-decoration-color:var(--sulfur);text-decoration-thickness:5px;text-underline-offset:6px}
+.offices{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:44px;font-size:16px}
+.offices h4{font-family:var(--disp);font-weight:600;font-size:15px;margin-bottom:4px}
+.offices a{text-decoration:none}
+.offices a:hover{text-decoration:underline}
+form{display:grid;gap:20px;align-content:start}
+label{display:grid;gap:4px;font-family:var(--disp);font-size:14px;color:var(--muted)}
+input,select,textarea{font-family:var(--serif);font-size:18px;color:var(--ink);background:transparent;border:0;border-bottom:1.5px solid var(--ink);padding:8px 0;border-radius:0}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--sea-2);background:rgba(233,198,70,.12)}
+textarea{min-height:100px;resize:vertical}
+.send{justify-self:start;background:var(--ink);color:var(--tufo);border:0;border-radius:999px;padding:14px 28px;font-family:var(--disp);font-weight:500;font-size:16px;cursor:pointer;transition:background .3s,color .3s}
+.send:hover{background:var(--sulfur);color:var(--ink)}
+.ok{font-style:italic;min-height:1.6em;color:var(--sea-2)}
+footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;margin-top:90px;padding-top:20px;border-top:1px solid var(--ink);font-family:var(--disp);font-size:13px;color:var(--muted)}
+footer a{text-decoration:none}
+
+@media (max-width:900px){
+  .app{grid-template-columns:minmax(0,1fr);height:auto}
+  .map{height:auto;aspect-ratio:1/1.12;min-height:0}
+  .logo span{display:none}
+  .map-title{left:14px;bottom:14px}
+  .map.incity .map-title{padding:10px 14px 8px}
+  .map-title h1,.map-title h2{font-size:clamp(28px,8vw,40px)!important}
+  .map-title p{font-size:14px;margin-top:6px}
+  .panel{border-left:0;overflow:visible}
+  .panel nav{justify-content:flex-start}
+  .city text{font-size:14px}
+  .city text.n{font-size:10.5px}
+  .map-title h1,.map-title h2{font-size:clamp(34px,10vw,56px)}
+  .note{display:none}
+  .studio,.contact-grid{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+
+<section class="app" aria-label="Mappa dei progetti">
+  <div class="map" id="map">
+    <div class="waves" aria-hidden="true"></div>
+
+    <!-- isola -->
+    <svg id="island" viewBox="-20 -40 660 500" preserveAspectRatio="xMidYMid meet" aria-label="Mappa della Sicilia con le città dei progetti">
+      <g class="grat" id="grat"></g>
+      <path id="coast"/>
+      <g id="cities"></g>
+    </svg>
+
+    <!-- Palermo, schema del centro -->
+    <svg class="citymap" id="map-palermo" viewBox="0 0 600 600" preserveAspectRatio="xMidYMid slice" aria-label="Mappa schematica del centro di Palermo">
+      <rect class="land" width="600" height="600"/>
+      <path class="sea" d="M528 0 L600 0 L600 600 L572 600 C552 520 530 430 512 360 C504 328 497 310 488 300 L466 294 L458 278 L482 268 C494 228 502 160 508 100 C514 58 520 28 528 0Z"/>
+      <path class="wall" d="M150 222 L472 204 L490 318 L476 478 L176 488 Z"/>
+      <path class="st s" d="M300 318 L292 470 M300 318 L220 250 M372 300 L470 220"/>
+      <path class="st" d="M300 170 L304 540"/>
+      <path class="st" d="M300 170 L292 110 L266 -10"/>
+      <path class="st" d="M96 336 L300 318 L480 300"/>
+      <path class="st" d="M376 540 L362 150"/>
+      <text class="lbl big" x="70" y="364">Corso Vittorio Emanuele</text>
+      <text class="lbl" x="310" y="560" transform="rotate(-90 310 560)" dx="0">Via Maqueda</text>
+      <text class="lbl" x="384" y="560" transform="rotate(-90 384 560)">Via Roma</text>
+      <text class="lbl big" x="238" y="22">Via Libertà</text>
+      <text class="lbl" x="316" y="166">Politeama</text>
+      <text class="lbl" x="252" y="304">Quattro Canti</text>
+      <text class="lbl" x="196" y="206">Mercato del Capo</text>
+      <text class="lbl" x="372" y="246">Vucciria</text>
+      <text class="lbl" x="404" y="268">La Cala</text>
+      <text class="lbl" x="402" y="532">Stazione</text>
+      <text class="lbl sea-l" x="532" y="200" transform="rotate(80 532 200)">Golfo di Palermo</text>
+      <g class="office" id="office-pa" transform="translate(256 118)"><rect x="-6" y="-6" width="12" height="12"/><text x="-12" y="4" text-anchor="end">Lo studio</text></g>
+      <g id="pins-palermo"></g>
+    </svg>
+
+    <!-- Gela, schema -->
+    <svg class="citymap" id="map-gela" viewBox="0 0 600 600" preserveAspectRatio="xMidYMid slice" aria-label="Mappa schematica di Gela">
+      <rect class="land" width="600" height="600"/>
+      <path class="sea" d="M0 472 C120 456 250 470 380 462 C470 456 540 440 600 428 L600 600 L0 600Z"/>
+      <ellipse class="wall" cx="365" cy="335" rx="165" ry="78"/>
+      <path class="st" d="M150 346 L540 330"/>
+      <path class="st s" d="M230 455 C330 449 450 445 570 430"/>
+      <path class="st s" d="M300 336 L290 452 M430 332 L440 448 M150 346 L120 160"/>
+      <path class="wall" d="M70 420 L190 400" style="stroke-dasharray:2 3;stroke-width:5"/>
+      <text class="lbl big" x="300" y="318">Corso Vittorio Emanuele</text>
+      <text class="lbl" x="318" y="275">Centro storico</text>
+      <text class="lbl" x="330" y="440">Lungomare Federico II</text>
+      <text class="lbl" x="60" y="390">Mura di Capo Soprano</text>
+      <text class="lbl sea-l" x="230" y="540">Golfo di Gela</text>
+      <g id="pins-gela"></g>
+    </svg>
+
+    <div class="map-head">
+      <a class="logo" href="#"><i>&amp;</i><span>Puccio Collodoro Architetti</span></a>
+      <button class="back" id="back" type="button">Tutta la Sicilia</button>
+    </div>
+    <div class="map-title"><div class="swap" id="mapTitle" aria-live="polite"><h1>La Sicilia,<br><b>un progetto alla volta.</b></h1><p>Scegli una città per entrare.</p></div></div>
+    <div class="note" id="note">Mappa schematica: i punti indicano la zona, non l'indirizzo</div>
+  </div>
+
+  <aside class="panel">
+    <nav><a href="#studio">Studio</a><a href="#contatti">Contatti</a></nav>
+    <div class="pbody" id="pbody"></div>
+  </aside>
+</section>
+
+<section class="studio wrap" id="studio">
+  <div class="txt">
+    <h2>Lo studio</h2>
+    <p>Siamo uno studio siciliano, con sedi a Palermo e Gela. Lavoriamo su progetti di ogni dimensione, da un locale di meno di 20 m² a un centro commerciale di 7.700 m².</p>
+    <p>Gianluca Puccio e Andrea Collodoro fondano lo studio nel 2018 come luogo di ricerca e sperimentazione verso nuovi linguaggi espressivi. Progettiamo dalla piccola alla grande scala, dagli interni al paesaggio fino alla comunicazione visiva, monitorando con costanza il processo produttivo, con particolare attenzione ai materiali e ai dettagli.</p>
+  </div>
+  <div class="team">
+    <div class="member"><div class="face"><img loading="lazy" src="https://www.pucciocollodoro.it/wp-content/uploads/2020/05/gianluca-definitiva.jpg" alt="Gianluca Puccio"></div><h3>Gianluca Puccio</h3><p>Architetto e socio fondatore. Ha collaborato con studi di Valencia e Milano; si occupa di comunicazione e marketing dello studio.</p></div>
+    <div class="member"><div class="face"><img loading="lazy" src="https://www.pucciocollodoro.it/wp-content/uploads/2020/05/Andrea.jpg" alt="Andrea Collodoro"></div><h3>Andrea Collodoro</h3><p>Architetto e socio fondatore. Laureato a Firenze, è consulente tecnico condominiale e per aziende edili e immobiliari.</p></div>
+    <div class="member"><div class="face"><img loading="lazy" src="https://www.pucciocollodoro.it/wp-content/uploads/2021/03/Giandomenico-HD-1.jpg" alt="Giandomenico Cannistraro"></div><h3>Giandomenico Cannistraro</h3><p>Architetto. Progettazione architettonica e strutturale, interior design e grafica.</p></div>
+    <div class="member"><div class="face"><img loading="lazy" src="https://www.pucciocollodoro.it/wp-content/uploads/2022/04/Alessandra-Sito.jpg" alt="Alessandra Licari"></div><h3>Alessandra Licari</h3><p>Architetto. Laureata a Palermo, con un periodo di studi a Kassel.</p></div>
+  </div>
+</section>
+
+<section class="band wrap">
+  <strong>No boring<br>people.</strong>
+  <p>Cerchiamo persone curiose da portare in squadra. Invia un unico PDF (max 5 MB) con cover letter, CV e alcuni esempi dei tuoi lavori a <a href="mailto:job@pucciocollodoro.it">job@pucciocollodoro.it</a>.</p>
+</section>
+
+<section class="contact wrap" id="contatti">
+  <h2>Il prossimo punto<br>sulla mappa è il tuo.</h2>
+  <div class="contact-grid">
+    <div>
+      <a class="big" href="mailto:info@pucciocollodoro.it">info@pucciocollodoro.it</a>
+      <a class="big" href="tel:+393517848452">+39 351 784 8452</a>
+      <div class="offices">
+        <div><h4>Palermo</h4><a href="https://maps.google.com/?q=Via+XII+Gennaio+18+Palermo" target="_blank" rel="noopener">Via XII Gennaio 18<br>90141 Palermo</a></div>
+        <div><h4>Gela</h4><a href="https://maps.google.com/?q=Via+Mazara+del+Vallo+35+Gela" target="_blank" rel="noopener">Via Mazara del Vallo 35<br>93012 Gela (CL)</a></div>
+      </div>
+    </div>
+    <form id="form" novalidate>
+      <label>Nome e cognome<input name="nome" required autocomplete="name"></label>
+      <label>Email<input name="email" type="email" required autocomplete="email"></label>
+      <label>Dove si trova il tuo progetto<select name="citta"><option>Palermo e provincia</option><option>Gela e provincia</option><option>Altrove in Sicilia</option><option>Fuori dalla Sicilia</option></select></label>
+      <label>Raccontaci cosa vorresti fare<textarea name="msg"></textarea></label>
+      <button class="send" type="submit">Invia la richiesta</button>
+      <p class="ok" id="ok" aria-live="polite"></p>
+    </form>
+  </div>
+  <footer><span>© 2026 Puccio Collodoro Architetti</span><span><a href="https://www.instagram.com/pucciocollodoro/">Instagram</a> &nbsp; <a href="https://www.facebook.com/pucciocollodoro/">Facebook</a> &nbsp; <a href="https://www.pinterest.it/pucciocollodoroarch/">Pinterest</a> &nbsp; <a href="https://www.archilovers.com/teams/723946/pucciocollodoro-architetti.html">Archilovers</a></span></footer>
+</section>
+
+<script src="progetti.js"></script>
+<script>
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---------- dati ---------- */
+const CITIES={
+ palermo:{name:'Palermo',lonlat:[13.36,38.12],zoom:true,blurb:"Da via Libertà e dal Politeama al Mercato del Capo, alla Vucciria e alla Cala."},
+ gela:{name:'Gela',lonlat:[14.25,37.07],zoom:true,blurb:"Il centro storico, il lungomare Federico II e il golfo."},
+ carini:{name:'Carini',lonlat:[13.18,38.13],zoom:false,blurb:"Arcipelago: un ex edificio industriale di 7.700 m²."}
+};
+const P=PROGETTI.map(p=>({...p,city:p.c.toLowerCase()}));
+const byCity=c=>P.filter(p=>p.city===c).sort((a,b)=>b.y-a.y);
+
+/* ---------- isola ---------- */
+const COAST=[[12.43,37.80],[12.50,38.02],[12.60,38.07],[12.73,38.18],[12.80,38.10],[12.88,38.03],[13.00,38.05],[13.08,38.15],[13.18,38.17],[13.25,38.20],[13.30,38.22],[13.33,38.20],[13.36,38.18],[13.37,38.12],[13.47,38.09],[13.54,38.11],[13.65,38.00],[13.70,37.98],[14.02,38.04],[14.35,38.02],[14.75,38.16],[14.97,38.14],[15.05,38.15],[15.24,38.27],[15.38,38.23],[15.65,38.27],[15.56,38.19],[15.42,38.00],[15.29,37.85],[15.21,37.73],[15.09,37.50],[15.10,37.38],[15.22,37.23],[15.29,37.07],[15.14,36.91],[15.13,36.69],[14.85,36.72],[14.49,36.79],[14.43,36.89],[14.25,37.06],[13.94,37.10],[13.73,37.17],[13.52,37.29],[13.39,37.33],[13.08,37.50],[12.82,37.58],[12.59,37.65]];
+const pr=([lo,la])=>[(lo-12.2)*174.5,(38.42-la)*220];
+const coast=document.getElementById('coast');
+coast.setAttribute('d','M'+COAST.map(p=>pr(p).map(v=>v.toFixed(1)).join(' ')).join(' L')+'Z');
+// reticolo geografico
+const grat=document.getElementById('grat');let g='';
+[13,14,15].forEach(lo=>{const x=pr([lo,0])[0];g+=`<line x1="${x}" y1="0" x2="${x}" y2="400"/><text x="${x+3}" y="392">${lo}°E</text>`});
+[37,38].forEach(la=>{const y=pr([0,la])[1];g+=`<line x1="0" y1="${y}" x2="620" y2="${y}"/><text x="4" y="${y-3}">${la}°N</text>`});
+grat.innerHTML=g;
+// città
+const cg=document.getElementById('cities');
+Object.entries(CITIES).forEach(([k,c])=>{
+  const [x,y]=pr(c.lonlat),n=byCity(k).length,left=k==='carini';
+  const el=document.createElementNS('http://www.w3.org/2000/svg','g');el.setAttribute('class','city');el.setAttribute('tabindex','0');el.setAttribute('role','button');el.setAttribute('aria-label',`${c.name}, ${n} progetti`);
+  el.innerHTML=`<circle class="halo" cx="${x}" cy="${y}" r="5"/><circle class="dot" cx="${x}" cy="${y}" r="5"/>
+   <text x="${left?x-6:x+6}" y="${k==='gela'?y-20:y+18}" text-anchor="${left?'end':'start'}">${c.name}</text><text class="n" x="${left?x-6:x+6}" y="${k==='gela'?y-10:y+28}" text-anchor="${left?'end':'start'}">${n} ${n===1?'progetto':'progetti'}</text>`;
+  el.onclick=()=>openCity(k);el.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openCity(k)}};
+  cg.append(el);
+});
+// la costa si disegna all'apertura
+if(!reduce){const L=coast.getTotalLength();coast.style.cssText=`stroke-dasharray:${L};stroke-dashoffset:${L};fill-opacity:0;transition:stroke-dashoffset 2.6s cubic-bezier(.6,0,.2,1),fill-opacity 1s ease 2.2s`;
+  cg.style.cssText='opacity:0;transition:opacity .8s ease 2.6s';
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{coast.style.strokeDashoffset=0;coast.style.fillOpacity=1;cg.style.opacity=1}))}
+
+/* ---------- pin nelle città ---------- */
+['palermo','gela'].forEach(k=>{
+  const host=document.getElementById('pins-'+k);
+  byCity(k).filter(p=>p.xy).forEach(p=>{
+    const el=document.createElementNS('http://www.w3.org/2000/svg','g');el.setAttribute('class','pin');el.dataset.id=p.id;el.setAttribute('tabindex','0');el.setAttribute('role','button');el.setAttribute('aria-label',p.n);
+    const right=p.xy[0]<420;
+    el.innerHTML=`<circle cx="${p.xy[0]}" cy="${p.xy[1]}" r="8"/><text x="${p.xy[0]+(right?18:-18)}" y="${p.xy[1]+5}" text-anchor="${right?'start':'end'}">${p.n}</text>`;
+    el.onmouseenter=()=>hot(p.id);el.onfocus=()=>hot(p.id);
+    el.onclick=()=>openProject(p.id);el.onkeydown=e=>{if(e.key==='Enter'){openProject(p.id)}};
+    host.append(el);
+  });
+});
+
+/* ---------- zoom sull'isola (animazione del viewBox) ---------- */
+const island=document.getElementById('island');
+const FULL=[-20,-40,660,500];let vb=[...FULL],anim;
+function toVB(target,dur=1100,done){
+  cancelAnimationFrame(anim);if(reduce){vb=target;island.setAttribute('viewBox',vb.join(' '));done&&done();return}
+  const from=[...vb],t0=performance.now();
+  (function step(t){const k=Math.min((t-t0)/dur,1),e=k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2;
+    vb=from.map((v,i)=>v+(target[i]-v)*e);island.setAttribute('viewBox',vb.join(' '));
+    if(k<1)anim=requestAnimationFrame(step);else done&&done()})(t0);
+}
+
+/* ---------- pannello ---------- */
+const mapEl=document.getElementById('map'),pb=document.getElementById('pbody'),back=document.getElementById('back'),title=document.getElementById('mapTitle');
+let current=null,inProject=false;
+function setTitle(html){title.style.opacity=0;setTimeout(()=>{title.innerHTML=html;title.style.opacity=1},reduce?0:300)}
+function home(){
+  current=null;
+  pb.innerHTML=`<div class="view intro">
+    <p>Puccio Collodoro Architetti progetta case, locali e negozi in Sicilia dal 2018, tra Palermo e Gela.</p>
+    <p>Ogni progetto è un punto sulla mappa. Entra in una città per scoprire dove abbiamo lavorato.</p>
+    <div class="cities">${Object.entries(CITIES).map(([k,c])=>`<button data-c="${k}"><div><b>${c.name}</b><small style="display:block;font-style:italic;color:var(--muted);font-size:15px;margin-top:6px">${c.blurb}</small></div><span>${byCity(k).length}</span></button>`).join('')}</div>
+  </div>`;
+  pb.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>openCity(b.dataset.c));
+}
+function openCity(k){
+  const same=current===k;   // se torno da un progetto della stessa città la mappa non si rifà
+  current=k;inProject=false;const c=CITIES[k],list=byCity(k);
+  back.classList.add('on');back.textContent='Tutta la Sicilia';
+  if(!same){
+  document.querySelectorAll('.citymap').forEach(m=>m.classList.remove('on'));mapEl.classList.remove('incity');
+  if(c.zoom){const [x,y]=pr(c.lonlat);toVB([x-25,y-19,50,38],1200,()=>{island.style.opacity=0;document.getElementById('map-'+k).classList.add('on');mapEl.classList.add('incity')})}
+  else{mapEl.classList.remove('incity');island.style.opacity=1;const [x,y]=pr(c.lonlat);toVB([x-90,y-68,180,136],1000)}
+  setTitle(`<h2>${c.name}</h2><p>${list.length} ${list.length===1?'progetto':'progetti'}</p>`);
+  }
+  pb.innerHTML=`<div class="view">
+    <div class="kicker"><span>${c.name}</span><button class="linkbtn" id="toIsland">Tutta la Sicilia</button></div>
+    <div class="deck" id="deck">${list.map(p=>`<button class="pcard" data-id="${p.id}" aria-label="${p.n}, ${p.y}"><figure><img loading="lazy" src="${U+p.img}" alt=""></figure><b>${p.n}</b>${p.where?`<small>${p.where}</small>`:''}<span>${p.uso} · ${p.y}</span></button>`).join('')}</div>
+    <div class="deck-nav"><span id="deckN" aria-live="polite"></span><div><button type="button" id="dPrev" aria-label="Progetto precedente">←</button><button type="button" id="dNext" aria-label="Progetto successivo">→</button></div></div>
+  </div>`;
+  document.getElementById('toIsland').onclick=toIsland;
+  const deck=document.getElementById('deck'),cards=[...deck.children];
+  let shown=0;
+  const go=i=>deck.scrollTo({left:cards[i].offsetLeft-cards[0].offsetLeft,behavior:reduce?'auto':'smooth'});
+  cards.forEach((b,i)=>{b.onclick=()=>openProject(b.dataset.id);b.onmouseenter=()=>hot(b.dataset.id,true)});
+  // la card al centro dello scorrimento accende il suo punto sulla mappa
+  deck.addEventListener('scroll',()=>{const w=cards[1]?cards[1].offsetLeft-cards[0].offsetLeft:1,i=Math.min(cards.length-1,Math.max(0,Math.round(deck.scrollLeft/w)));if(i!==shown){shown=i;hot(cards[i].dataset.id,true)}},{passive:true});
+  document.getElementById('dPrev').onclick=()=>go(Math.max(0,shown-1));
+  document.getElementById('dNext').onclick=()=>go(Math.min(cards.length-1,shown+1));
+  deck.goTo=id=>{const i=cards.findIndex(c=>c.dataset.id===id);if(i>-1){shown=i;go(i)}};
+  hot(list[0].id);
+  if(innerWidth<900)document.getElementById('map').scrollIntoView({behavior:'smooth'});
+}
+function hot(id,fromDeck){
+  document.querySelectorAll('.pin').forEach(el=>el.classList.toggle('hot',el.dataset.id===id));
+  const cards=[...pb.querySelectorAll('.pcard')];if(!cards.length)return;
+  cards.forEach(b=>b.classList.toggle('hot',b.dataset.id===id));
+  const i=cards.findIndex(b=>b.dataset.id===id);
+  document.getElementById('deckN').textContent=`${i+1} di ${cards.length}`;
+  document.getElementById('dPrev').disabled=i===0;document.getElementById('dNext').disabled=i===cards.length-1;
+  if(!fromDeck)document.getElementById('deck').goTo(id);   // dal pin sulla mappa: porto la card in vista
+}
+function openProject(id){
+  const p=P.find(x=>x.id===id);if(current!==p.city)openCity(p.city);
+  inProject=true;back.textContent='← '+CITIES[p.city].name;
+  const list=byCity(p.city),i=list.indexOf(p);
+  hot(id);
+  pb.innerHTML=`<div class="view detail">
+    <div class="kicker"><button class="linkbtn" id="toCity">Tutti i progetti di ${CITIES[p.city].name}</button><span>${i+1} di ${list.length}</span></div>
+    <figure class="preview"><img src="${U+p.img}" alt="${p.n}"></figure>
+    <h3>${p.n}</h3><div class="where">${p.where?p.where+', ':''}${CITIES[p.city].name}</div>
+    <p class="d">${p.d}</p>
+    <dl class="facts">${[['Anno',p.y],['Tipologia',p.uso],['Superficie',p.m],['Fotografia',p.f]].filter(r=>r[1]).map(r=>`<dt>${r[0]}</dt><dd>${r[1]}</dd>`).join('')}</dl>
+    <div class="detail-nav"><button id="prev">Precedente</button><button id="next">Successivo</button></div>
+  </div>`;
+  document.getElementById('toCity').onclick=()=>openCity(p.city);
+  document.getElementById('prev').onclick=()=>openProject(list[(i-1+list.length)%list.length].id);
+  document.getElementById('next').onclick=()=>openProject(list[(i+1)%list.length].id);
+  pb.parentElement.scrollTop=0;
+}
+function toIsland(){
+  current=null;inProject=false;back.classList.remove('on');back.textContent='Tutta la Sicilia';mapEl.classList.remove('incity');
+  document.querySelectorAll('.citymap').forEach(m=>m.classList.remove('on'));
+  document.querySelectorAll('.pin').forEach(el=>el.classList.remove('hot'));
+  island.style.opacity=1;toVB(FULL,1100);
+  setTitle(`<h1>La Sicilia,<br><b>un progetto alla volta.</b></h1><p>Scegli una città per entrare.</p>`);
+  home();
+}
+// indietro di un livello: dal progetto alla città, dalla città all'isola
+const up=()=>{if(inProject)openCity(current);else if(current)toIsland()};
+back.onclick=up;
+addEventListener('keydown',e=>{if(e.key==='Escape')up()});
+home();
+
+/* form */
+document.getElementById('form').onsubmit=e=>{e.preventDefault();document.getElementById('ok').textContent=e.target.checkValidity()?'Richiesta registrata. È una versione dimostrativa: il modulo non invia nulla.':'Inserisci nome ed email per inviare la richiesta.'};
+</script>
+</body>
+</html>

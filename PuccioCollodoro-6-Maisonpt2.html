@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Puccio Collodoro Architetti — Concept 6 · Maison</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --velvet:#21171A;     /* velluto melanzana */
+  --velvet-2:#2C1F23;
+  --ivory:#EEE7DC;
+  --ivory-2:#E4DBCD;
+  --champagne:#C8AD80;
+  --stone:#9C8F86;
+  --serif:"Cormorant Garamond",Garamond,serif;
+  --sans:"Jost",system-ui,sans-serif;
+  --ease:cubic-bezier(.22,.61,.2,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--velvet);color:var(--ivory);font-family:var(--sans);font-weight:300;font-size:16px;line-height:1.7;letter-spacing:.01em;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0;z-index:100;pointer-events:none;opacity:.07;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E")}
+a{color:inherit}
+img{display:block;max-width:100%}
+:focus-visible{outline:1px solid var(--champagne);outline-offset:5px}
+.pad{padding-left:clamp(20px,5vw,80px);padding-right:clamp(20px,5vw,80px)}
+.serif{font-family:var(--serif);font-weight:300}
+.rule{width:56px;height:1px;background:var(--champagne);margin:0 auto}
+
+/* ---------- header: logo al centro ---------- */
+.top{position:fixed;z-index:50;inset:0 0 auto;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding-top:22px;padding-bottom:22px;transition:background .5s,padding .5s}
+.top.solid{background:rgba(33,23,26,.88);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);padding-top:14px;padding-bottom:14px}
+.top nav{display:flex;align-items:center;gap:30px;font-size:14px}
+.top nav a{text-decoration:none;color:var(--ivory);opacity:.8;transition:opacity .3s}
+.top nav a:hover{opacity:1}
+.top nav.r{justify-content:flex-end}
+.logo{font-family:var(--serif);font-size:24px;font-weight:400;text-decoration:none;letter-spacing:.02em;white-space:nowrap}
+.logo em{font-style:italic;color:var(--champagne);padding:0 .15em}
+.appt{border:1px solid rgba(200,173,128,.55);padding:8px 18px;border-radius:999px}
+.appt:hover{border-color:var(--champagne)}
+
+/* ---------- hero: la finestra ad arco ---------- */
+.hero{position:relative;height:100vh;min-height:640px;display:grid;place-items:center;overflow:hidden}
+.arch-wrap{position:relative;width:min(36vw,440px);height:min(70vh,660px);margin-top:40px}
+.arch-line{position:absolute;inset:-18px;border:1px solid rgba(200,173,128,.45);border-radius:999px 999px 0 0;border-bottom:0;opacity:0;animation:fade 1.6s var(--ease) 1.5s forwards}
+.arch{position:absolute;inset:0;overflow:hidden;border-radius:999px 999px 0 0;clip-path:inset(0 50% 0 50%);animation:openArch 1.8s var(--ease) .2s forwards;background:var(--velvet-2)}
+.arch img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.12);transition:opacity 2.2s ease,transform 9s linear}
+.arch img.on{opacity:1;transform:scale(1)}
+@keyframes openArch{to{clip-path:inset(0 0 0 0)}}
+@keyframes fade{to{opacity:1}}
+@keyframes up{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.hero h1{position:absolute;left:0;right:0;top:50%;transform:translateY(-30%);display:flex;justify-content:space-between;pointer-events:none}
+.hero h1 span{font-family:var(--serif);font-weight:300;font-size:clamp(52px,7vw,140px);line-height:1;letter-spacing:-.01em;opacity:0;animation:up 1.4s var(--ease) 1.1s forwards}
+.hero h1 span:last-child{animation-delay:1.25s}
+.hero-cap{position:absolute;bottom:34px;left:0;right:0;display:flex;justify-content:space-between;align-items:end;font-size:13px;color:var(--stone);opacity:0;animation:fade 1.4s ease 1.8s forwards}
+.hero-cap b{font-weight:400;color:var(--ivory)}
+#heroName{font-family:var(--serif);font-style:italic;font-size:20px;color:var(--ivory);transition:opacity .8s}
+
+/* ---------- manifesto ---------- */
+.manifesto{padding-top:clamp(110px,14vw,200px);padding-bottom:clamp(110px,14vw,200px);text-align:center}
+.manifesto p{font-family:var(--serif);font-weight:300;font-style:italic;font-size:clamp(28px,3.6vw,54px);line-height:1.25;max-width:24ch;margin:40px auto}
+.manifesto small{display:block;font-size:14px;color:var(--stone);max-width:46ch;margin:0 auto}
+
+/* ---------- stili condivisi delle schede ---------- */
+.sec-title{font-family:var(--serif);font-weight:300;font-size:clamp(44px,6vw,96px);line-height:1}
+.spec{margin-top:32px;border-top:1px solid rgba(200,173,128,.3)}
+.spec div{display:grid;grid-template-columns:110px 1fr;gap:16px;padding:11px 0;border-bottom:1px solid rgba(200,173,128,.18);font-size:14px}
+.spec dt{color:var(--stone)}
+
+/* ---------- collezione (sezione avorio) ---------- */
+.collection{background:var(--ivory);color:var(--velvet);padding-top:clamp(100px,12vw,170px);padding-bottom:clamp(100px,12vw,170px)}
+.col-head{display:flex;justify-content:space-between;align-items:end;gap:30px;flex-wrap:wrap;margin-bottom:60px}
+.col-head p{color:#675B54;max-width:40ch}
+.tabs{display:flex;gap:28px;flex-wrap:nowrap;overflow-x:auto;white-space:nowrap;font-size:15px;border-bottom:1px solid #D2C8B9;margin-bottom:56px}
+.tabs button{background:none;border:0;font:inherit;color:#675B54;cursor:pointer;padding:0 0 14px;position:relative}
+.tabs button sup{font-size:10px;margin-left:3px}
+.tabs button[aria-pressed="true"]{color:var(--velvet)}
+.tabs button[aria-pressed="true"]::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;background:var(--velvet)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:56px clamp(20px,3vw,48px)}
+.card{background:none;border:0;text-align:left;font:inherit;color:inherit;cursor:pointer}
+.card:nth-child(3n+2){transform:translateY(60px)}
+.card[hidden]{display:none}
+.card .frame{aspect-ratio:4/5;overflow:hidden;background:var(--ivory-2)}
+.card img{width:100%;height:100%;object-fit:cover;transition:transform 1.4s var(--ease),filter 1.4s var(--ease);filter:saturate(.92)}
+.card:hover img,.card:focus-visible img{transform:scale(1.045);filter:saturate(1)}
+.card h4{font-family:var(--serif);font-weight:400;font-size:30px;line-height:1.05;margin-top:18px}
+.card span{font-size:13px;color:#675B54}
+
+/* ---------- scheda progetto a tutto schermo ---------- */
+.sheet{position:fixed;inset:0;z-index:80;background:var(--velvet);display:grid;grid-template-columns:1.5fr 1fr;opacity:0;visibility:hidden;transition:opacity .6s var(--ease),visibility .6s}
+.sheet.open{opacity:1;visibility:visible}
+.sheet .img{position:relative;overflow:hidden}
+.sheet .img img{width:100%;height:100%;object-fit:cover;transform:scale(1.06);transition:transform 1.6s var(--ease)}
+.sheet.open .img img{transform:scale(1)}
+.sheet .info{padding:clamp(28px,4vw,64px);display:flex;flex-direction:column;overflow:auto}
+.sheet .where{font-size:13px;color:var(--champagne)}
+.sheet h3{font-family:var(--serif);font-weight:300;font-size:clamp(44px,4.6vw,78px);line-height:.95;margin:12px 0 26px}
+.sheet .info>p{color:#D6CEC2;max-width:40ch}
+.sheet .nav{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:40px;font-size:14px}
+.sheet .nav button,.x{background:none;border:0;color:var(--ivory);font:inherit;cursor:pointer;opacity:.8}
+.sheet .nav button:hover,.x:hover{opacity:1}
+.x{position:absolute;top:22px;right:26px;font-size:14px;border:1px solid rgba(200,173,128,.5);border-radius:999px;padding:7px 16px;z-index:2}
+.counter{font-family:var(--serif);font-size:20px;color:var(--stone)}
+
+/* ---------- metodo ---------- */
+.method{padding-top:clamp(110px,14vw,190px);padding-bottom:clamp(90px,10vw,150px)}
+.method .sec-title{text-align:center}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);margin-top:80px;border-top:1px solid rgba(200,173,128,.3)}
+.steps li{list-style:none;padding:36px 28px 10px 0}
+.steps li+li{padding-left:28px;border-left:1px solid rgba(200,173,128,.18)}
+.steps .n{font-family:var(--serif);font-style:italic;font-size:44px;color:var(--champagne);line-height:1}
+.steps h4{font-family:var(--serif);font-weight:400;font-size:28px;margin:16px 0 10px}
+.steps p{font-size:14px;color:#CFC6BA}
+
+/* ---------- maestranze ---------- */
+.craft{display:grid;grid-template-columns:1fr 1.3fr;gap:clamp(40px,6vw,100px);padding-top:clamp(70px,8vw,120px);padding-bottom:clamp(110px,13vw,180px)}
+.craft .lead{font-family:var(--serif);font-weight:300;font-size:clamp(32px,3.4vw,52px);line-height:1.12;max-width:16ch}
+.craft .lead+p{color:var(--stone);margin-top:22px;max-width:40ch}
+.makers{display:grid;grid-template-columns:1fr 1fr;column-gap:40px}
+.makers div{display:flex;justify-content:space-between;align-items:baseline;gap:16px;border-bottom:1px solid rgba(200,173,128,.18);padding:16px 0}
+.makers b{font-family:var(--serif);font-weight:400;font-size:22px}
+.makers span{font-size:13px;color:var(--stone);text-align:right}
+
+/* ---------- studio ---------- */
+.studio{background:var(--velvet-2);padding-top:clamp(100px,12vw,170px);padding-bottom:clamp(100px,12vw,170px)}
+.founders{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(16px,2.4vw,36px);margin-top:70px}
+.founders img{aspect-ratio:3/4;width:100%;object-fit:cover;filter:grayscale(1) sepia(.15) contrast(1.02);background:var(--velvet)}
+.founders h4{font-family:var(--serif);font-weight:400;font-size:24px;margin-top:16px;line-height:1.1}
+.founders p{font-size:13px;color:var(--stone)}
+.studio-txt{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,5vw,80px);align-items:end}
+.studio-txt p{color:#D6CEC2;max-width:46ch}
+
+/* ---------- incontro privato ---------- */
+.meet{padding-top:clamp(110px,14vw,190px);padding-bottom:60px;text-align:center}
+.meet .sec-title{max-width:14ch;margin:0 auto}
+.meet>p{color:var(--stone);margin:22px auto 0;max-width:46ch}
+form{max-width:760px;margin:70px auto 0;display:grid;grid-template-columns:1fr 1fr;gap:28px 36px;text-align:left}
+label{display:grid;gap:4px;font-size:13px;color:var(--stone)}
+input,select,textarea{font:inherit;font-size:17px;color:var(--ivory);background:transparent;border:0;border-bottom:1px solid rgba(200,173,128,.35);padding:10px 0;border-radius:0}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--champagne)}
+select option{color:var(--velvet)}
+textarea{resize:vertical;min-height:90px}
+.full{grid-column:1/-1}
+.where-meet{grid-column:1/-1;display:flex;gap:10px;flex-wrap:wrap;border:0}
+.where-meet legend{font-size:13px;color:var(--stone);margin-bottom:10px;width:100%}
+.where-meet label{display:block;cursor:pointer}
+.where-meet input{position:absolute;opacity:0}
+.where-meet span{display:block;border:1px solid rgba(200,173,128,.35);border-radius:999px;padding:9px 20px;color:var(--ivory);font-size:15px;transition:background .3s,color .3s}
+.where-meet input:checked+span{background:var(--champagne);color:var(--velvet);border-color:var(--champagne)}
+.where-meet input:focus-visible+span{outline:1px solid var(--champagne);outline-offset:4px}
+.send{grid-column:1/-1;justify-self:center;margin-top:16px;font:inherit;font-weight:400;font-size:15px;letter-spacing:.04em;background:var(--ivory);color:var(--velvet);border:0;border-radius:999px;padding:16px 40px;cursor:pointer;transition:background .4s}
+.send:hover{background:var(--champagne)}
+.ok{grid-column:1/-1;text-align:center;min-height:1.6em;color:var(--champagne);font-family:var(--serif);font-style:italic;font-size:20px}
+
+footer{padding-top:80px;padding-bottom:40px;border-top:1px solid rgba(200,173,128,.18);margin-top:80px}
+.foot{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:30px;font-size:14px}
+.foot h5{font-family:var(--serif);font-weight:400;font-size:20px;margin-bottom:8px;color:var(--ivory)}
+.foot a{text-decoration:none;color:#CFC6BA}
+.foot a:hover{color:var(--champagne)}
+.foot .logo{font-size:30px}
+.legal{display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;margin-top:60px;font-size:12px;color:var(--stone)}
+
+@media (max-width:900px){
+  .top{grid-template-columns:1fr auto}
+  .top nav.l{display:none}
+  .top nav.r a:not(.appt){display:none}
+  .logo{font-size:18px}
+  .appt{padding:6px 12px;font-size:13px}
+  .tabs{gap:22px}
+  #heroName{font-size:16px}
+  .arch-wrap{width:66vw;height:62vh}
+  .hero h1{transform:none;top:auto;bottom:110px;flex-direction:column;align-items:center}
+  .hero h1 span{font-size:clamp(46px,13vw,80px);text-shadow:0 2px 30px rgba(0,0,0,.45)}
+  .grid{grid-template-columns:1fr 1fr}
+  .card:nth-child(n){transform:none}
+  .card:nth-child(2n){transform:translateY(40px)}
+  .sheet{grid-template-columns:1fr;grid-template-rows:45vh 1fr}
+  .steps{grid-template-columns:1fr 1fr}
+  .steps li:nth-child(3){padding-left:0;border-left:0}
+  .craft,.studio-txt{grid-template-columns:1fr}
+  .makers{grid-template-columns:1fr}
+  .founders{grid-template-columns:1fr 1fr}
+  form{grid-template-columns:1fr}
+  .foot{grid-template-columns:1fr 1fr}
+  .foot>div{min-width:0}
+  .foot>div:first-child{grid-column:1/-1}
+  .foot .logo{font-size:26px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01s!important;animation-delay:0s!important;transition-duration:.01s!important}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+
+<header class="top pad" id="top">
+  <nav class="l"><a href="#opere">Opere</a><a href="#studio">Studio</a><a href="#metodo">Metodo</a></nav>
+  <a class="logo" href="#">Puccio<em>&amp;</em>Collodoro</a>
+  <nav class="r"><a class="appt" href="#incontro">Incontro privato</a></nav>
+</header>
+
+<section class="hero pad" aria-label="Puccio Collodoro Architetti">
+  <div class="arch-wrap">
+    <div class="arch-line" aria-hidden="true"></div>
+    <div class="arch" id="arch"></div>
+  </div>
+  <h1 class="pad"><span>Puccio</span><span>Collodoro</span></h1>
+  <div class="hero-cap pad">
+    <span><b>Architetti</b><br>Palermo e Gela, dal 2018</span>
+    <span id="heroName"></span>
+  </div>
+</section>
+
+<section class="manifesto pad">
+  <div class="rule"></div>
+  <p>Ogni dettaglio è disegnato. Ogni materiale è scelto a mano.</p>
+  <small>Progettiamo residenze, strutture ricettive, locali commerciali e boutique a Palermo e Gela, con particolare attenzione ai materiali e alla cura dei dettagli.</small>
+</section>
+
+<section class="collection pad" id="opere">
+  <div class="col-head">
+    <h2 class="sec-title">Le opere</h2>
+    <p>Una selezione dei nostri lavori dal 2020 a oggi. Apri un'opera per leggerne la scheda.</p>
+  </div>
+  <div class="tabs" id="tabs" role="group" aria-label="Filtra le opere"></div>
+  <div class="grid" id="grid"></div>
+</section>
+
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sTitle">
+  <button class="x" id="sClose">Chiudi</button>
+  <div class="img"><img id="sImg" alt=""></div>
+  <div class="info">
+    <div class="where" id="sWhere"></div>
+    <h3 id="sTitle"></h3>
+    <p id="sDesc"></p>
+    <dl class="spec" id="sSpec"></dl>
+    <div class="nav"><button id="sPrev">Opera precedente</button><span class="counter" id="sCount"></span><button id="sNext">Opera successiva</button></div>
+  </div>
+</div>
+
+<section class="method pad" id="metodo">
+  <h2 class="sec-title">Il metodo</h2>
+  <ol class="steps">
+    <li><div class="n">I</div><h4>Ascolto</h4><p>Un primo incontro e il sopralluogo. Capiamo come vivi o lavori, e cosa lo spazio può diventare.</p></li>
+    <li><div class="n">II</div><h4>Concept</h4><p>Idea, atmosfere e campioni dei materiali, da toccare con mano prima di decidere.</p></li>
+    <li><div class="n">III</div><h4>Progetto</h4><p>Disegni esecutivi, arredi su misura, luci e finiture definite fino al dettaglio.</p></li>
+    <li><div class="n">IV</div><h4>Cantiere</h4><p>Dirigiamo i lavori con imprese e artigiani di fiducia, seguendo la produzione fino alla consegna.</p></li>
+  </ol>
+</section>
+
+<section class="craft pad">
+  <div>
+    <p class="lead">La qualità si costruisce con le persone giuste.</p>
+    <p>Alcune delle imprese, degli artigiani e dei fotografi che hanno lavorato con noi nei progetti più recenti.</p>
+  </div>
+  <div class="makers">
+    <div><b>Tekno Edil</b><span>Impresa edile</span></div>
+    <div><b>Giotto Costruzioni</b><span>Impresa edile</span></div>
+    <div><b>Domus Design Store</b><span>Rivestimenti</span></div>
+    <div><b>Longho</b><span>Arredi</span></div>
+    <div><b>Cocolumo</b><span>Illuminazione</span></div>
+    <div><b>Laredo</b><span>Falegnameria</span></div>
+    <div><b>Inox Costruzioni</b><span>Scale</span></div>
+    <div><b>Federico Lo Verso</b><span>Vivaista</span></div>
+    <div><b>Benedetto Tarantino</b><span>Fotografia</span></div>
+    <div><b>Carlo Oriente</b><span>Fotografia</span></div>
+  </div>
+</section>
+
+<section class="studio pad" id="studio">
+  <div class="studio-txt">
+    <h2 class="sec-title">Lo studio</h2>
+    <p>Gianluca Puccio e Andrea Collodoro fondano lo studio nel 2018 come luogo di ricerca e sperimentazione verso nuovi linguaggi espressivi. Lo studio si occupa di progettazione architettonica in larga e piccola scala, dallo studio del paesaggio all'interior design fino alla comunicazione visiva.</p>
+  </div>
+  <div class="founders">
+    <div><img loading="lazy" src="https://www.pucciocollodoro.it/wp-content/uploads/2020/05/gianluca-definitiva.jpg" alt="Gianluca Puccio"><h4>Gianluca Puccio</h4><p>Architetto, socio fondatore</p></div>
+    <div><img loading="lazy" src="https://www.pucciocollodoro.it/wp-content/uploads/2020/05/Andrea.jpg" alt="Andrea Collodoro"><h4>Andrea Collodoro</h4><p>Architetto, socio fondatore</p></div>
+    <div><img loading="lazy" src="https://www.pucciocollodoro.it/wp-content/uploads/2021/03/Giandomenico-HD-1.jpg" alt="Giandomenico Cannistraro"><h4>Giandomenico Cannistraro</h4><p>Architetto</p></div>
+    <div><img loading="lazy" src="https://www.pucciocollodoro.it/wp-content/uploads/2022/04/Alessandra-Sito.jpg" alt="Alessandra Licari"><h4>Alessandra Licari</h4><p>Architetto</p></div>
+  </div>
+</section>
+
+<section class="meet pad" id="incontro">
+  <div class="rule" style="margin-bottom:40px"></div>
+  <h2 class="sec-title">Richiedi un incontro privato</h2>
+  <p>Raccontaci il tuo progetto: ti ricontatteremo per fissare un appuntamento.</p>
+  <form id="form" novalidate>
+    <label>Nome e cognome<input name="nome" required autocomplete="name"></label>
+    <label>Email<input name="email" type="email" required autocomplete="email"></label>
+    <label>Telefono<input name="tel" type="tel" autocomplete="tel"></label>
+    <label>Tipo di progetto<select name="tipo"><option>Residenza</option><option>Struttura ricettiva</option><option>Locale commerciale</option><option>Altro</option></select></label>
+    <fieldset class="where-meet">
+      <legend>Dove preferisci incontrarci</legend>
+      <label><input type="radio" name="dove" value="Palermo" checked><span>Studio di Palermo</span></label>
+      <label><input type="radio" name="dove" value="Gela"><span>Studio di Gela</span></label>
+      <label><input type="radio" name="dove" value="Video"><span>Videochiamata</span></label>
+    </fieldset>
+    <label class="full">Il tuo progetto<textarea name="msg" placeholder="Luogo, metri quadri, tempi, cosa desideri"></textarea></label>
+    <button class="send" type="submit">Richiedi l'incontro</button>
+    <p class="ok" id="ok" aria-live="polite"></p>
+  </form>
+
+  <footer>
+    <div class="foot" style="text-align:left">
+      <div><a class="logo" href="#">Puccio<em>&amp;</em>Collodoro</a></div>
+      <div><h5>Palermo</h5><a href="https://maps.google.com/?q=Via+XII+Gennaio+18+Palermo" target="_blank" rel="noopener">Via XII Gennaio 18<br>90141 Palermo</a></div>
+      <div><h5>Gela</h5><a href="https://maps.google.com/?q=Via+Mazara+del+Vallo+35+Gela" target="_blank" rel="noopener">Via Mazara del Vallo 35<br>93012 Gela (CL)</a></div>
+      <div><h5>Contatti</h5><a href="mailto:info@pucciocollodoro.it">info@pucciocollodoro.it</a><br><a href="tel:+393517848452">+39 351 784 8452</a></div>
+    </div>
+    <div class="legal"><span>© 2026 Puccio Collodoro Architetti</span><span><a href="https://www.instagram.com/pucciocollodoro/">Instagram</a> &nbsp; <a href="https://www.facebook.com/pucciocollodoro/">Facebook</a> &nbsp; <a href="https://www.archilovers.com/teams/723946/pucciocollodoro-architetti.html">Archilovers</a> &nbsp; <a href="mailto:job@pucciocollodoro.it">Lavora con noi</a></span></div>
+  </footer>
+</section>
+
+<script src="progetti.js"></script>
+<script>
+const P=PROGETTI;
+
+/* hero: dissolvenza lenta dentro l'arco */
+const heroSet=['mati','archi','m5','panto','melania'].map(id=>P.find(p=>p.id===id));
+const arch=document.getElementById('arch'),hn=document.getElementById('heroName');
+const heroImgs=heroSet.map(i=>{const im=document.createElement('img');im.src=U+i.img;im.alt='';arch.append(im);return im});
+let h=0;
+function showHero(){heroImgs.forEach((im,i)=>im.classList.toggle('on',i===h));hn.style.opacity=0;setTimeout(()=>{hn.textContent=heroSet[h].n+', '+heroSet[h].c;hn.style.opacity=1},500)}
+showHero();
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches)setInterval(()=>{h=(h+1)%heroImgs.length;showHero()},6000);
+
+/* opere, dalla più recente (l'elenco è già ordinato) */
+const types=['Tutte',...new Set(P.map(p=>p.t))];
+const grid=document.getElementById('grid'),tabs=document.getElementById('tabs');
+P.forEach((p,i)=>{const b=document.createElement('button');b.className='card';b.dataset.t=p.t;
+  b.innerHTML=`<div class="frame"><img loading="lazy" src="${U+p.img}" alt="${p.n}, ${p.c}"></div><h4>${p.n}</h4><span>${p.c}, ${p.y}</span>`;
+  b.onclick=()=>openSheet(i);grid.append(b)});
+types.forEach((t,i)=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-pressed',i===0);
+  b.innerHTML=t+'<sup>'+(i?P.filter(p=>p.t===t).length:P.length)+'</sup>';
+  b.onclick=()=>{tabs.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));grid.querySelectorAll('.card').forEach(c=>c.hidden=!(i===0||c.dataset.t===t))};tabs.append(b)});
+
+/* scheda */
+const sheet=document.getElementById('sheet');let cur=0,lastFocus=null;
+function fill(i){const p=P[i];cur=i;
+  document.getElementById('sImg').src=U+p.img;document.getElementById('sImg').alt=p.n;
+  document.getElementById('sWhere').textContent=p.c+', '+p.y;document.getElementById('sTitle').textContent=p.n;document.getElementById('sDesc').textContent=p.d;
+  document.getElementById('sSpec').innerHTML=[['Tipologia',p.t],['Superficie',p.m],['Materiali',p.mat],['Fotografia',p.f]].filter(r=>r[1]).map(r=>`<div><dt>${r[0]}</dt><dd>${r[1]}</dd></div>`).join('');
+  document.getElementById('sCount').textContent=`${i+1} di ${P.length}`}
+function openSheet(i){lastFocus=document.activeElement;fill(i);sheet.classList.add('open');document.body.style.overflow='hidden';setTimeout(()=>document.getElementById('sClose').focus(),50)}
+function closeSheet(){sheet.classList.remove('open');document.body.style.overflow='';lastFocus&&lastFocus.focus()}
+document.getElementById('sClose').onclick=closeSheet;
+document.getElementById('sPrev').onclick=()=>fill((cur-1+P.length)%P.length);
+document.getElementById('sNext').onclick=()=>fill((cur+1)%P.length);
+addEventListener('keydown',e=>{if(!sheet.classList.contains('open'))return;if(e.key==='Tab'){const q=[...sheet.querySelectorAll('button,a[href]')].filter(x=>x.offsetParent!==null);if(q.length){const a=q[0],z=q[q.length-1];if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}}}if(e.key==='Escape')closeSheet();if(e.key==='ArrowRight')fill((cur+1)%P.length);if(e.key==='ArrowLeft')fill((cur-1+P.length)%P.length)});
+
+/* header */
+const top_=document.getElementById('top');
+function onScroll(){top_.classList.toggle('solid',scrollY>innerHeight*.6)}
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+/* form */
+document.getElementById('form').onsubmit=e=>{e.preventDefault();const ok=document.getElementById('ok');
+  ok.textContent=e.target.checkValidity()?'Richiesta registrata. È una versione dimostrativa: il modulo non invia nulla.':'Inserisci nome ed email per richiedere l\'incontro.'};
+</script>
+</body>
+</html>
