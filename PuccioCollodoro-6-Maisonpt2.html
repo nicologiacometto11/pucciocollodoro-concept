@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Puccio Collodoro Architetti — Concept 6 · Maison</title>
+<title>Puccio Collodoro Architetti — Concept 4 · Maison</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
@@ -14,7 +14,7 @@
   --ivory:#EEE7DC;
   --ivory-2:#E4DBCD;
   --champagne:#C8AD80;
-  --stone:#9C8F86;
+  --stone:#B5A99F;
   --serif:"Cormorant Garamond",Garamond,serif;
   --sans:"Jost",system-ui,sans-serif;
   --ease:cubic-bezier(.22,.61,.2,1);
@@ -61,8 +61,14 @@ img{display:block;max-width:100%}
 #heroName{font-family:var(--serif);font-style:italic;font-size:20px;color:var(--ivory);transition:opacity .8s}
 
 /* ---------- manifesto ---------- */
-.manifesto{padding-top:clamp(110px,14vw,200px);padding-bottom:clamp(110px,14vw,200px);text-align:center}
-.manifesto p{font-family:var(--serif);font-weight:300;font-style:italic;font-size:clamp(28px,3.6vw,54px);line-height:1.25;max-width:24ch;margin:40px auto}
+.manifesto{padding-top:clamp(110px,12vw,180px);padding-bottom:clamp(110px,12vw,180px);text-align:center;display:grid;grid-template-columns:1fr minmax(0,1.7fr) 1fr;gap:clamp(24px,4vw,72px);align-items:center}
+/* due archi veri, dai loro progetti */
+.manifesto figure{margin:0}
+.manifesto figure:first-child{transform:translateY(-50px)}
+.manifesto figure:last-child{transform:translateY(50px)}
+.manifesto figure img{width:100%;aspect-ratio:3/5;object-fit:cover;border-radius:999px 999px 0 0}
+.manifesto figcaption{font-family:var(--serif);font-style:italic;font-size:17px;color:var(--stone);margin-top:12px}
+.manifesto p{font-family:var(--serif);font-weight:300;font-style:italic;font-size:clamp(28px,3.6vw,54px);line-height:1.25;max-width:24ch;margin:40px auto;text-wrap:balance}
 .manifesto small{display:block;font-size:14px;color:var(--stone);max-width:46ch;margin:0 auto}
 
 /* ---------- stili condivisi delle schede ---------- */
@@ -82,9 +88,15 @@ img{display:block;max-width:100%}
 .tabs button[aria-pressed="true"]::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;background:var(--velvet)}
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:56px clamp(20px,3vw,48px)}
 .card{background:none;border:0;text-align:left;font:inherit;color:inherit;cursor:pointer}
-.card:nth-child(3n+2){transform:translateY(60px)}
+.card.mid{transform:translateY(60px)}
+.card.wide{grid-column:1/-1;margin-bottom:10px}
+.card.wide:not(:first-child){margin-top:60px}
+.card.wide .frame{aspect-ratio:21/10}
+.card.wide h4{font-size:44px}
 .card[hidden]{display:none}
-.card .frame{aspect-ratio:4/5;overflow:hidden;background:var(--ivory-2)}
+.card .frame{aspect-ratio:4/5;overflow:hidden;background:var(--ivory-2);transition:border-radius .9s var(--ease)}
+/* al passaggio la cornice diventa l'arco dell'apertura */
+.card:not(.wide):hover .frame,.card:not(.wide):focus-visible .frame{border-radius:400px 400px 0 0}
 .card img{width:100%;height:100%;object-fit:cover;transition:transform 1.4s var(--ease),filter 1.4s var(--ease);filter:saturate(.92)}
 .card:hover img,.card:focus-visible img{transform:scale(1.045);filter:saturate(1)}
 .card h4{font-family:var(--serif);font-weight:400;font-size:30px;line-height:1.05;margin-top:18px}
@@ -93,9 +105,10 @@ img{display:block;max-width:100%}
 /* ---------- scheda progetto a tutto schermo ---------- */
 .sheet{position:fixed;inset:0;z-index:80;background:var(--velvet);display:grid;grid-template-columns:1.5fr 1fr;opacity:0;visibility:hidden;transition:opacity .6s var(--ease),visibility .6s}
 .sheet.open{opacity:1;visibility:visible}
-.sheet .img{position:relative;overflow:hidden}
-.sheet .img img{width:100%;height:100%;object-fit:cover;transform:scale(1.06);transition:transform 1.6s var(--ease)}
-.sheet.open .img img{transform:scale(1)}
+.sheet{grid-template-rows:minmax(0,1fr)}
+.sheet .img{overflow-y:auto;overscroll-behavior:contain;display:flex;flex-direction:column;gap:10px;scrollbar-width:thin;scrollbar-color:var(--champagne) transparent}
+.sheet .img img{flex:none;width:100%;height:auto;background:var(--velvet-2)}
+.sheet .img img:first-child{height:calc(100vh - 70px);object-fit:cover}
 .sheet .info{padding:clamp(28px,4vw,64px);display:flex;flex-direction:column;overflow:auto}
 .sheet .where{font-size:13px;color:var(--champagne)}
 .sheet h3{font-family:var(--serif);font-weight:300;font-size:clamp(44px,4.6vw,78px);line-height:.95;margin:12px 0 26px}
@@ -103,7 +116,7 @@ img{display:block;max-width:100%}
 .sheet .nav{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:40px;font-size:14px}
 .sheet .nav button,.x{background:none;border:0;color:var(--ivory);font:inherit;cursor:pointer;opacity:.8}
 .sheet .nav button:hover,.x:hover{opacity:1}
-.x{position:absolute;top:22px;right:26px;font-size:14px;border:1px solid rgba(200,173,128,.5);border-radius:999px;padding:7px 16px;z-index:2}
+.x{position:absolute;top:22px;right:26px;font-size:14px;border:1px solid rgba(200,173,128,.5);border-radius:999px;padding:7px 16px;z-index:2;background:var(--velvet);opacity:1}
 .counter{font-family:var(--serif);font-size:20px;color:var(--stone)}
 
 /* ---------- metodo ---------- */
@@ -173,12 +186,19 @@ footer{padding-top:80px;padding-bottom:40px;border-top:1px solid rgba(200,173,12
   .tabs{gap:22px}
   #heroName{font-size:16px}
   .arch-wrap{width:66vw;height:62vh}
-  .hero h1{transform:none;top:auto;bottom:110px;flex-direction:column;align-items:center}
+  .hero h1{transform:none;top:auto;bottom:140px;flex-direction:column;align-items:center}
   .hero h1 span{font-size:clamp(46px,13vw,80px);text-shadow:0 2px 30px rgba(0,0,0,.45)}
   .grid{grid-template-columns:1fr 1fr}
-  .card:nth-child(n){transform:none}
+  .card.mid{transform:none}
   .card:nth-child(2n){transform:translateY(40px)}
-  .sheet{grid-template-columns:1fr;grid-template-rows:45vh 1fr}
+  .card h4{font-size:25px}
+  .manifesto{grid-template-columns:1fr 1fr}
+  .manifesto>div{grid-column:1/-1;grid-row:1}
+  .manifesto figure:first-child,.manifesto figure:last-child{transform:none}
+  .hero-cap{bottom:78px}
+  .sheet{grid-template-columns:minmax(0,1fr);grid-template-rows:45vh minmax(0,1fr)}
+  .sheet .img{flex-direction:row;overflow:auto hidden;scroll-snap-type:x mandatory}
+  .sheet .img img,.sheet .img img:first-child{width:auto;max-width:none;height:100%;scroll-snap-align:start}
   .steps{grid-template-columns:1fr 1fr}
   .steps li:nth-child(3){padding-left:0;border-left:0}
   .craft,.studio-txt{grid-template-columns:1fr}
@@ -189,6 +209,18 @@ footer{padding-top:80px;padding-bottom:40px;border-top:1px solid rgba(200,173,12
   .foot>div{min-width:0}
   .foot>div:first-child{grid-column:1/-1}
   .foot .logo{font-size:26px}
+}
+/* telefono: aree di tocco comode e schermo reale sotto la barra del browser */
+@media (max-width:900px){
+  /* le voci del menu stanno sotto il logo e spariscono scorrendo */
+  .top:not(.solid) nav.l{display:flex;grid-column:1/-1;order:3;justify-content:center;gap:34px;margin-top:6px}
+  .top nav.l a{padding:8px 0}
+  .hero{height:100svh;min-height:600px}
+  .arch-wrap{height:54svh;margin-top:28px}
+  .arch::after{content:"";position:absolute;inset:50% 0 0;background:linear-gradient(transparent,rgba(33,23,26,.78))}
+  .foot a,.legal a{display:inline-block;padding:6px 0}
+  .appt{padding:9px 14px}
+  .tabs button{padding-top:8px}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01s!important;animation-delay:0s!important;transition-duration:.01s!important}
@@ -217,9 +249,11 @@ footer{padding-top:80px;padding-bottom:40px;border-top:1px solid rgba(200,173,12
 </section>
 
 <section class="manifesto pad">
-  <div class="rule"></div>
+  <figure><img loading="lazy" id="archL" alt="Due Archi, Gela"><figcaption>Due Archi, Gela</figcaption></figure>
+  <div><div class="rule"></div>
   <p>Ogni dettaglio è disegnato. Ogni materiale è scelto a mano.</p>
-  <small>Progettiamo residenze, strutture ricettive, locali commerciali e boutique a Palermo e Gela, con particolare attenzione ai materiali e alla cura dei dettagli.</small>
+  <small>Progettiamo residenze, strutture ricettive, locali commerciali e boutique a Palermo e Gela, con particolare attenzione ai materiali e alla cura dei dettagli.</small></div>
+  <figure><img loading="lazy" id="archR" alt="Talking of Hair, Palermo"><figcaption>Talking of Hair, Palermo</figcaption></figure>
 </section>
 
 <section class="collection pad" id="opere">
@@ -233,7 +267,7 @@ footer{padding-top:80px;padding-bottom:40px;border-top:1px solid rgba(200,173,12
 
 <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sTitle">
   <button class="x" id="sClose">Chiudi</button>
-  <div class="img"><img id="sImg" alt=""></div>
+  <div class="img" id="sImg" tabindex="0" role="group" aria-label="Foto dell'opera, scorri per vederle tutte"></div>
   <div class="info">
     <div class="where" id="sWhere"></div>
     <h3 id="sTitle"></h3>
@@ -317,8 +351,11 @@ footer{padding-top:80px;padding-bottom:40px;border-top:1px solid rgba(200,173,12
 </section>
 
 <script src="progetti.js"></script>
+<script src="foto.js"></script>
+<script src="barra.js"></script>
 <script>
 const P=PROGETTI;
+document.getElementById('archL').src=U+FOTO.archi[2].g;document.getElementById('archR').src=U+'2025/06/TCN6852_%C2%A9-Benedetto-Tarantino.jpg';
 
 /* hero: dissolvenza lenta dentro l'arco */
 const heroSet=['mati','archi','m5','panto','melania'].map(id=>P.find(p=>p.id===id));
@@ -337,12 +374,16 @@ P.forEach((p,i)=>{const b=document.createElement('button');b.className='card';b.
   b.onclick=()=>openSheet(i);grid.append(b)});
 types.forEach((t,i)=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-pressed',i===0);
   b.innerHTML=t+'<sup>'+(i?P.filter(p=>p.t===t).length:P.length)+'</sup>';
-  b.onclick=()=>{tabs.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));grid.querySelectorAll('.card').forEach(c=>c.hidden=!(i===0||c.dataset.t===t))};tabs.append(b)});
+  b.onclick=()=>{tabs.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));grid.querySelectorAll('.card').forEach(c=>c.hidden=!(i===0||c.dataset.t===t));layout()};tabs.append(b)});
+/* due opere a tutta larghezza, solo su schermo grande e con l'elenco completo: così le righe da tre si chiudono */
+function layout(){const v=[...grid.querySelectorAll('.card:not([hidden])')],full=innerWidth>900&&v.length===P.length;let n=0;
+  v.forEach((c,i)=>{const w=full&&(i===0||i===10);c.classList.toggle('wide',w);c.classList.toggle('mid',!w&&n%3===1);if(!w)n++})}
+layout();addEventListener('resize',layout);
 
 /* scheda */
 const sheet=document.getElementById('sheet');let cur=0,lastFocus=null;
 function fill(i){const p=P[i];cur=i;
-  document.getElementById('sImg').src=U+p.img;document.getElementById('sImg').alt=p.n;
+  const g=document.getElementById('sImg');g.innerHTML=FOTO[p.id].map((f,n)=>`<img src="${U+f.g}" alt="${p.n}, foto ${n+1}">`).join('');g.scrollTo(0,0);
   document.getElementById('sWhere').textContent=p.c+', '+p.y;document.getElementById('sTitle').textContent=p.n;document.getElementById('sDesc').textContent=p.d;
   document.getElementById('sSpec').innerHTML=[['Tipologia',p.t],['Superficie',p.m],['Materiali',p.mat],['Fotografia',p.f]].filter(r=>r[1]).map(r=>`<div><dt>${r[0]}</dt><dd>${r[1]}</dd></div>`).join('');
   document.getElementById('sCount').textContent=`${i+1} di ${P.length}`}
@@ -351,11 +392,11 @@ function closeSheet(){sheet.classList.remove('open');document.body.style.overflo
 document.getElementById('sClose').onclick=closeSheet;
 document.getElementById('sPrev').onclick=()=>fill((cur-1+P.length)%P.length);
 document.getElementById('sNext').onclick=()=>fill((cur+1)%P.length);
-addEventListener('keydown',e=>{if(!sheet.classList.contains('open'))return;if(e.key==='Tab'){const q=[...sheet.querySelectorAll('button,a[href]')].filter(x=>x.offsetParent!==null);if(q.length){const a=q[0],z=q[q.length-1];if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}}}if(e.key==='Escape')closeSheet();if(e.key==='ArrowRight')fill((cur+1)%P.length);if(e.key==='ArrowLeft')fill((cur-1+P.length)%P.length)});
+addEventListener('keydown',e=>{if(!sheet.classList.contains('open'))return;if(e.key==='Tab'){const q=[...sheet.querySelectorAll('button,a[href],[tabindex]')].filter(x=>x.offsetParent!==null);if(q.length){const a=q[0],z=q[q.length-1];if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}}}if(e.key==='Escape')closeSheet();if(e.key==='ArrowRight')fill((cur+1)%P.length);if(e.key==='ArrowLeft')fill((cur-1+P.length)%P.length)});
 
 /* header */
 const top_=document.getElementById('top');
-function onScroll(){top_.classList.toggle('solid',scrollY>innerHeight*.6)}
+function onScroll(){top_.classList.toggle('solid',scrollY>(innerWidth>900?innerHeight*.6:40))}
 addEventListener('scroll',onScroll,{passive:true});onScroll();
 
 /* form */

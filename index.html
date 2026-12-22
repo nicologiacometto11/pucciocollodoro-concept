@@ -6,32 +6,82 @@
 <title>Puccio Collodoro Architetti — Concept per il nuovo sito</title>
 <meta name="description" content="Cinque proposte di design per il sito di Puccio Collodoro Architetti.">
 <style>
-:root{--paper:#ECECE8;--ink:#1B1D1C;--muted:#6B6E6A;--line:#C9CAC4}
+:root{--paper:#ECECE8;--ink:#1B1D1C;--muted:#5F625E;--line:#C9CAC4}
 *{box-sizing:border-box;margin:0;padding:0}
-body{background:var(--paper);color:var(--ink);font-family:system-ui,-apple-system,"Helvetica Neue",sans-serif;font-size:17px;line-height:1.55;padding:clamp(24px,6vw,80px)}
-h1{font-family:Georgia,"Times New Roman",serif;font-weight:400;font-size:clamp(34px,6vw,72px);line-height:1.02;letter-spacing:-.02em;max-width:16ch}
-.sub{color:var(--muted);max-width:52ch;margin-top:20px}
-ul{list-style:none;margin-top:48px;border-top:1px solid var(--line)}
+body{background:var(--paper);color:var(--ink);font-family:system-ui,-apple-system,"Helvetica Neue",sans-serif;font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased}
+main{min-height:100vh;display:grid;grid-template-columns:minmax(320px,4fr) 9fr;grid-template-rows:auto 1fr auto;gap:clamp(20px,3.4vh,40px) clamp(28px,4vw,72px);padding:clamp(24px,4.5vh,56px) clamp(20px,4vw,64px)}
+header{grid-column:1/-1;display:flex;justify-content:space-between;align-items:end;gap:16px 40px;flex-wrap:wrap}
+h1{font-family:Georgia,"Times New Roman",serif;font-weight:400;font-size:clamp(34px,4.2vw,64px);line-height:1.04;letter-spacing:-.02em}
+header p{color:var(--muted)}
+ul{list-style:none;align-self:center;border-top:1px solid var(--line)}
 li{border-bottom:1px solid var(--line)}
-a{display:grid;grid-template-columns:3rem 1fr;gap:16px;padding:22px 0;color:inherit;text-decoration:none}
-a:hover b,a:focus-visible b{text-decoration:underline;text-underline-offset:6px}
+li a{display:grid;grid-template-columns:clamp(96px,9vw,136px) 1fr;gap:18px;align-items:center;padding:clamp(8px,1.4vh,14px) 0;color:inherit;text-decoration:none}
+.mini{aspect-ratio:16/10;overflow:hidden;background:#d8d8d2}
+.mini img,.mini video{display:block;width:100%;height:100%;object-fit:cover}
+.mini video{display:none}
+b{display:block;font-family:Georgia,serif;font-weight:400;font-size:clamp(24px,2.1vw,34px);line-height:1.1;transition:transform .35s ease}
+small{display:block;color:var(--muted);font-size:14px;line-height:1.4;margin-top:3px}
+li.on b{transform:translateX(8px);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:6px}
 a:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
-.n{color:var(--muted)}
-b{font-family:Georgia,serif;font-weight:400;font-size:clamp(26px,3.6vw,44px);line-height:1.1}
-small{display:block;color:var(--muted);font-size:15px;margin-top:4px}
-footer{margin-top:48px;color:var(--muted);font-size:14px;max-width:60ch}
+.big{align-self:center;position:relative;display:block;aspect-ratio:16/10;max-height:72vh;overflow:hidden;background:#d8d8d2;box-shadow:0 40px 70px -40px rgba(27,29,28,.55)}
+.big video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .5s ease}
+.big video.on{opacity:1}
+footer{grid-column:1/-1;color:var(--muted);font-size:13px}
+/* telefono e tablet: ogni concept ha la sua anteprima grande, una sotto l'altra */
+@media (max-width:900px){
+  main{display:block}
+  header{margin-bottom:28px}
+  .big{display:none}
+  li a{grid-template-columns:1fr;gap:12px;padding:20px 0 24px}
+  .mini video{display:block}
+  .mini img{display:none}
+  b{font-size:32px}
+  small{font-size:15px}
+  li.on b{transform:none;text-decoration:none}
+  footer{margin-top:28px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
-<h1>Cinque idee per il sito dello studio</h1>
-<p class="sub">Proposte di design per Puccio Collodoro Architetti fatte da me. Apri quella che vuoi e scorri.</p>
-<ul>
-  <li><a href="PuccioCollodoro-1-Lente.html"><span class="n">01</span><span><b>Lente</b><small>Il cerchio del logo si apre sulla foto; i progetti sono un indice da sfogliare.</small></span></a></li>
-  <li><a href="PuccioCollodoro-2-Percorso.html"><span class="n">02</span><span><b>Percorso</b><small>I lavori scorrono in orizzontale, dal più recente.</small></span></a></li>
-  <li><a href="PuccioCollodoro-3-Materia.html"><span class="n">03</span><span><b>Materia</b><small>Scegli un materiale e vedi dove è stato usato.</small></span></a></li>
-  <li><a href="PuccioCollodoro-6-Maisonpt2.html"><span class="n">04</span><span><b>Maison</b><small>Atmosfera più elegante, con le opere in schede a tutto schermo.</small></span></a></li>
-  <li><a href="PuccioCollodoro-7-Isola.html"><span class="n">05</span><span><b>Isola</b><small>Una mappa della Sicilia: entri in una città e sfogli i progetti.</small></span></a></li>
-</ul>
-<footer>Foto e testi dei progetti www.pucciocollodoro.it. I moduli di contatto non inviano nulla.</footer>
+<main>
+  <header>
+    <h1>Cinque idee per il sito dello studio</h1>
+    <p>Proposte di design per Puccio Collodoro Architetti.</p>
+  </header>
+  <ul id="lista"></ul>
+  <a class="big" id="big" tabindex="-1" aria-hidden="true"></a>
+  <footer>Foto e testi dei progetti da www.pucciocollodoro.it. I moduli di contatto non inviano nulla.</footer>
+</main>
+<script>
+const C=[
+ ['lente','PuccioCollodoro-1-Lente.html','Lente','Il cerchio del logo si apre sulla foto; i progetti sono un indice da sfogliare.'],
+ ['percorso','PuccioCollodoro-2-Percorso.html','Percorso','I lavori scorrono in orizzontale, dal più recente.'],
+ ['materia','PuccioCollodoro-3-Materia.html','Materia','Scegli un materiale e vedi dove è stato usato.'],
+ ['maison','PuccioCollodoro-6-Maisonpt2.html','Maison','Atmosfera più elegante, con le opere in schede a tutto schermo.'],
+ ['isola','PuccioCollodoro-7-Isola.html','Isola','Una mappa della Sicilia: entri in una città e sfogli i progetti.']
+];
+const calmo=matchMedia('(prefers-reduced-motion: reduce)').matches,stretto=matchMedia('(max-width:900px)');
+const lista=document.getElementById('lista'),big=document.getElementById('big');
+const video=(id,pre)=>`<video muted loop playsinline preload="${pre}" poster="anteprime/${id}.jpg" src="anteprime/${id}.mp4" aria-hidden="true" tabindex="-1"></video>`;
+lista.innerHTML=C.map(([id,f,n,d])=>`<li><a href="${f}"><span class="mini"><img src="anteprime/${id}.jpg" alt="">${video(id,'none')}</span><span><b>${n}</b><small>${d}</small></span></a></li>`).join('');
+big.innerHTML=C.map(c=>video(c[0],'metadata')).join('');
+const li=[...lista.children],bv=[...big.children],mv=[...lista.querySelectorAll('video')];
+let cur=-1;
+const avvia=v=>{if(!calmo)v.play().catch(()=>{})};
+function mostra(i){
+  if(i===cur)return;cur=i;
+  li.forEach((l,n)=>l.classList.toggle('on',n===i));
+  bv.forEach((v,n)=>{v.classList.toggle('on',n===i);if(n===i&&!stretto.matches){v.currentTime=0;avvia(v)}else v.pause()});
+  big.href=C[i][1];
+}
+// l'anteprima cambia solo passando sull'elenco
+li.forEach((l,i)=>{l.addEventListener('mouseenter',()=>mostra(i));l.addEventListener('focusin',()=>mostra(i))});
+mostra(0);
+// su telefono parte solo il video che si sta guardando
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&stretto.matches)avvia(e.target);else e.target.pause()}),{threshold:.6});
+mv.forEach(v=>io.observe(v));
+stretto.addEventListener('change',()=>{const i=cur;cur=-1;mostra(i)});
+</script>
 </body>
 </html>

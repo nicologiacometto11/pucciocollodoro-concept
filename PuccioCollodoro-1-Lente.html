@@ -25,7 +25,9 @@ img{display:block;max-width:100%}
 :focus-visible{outline:2px solid var(--ink);outline-offset:4px}
 
 /* ---------- header ---------- */
-.top{position:fixed;inset:0 0 auto 0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:22px clamp(20px,4vw,56px);mix-blend-mode:difference;color:#fff}
+.top{position:fixed;inset:0 0 auto 0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:18px clamp(20px,4vw,56px);color:var(--ink);transition:color .3s,background-color .3s}
+.top.light{color:#fff}
+.top.solid{color:var(--ink);background:var(--paper);border-bottom:1px solid var(--line)}
 .mark{display:flex;align-items:center;gap:12px;text-decoration:none;font-weight:700;font-size:13px;letter-spacing:.18em}
 .mark i{width:34px;height:34px;border:1.5px solid currentColor;border-radius:50%;display:grid;place-items:center;font-family:var(--serif);font-style:italic;font-size:19px;letter-spacing:0;font-weight:400}
 .top nav{display:flex;gap:28px;font-size:15px}
@@ -35,8 +37,11 @@ img{display:block;max-width:100%}
 /* ---------- hero: il cerchio del logo diventa una lente ---------- */
 .hero{height:260vh;position:relative}
 .hero-stick{position:sticky;top:0;height:100vh;overflow:hidden;display:grid;place-items:center;background:var(--paper)}
-.lens{position:absolute;inset:0;background:url("https://www.pucciocollodoro.it/wp-content/uploads/2025/07/23-I-Casa-Matti-I-Palermo-I-2025-I-%C2%A9CarloOriente2025-scaled.jpg") center/cover;clip-path:circle(var(--r,17vmin) at 50% 50%);will-change:clip-path}
-.hero h1{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);display:flex;justify-content:space-between;padding:0 clamp(20px,4vw,56px);font-family:var(--serif);font-weight:400;font-size:clamp(44px,9.5vw,170px);line-height:.9;letter-spacing:-.02em;pointer-events:none;mix-blend-mode:difference;color:#fff}
+/* la foto parte rimpicciolita: nella lente si vede già tutta la stanza */
+.lens{position:absolute;inset:0;clip-path:circle(var(--r,24vmin) at 50% 50%)}
+.lens img{width:100%;height:100%;object-fit:cover;transform:scale(var(--z,.56));filter:brightness(.72)}
+.hero .title{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);display:flex;justify-content:space-between;padding:0 clamp(20px,4vw,56px);font-family:var(--serif);font-weight:400;font-size:clamp(44px,9.5vw,170px);line-height:.9;letter-spacing:-.02em;pointer-events:none}
+.lens .title{color:#fff;z-index:1}
 .hero-foot{position:absolute;bottom:28px;left:clamp(20px,4vw,56px);right:clamp(20px,4vw,56px);display:flex;justify-content:space-between;gap:24px;font-size:15px;color:var(--muted);transition:opacity .3s}
 .hero-foot p{max-width:34ch}
 .caption{position:absolute;bottom:28px;right:clamp(20px,4vw,56px);color:#fff;font-size:14px;opacity:0;transition:opacity .4s}
@@ -54,7 +59,7 @@ section{padding:clamp(80px,12vw,160px) clamp(20px,4vw,56px)}
 .filters sup{font-size:10px;margin-left:3px;opacity:.6}
 .rows{list-style:none;border-top:1px solid var(--line)}
 .row{border-bottom:1px solid var(--line)}
-.row>button{all:unset;box-sizing:border-box;width:100%;cursor:pointer;display:grid;grid-template-columns:1fr 160px 90px 160px;align-items:baseline;gap:16px;padding:22px 0}
+.row>button{all:unset;box-sizing:border-box;width:100%;cursor:pointer;display:grid;grid-template-columns:96px 1fr 160px 90px 130px;align-items:center;gap:16px 28px;padding:16px 0}
 .row>button:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
 .row .name{font-family:var(--serif);font-size:clamp(30px,5.2vw,84px);line-height:1;letter-spacing:-.015em;transition:transform .45s cubic-bezier(.2,.7,.2,1),color .3s}
 .row .meta{font-size:15px;color:var(--muted)}
@@ -64,10 +69,12 @@ section{padding:clamp(80px,12vw,160px) clamp(20px,4vw,56px)}
 .detail{display:grid;grid-template-rows:0fr;transition:grid-template-rows .6s cubic-bezier(.2,.7,.2,1)}
 .row.open .detail{grid-template-rows:1fr}
 .detail>div{overflow:hidden}
-.detail-in{display:grid;grid-template-columns:1.3fr 1fr;gap:clamp(24px,4vw,64px);padding:8px 0 48px}
-.detail-in img{width:100%;aspect-ratio:3/2;object-fit:cover;background:#dcdcd6}
+.strip{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x proximity;padding:8px 0 14px;scrollbar-width:thin;scrollbar-color:var(--sage) transparent}
+.strip img{flex:0 0 auto;height:min(58vh,560px);aspect-ratio:3/2;object-fit:cover;scroll-snap-align:start;background:#dcdcd6}
+.strip img.v{aspect-ratio:2/3}
+.detail-in{display:grid;grid-template-columns:1.3fr 1fr;gap:clamp(24px,4vw,64px);padding:20px 0 56px}
 .detail-in p{max-width:46ch}
-.facts{margin-top:24px;display:grid;grid-template-columns:auto 1fr;gap:6px 24px;font-size:15px}
+.facts{align-content:start;display:grid;grid-template-columns:auto 1fr;gap:6px 24px;font-size:15px}
 .facts dt{color:var(--muted)}
 .cursor-lens{position:fixed;left:0;top:0;width:300px;height:300px;border-radius:50%;pointer-events:none;z-index:40;background-size:cover;background-position:center;transform:translate(-50%,-50%) scale(0);transition:transform .35s cubic-bezier(.2,.7,.2,1);box-shadow:0 30px 60px -20px rgba(27,29,28,.35)}
 .cursor-lens.on{transform:translate(-50%,-50%) scale(1)}
@@ -108,11 +115,12 @@ footer{background:var(--ink);color:#7D807B;font-size:13px;padding:24px clamp(20p
 footer a{text-decoration:none}
 
 
-/* touch e schermi piccoli: niente lente sul cursore, quindi una miniatura fissa accanto al nome */
-.thumb{display:none}
+/* touch e schermi piccoli: niente lente sul cursore, resta la miniatura tonda */
+.thumb{width:96px;height:96px;border-radius:50%;object-fit:cover;background:#dcdcd6;transition:transform .45s cubic-bezier(.2,.7,.2,1)}
+.row:hover .thumb{transform:scale(1.06)}
 @media (max-width:860px),(hover:none){
   .row>button{grid-template-columns:72px 1fr auto;column-gap:16px;row-gap:4px;align-items:center}
-  .thumb{display:block;grid-column:1;grid-row:1/3;width:72px;height:54px;object-fit:cover;background:#dcdcd6}
+  .thumb{grid-column:1;grid-row:1/3;width:72px;height:72px}
   .row .name{grid-column:2;grid-row:1}
   .row .meta.place{grid-column:2;grid-row:2}
   .row .meta:nth-of-type(3){grid-column:3;grid-row:1}
@@ -122,13 +130,25 @@ footer a{text-decoration:none}
   .top nav{gap:16px;font-size:14px}
   .top .mark span{display:none}
   .hero-foot p+p{display:none}
-  .hero h1{flex-direction:column;gap:30vmin;align-items:center;text-align:center}
+  .hero-foot,.caption{bottom:78px}
+  .strip img{height:auto;width:82vw}
+  .strip img.v{width:54vw}
+  .hero .title{font-size:17vw;flex-direction:column;gap:52vmin;align-items:center;text-align:center}
   .detail-in,.studio,.contact,.offices{grid-template-columns:1fr}
   .cursor-lens{display:none}
 }
+/* telefono: aree di tocco comode e schermo reale sotto la barra del browser */
+@media (max-width:900px){
+  .top nav a,.offices a,footer a{display:inline-block;padding:8px 0}
+  .top{padding-top:12px;padding-bottom:12px}
+  .hero-foot,.caption{bottom:calc(78px + 100lvh - 100svh)}
+  input,select,textarea{font-size:16px}
+  .consent{align-items:center;padding:6px 0}
+  .consent input{width:22px;height:22px;margin:0;flex:none}
+}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
-  .hero{height:100vh}.lens{clip-path:none}
+  .hero{height:100vh}.lens{clip-path:none}.lens img{transform:none}
   .detail,.row .name,.cursor-lens{transition:none}
 }
 </style>
@@ -142,8 +162,9 @@ footer a{text-decoration:none}
 
 <div class="hero" id="hero">
   <div class="hero-stick">
-    <div class="lens" id="lens" role="img" aria-label="Casa Matì, Palermo — soggiorno a doppia altezza"></div>
-    <h1><span>Puccio</span><span>Collodoro</span></h1>
+    <h1 class="title"><span>Puccio</span><span>Collodoro</span></h1>
+    <!-- stesso titolo in bianco, visibile solo dentro la lente -->
+    <div class="lens" id="lens"><img src="https://www.pucciocollodoro.it/wp-content/uploads/2025/07/23-I-Casa-Matti-I-Palermo-I-2025-I-%C2%A9CarloOriente2025-scaled.jpg" alt="Casa Matì, Palermo: soggiorno a doppia altezza"><div class="title" aria-hidden="true"><span>Puccio</span><span>Collodoro</span></div></div>
     <div class="hero-foot" id="heroFoot">
       <p>Studio di architettura, interni e comunicazione visiva. Palermo e Gela, dal 2018.</p>
       <p>Scorri per entrare</p>
@@ -211,6 +232,8 @@ footer a{text-decoration:none}
 <div class="cursor-lens" id="cl" aria-hidden="true"></div>
 
 <script src="progetti.js"></script>
+<script src="foto.js"></script>
+<script src="barra.js"></script>
 <script>
 const P=PROGETTI;
 
@@ -223,9 +246,11 @@ types.forEach((t,i)=>{const b=document.createElement('button');b.type='button';b
 const R=document.getElementById('rows');
 P.forEach((p,i)=>{
   const li=document.createElement('li');li.className='row';li.dataset.t=p.t;li.dataset.img=U+p.img;
-  li.innerHTML=`<button aria-expanded="false" aria-controls="d${i}"><img class="thumb" loading="lazy" src="${U+p.img}" alt=""><span class="name">${p.n}</span><span class="meta place">${p.c}</span><span class="meta">${p.y}</span><span class="meta type">${p.t}</span></button>
-  <div class="detail" id="d${i}"><div><div class="detail-in"><img loading="lazy" src="${U+p.img}" alt="${p.n}, ${p.c}"><div><p>${p.d}</p><dl class="facts">${[['Luogo',p.c],['Anno',p.y],['Superficie',p.m],['Foto',p.f]].filter(r=>r[1]).map(r=>`<dt>${r[0]}</dt><dd>${r[1]}</dd>`).join('')}</dl></div></div></div></div>`;
-  li.querySelector('button').onclick=e=>{const open=li.classList.toggle('open');e.currentTarget.setAttribute('aria-expanded',open);cl.classList.remove('on')};
+  li.innerHTML=`<button aria-expanded="false" aria-controls="d${i}"><img class="thumb" loading="lazy" src="${U+FOTO[p.id][0].p}" alt=""><span class="name">${p.n}</span><span class="meta place">${p.c}</span><span class="meta">${p.y}</span><span class="meta type">${p.t}</span></button>
+  <div class="detail" id="d${i}"><div><div class="strip" tabindex="0" role="group" aria-label="Foto di ${p.n}"></div><div class="detail-in"><p>${p.d}</p><dl class="facts">${[['Luogo',p.c],['Anno',p.y],['Superficie',p.m],['Foto',p.f]].filter(r=>r[1]).map(r=>`<dt>${r[0]}</dt><dd>${r[1]}</dd>`).join('')}</dl></div></div></div>`;
+  // chiuso = fuori dalla navigazione da tastiera; le foto si caricano solo alla prima apertura
+  const det=li.querySelector('.detail');det.inert=true;
+  li.querySelector('button').onclick=e=>{const open=li.classList.toggle('open');det.inert=!open;const s=li.querySelector('.strip');if(open&&!s.children.length)s.innerHTML=FOTO[p.id].map((f,n)=>`<img class="${f.v?'v':''}" src="${U+f.g}" alt="${p.n}, foto ${n+1}">`).join('');e.currentTarget.setAttribute('aria-expanded',open);cl.classList.remove('on')};
   R.append(li);
 });
 
@@ -240,12 +265,18 @@ R.addEventListener('mouseleave',()=>cl.classList.remove('on'));
 // hero: il cerchio si apre con lo scroll
 const hero=document.getElementById('hero'),lens=document.getElementById('lens'),foot=document.getElementById('heroFoot'),cap=document.getElementById('cap');
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const topBar=document.querySelector('.top');
 function onScroll(){
-  if(reduce)return;
+  topBar.classList.toggle('solid',scrollY>hero.offsetHeight-90);
+  if(reduce){topBar.classList.add('light');return}
   const max=hero.offsetHeight-innerHeight;const k=Math.min(Math.max(scrollY/max,0),1);
   const e=1-Math.pow(1-k,3);
-  const start=Math.min(innerWidth,innerHeight)*.17, end=Math.hypot(innerWidth,innerHeight)/2+10;
-  lens.style.setProperty('--r',(start+(end-start)*e)+'px');
+  const start=Math.min(innerWidth,innerHeight)*.24, end=Math.hypot(innerWidth,innerHeight)/2+10;
+  const r=start+(end-start)*e;
+  lens.style.setProperty('--r',r+'px');
+  // la foto cresce col cerchio, sempre un po' più grande: niente bordi vuoti
+  lens.style.setProperty('--z',Math.min(1,r/(Math.min(innerWidth,innerHeight)/2)*1.16));
+  topBar.classList.toggle('light',k>.5);
   foot.style.opacity=1-k*3;cap.style.opacity=k>.85?1:0;
 }
 addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);onScroll();

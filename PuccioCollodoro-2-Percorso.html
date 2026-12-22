@@ -56,36 +56,58 @@ img{display:block;max-width:100%}
 
 /* percorso orizzontale */
 .track-sec{position:relative}
-.track-stick{position:sticky;top:0;height:100vh;overflow:hidden;display:flex;flex-direction:column;justify-content:center}
-.track-bar{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;margin-bottom:28px}
+.track-stick{display:flex;flex-direction:column;justify-content:center;padding:84px 0 60px;--h:clamp(280px,calc(100vh - 372px),760px)}
+.track-bar{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;margin-bottom:22px}
 .track-bar h3{font-family:var(--disp);font-weight:700;font-size:22px}
 .chips{display:flex;gap:6px;flex-wrap:wrap}
 .chips button{font:inherit;font-size:14px;color:var(--bone);background:transparent;border:1px solid var(--lava-2);padding:7px 14px;border-radius:4px;cursor:pointer}
 .chips button[aria-pressed="true"]{background:var(--bone);color:var(--lava);border-color:var(--bone)}
-.track{display:flex;gap:clamp(18px,2.4vw,36px);padding-left:clamp(20px,5vw,72px);padding-right:30vw;will-change:transform}
-.year{flex:0 0 auto;align-self:stretch;display:flex;align-items:flex-start;font-family:var(--disp);font-weight:800;font-size:clamp(60px,9vw,140px);line-height:.8;color:var(--lava-2);writing-mode:vertical-rl;transform:rotate(180deg)}
-.card{display:block;align-self:flex-start;flex:0 0 auto;width:clamp(260px,32vw,480px);background:none;border:0;color:inherit;text-align:left;font:inherit;cursor:pointer}
-.card.tall{width:clamp(220px,22vw,340px)}
-.card figure{overflow:hidden;aspect-ratio:4/3;background:var(--lava-2)}
-.card.tall figure{aspect-ratio:3/4}
-.card img{width:100%;height:100%;object-fit:cover;transition:transform .9s cubic-bezier(.2,.7,.2,1)}
-.card:hover img,.card:focus-visible img{transform:scale(1.05)}
+.track{display:flex;gap:clamp(18px,2.4vw,36px);padding-left:clamp(20px,5vw,72px);padding-right:clamp(20px,5vw,72px);position:relative;overflow:auto hidden;overscroll-behavior-x:contain;scrollbar-width:none;cursor:grab}
+.track::-webkit-scrollbar{display:none}
+.track.drag{cursor:grabbing;user-select:none}
+.track.drag .card{pointer-events:none}
+.bar-r{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.arrows{display:flex;gap:8px}
+.arrows button{width:44px;height:44px;border-radius:50%;border:1px solid var(--dim);background:none;color:var(--bone);font-size:18px;line-height:1;cursor:pointer;transition:background .2s,color .2s}
+.arrows button:hover:not(:disabled){background:var(--bone);color:var(--lava)}
+.arrows button:disabled{opacity:.3;cursor:default}
+.year{flex:0 0 auto;align-self:stretch;display:flex;align-items:flex-start;font-family:var(--disp);font-weight:800;height:var(--h);font-size:clamp(56px,calc(var(--h)*.235),180px);line-height:.8;color:#5E564F;writing-mode:vertical-rl;transform:rotate(180deg)}
+.card{display:block;align-self:flex-start;flex:0 0 auto;width:calc(var(--h)*1.5);background:none;border:0;color:inherit;text-align:left;font:inherit;cursor:pointer}
+.card.tall{width:calc(var(--h)*.72)}
+.card figure{position:relative;overflow:hidden;height:var(--h);background:var(--lava-2)}
+/* la foto è più larga della cornice e scivola piano mentre si attraversa il percorso */
+.card img{position:absolute;top:0;left:-6%;width:112%;max-width:none;height:100%;object-fit:cover;transform:translateX(calc(var(--px,0)*5%));transition:scale .9s cubic-bezier(.2,.7,.2,1),opacity .6s}
+.card img+img{opacity:0}
+.card:hover img,.card:focus-visible img{scale:1.03}
+.card:hover img+img,.card:focus-visible img+img{opacity:1}
 .card h4{font-family:var(--disp);font-weight:700;font-size:clamp(20px,1.8vw,28px);margin-top:14px;letter-spacing:-.01em}
 .card p{font-size:14px;color:var(--dim)}
 .card[hidden],.year[hidden]{display:none}
 .yr{display:none}
-.progress{height:2px;background:var(--lava-2);margin:34px clamp(20px,5vw,72px) 0}
+.progress{height:2px;background:var(--lava-2);margin:26px clamp(20px,5vw,72px) 0;flex:none}
+.years{display:flex;justify-content:space-between;margin-top:6px}
+.years button{font:inherit;font-size:14px;color:var(--dim);background:none;border:0;padding:6px 0;cursor:pointer}
+.years button:hover,.years button.on{color:var(--bone)}
+.years button.on{text-decoration:underline;text-decoration-color:var(--rose);text-decoration-thickness:2px;text-underline-offset:6px}
+.years button:disabled{opacity:.3;cursor:default;text-decoration:none}
 .progress i{display:block;height:100%;width:0;background:var(--rose)}
 
 /* modale progetto */
 html{scrollbar-gutter:stable}
-dialog{border:0;padding:0;max-width:min(1100px,94vw);max-height:94vh;overflow:auto;width:100%;background:var(--bone);color:var(--lava);margin:auto}
+dialog{border:0;padding:0;max-width:min(1320px,94vw);max-height:94vh;overflow:auto;width:100%;background:var(--bone);color:var(--lava);margin:auto}
 dialog :focus-visible{outline-color:var(--lava)}
 dialog::backdrop{background:rgba(30,27,25,.8);backdrop-filter:blur(4px)}
 dialog[open]{animation:pop .45s cubic-bezier(.2,.7,.2,1)}
 @keyframes pop{from{opacity:0;transform:translateY(30px)}}
-.dlg{display:grid;grid-template-columns:1.3fr 1fr}
-.dlg img{width:100%;height:100%;object-fit:cover;min-height:340px}
+.dlg{display:grid;grid-template-columns:1.75fr 1fr}
+.shots{background:#D3CABC;display:flex;flex-direction:column;min-width:0}
+.shots>img{width:100%;height:min(70vh,720px);object-fit:cover}
+.shots>img.v{object-fit:contain}
+.thumbs{display:flex;gap:6px;padding:6px;overflow-x:auto}
+.thumbs button{flex:1 1 0;min-width:64px;height:76px;padding:0;border:0;background:none;cursor:pointer;opacity:.6;transition:opacity .25s}
+.thumbs button:hover,.thumbs button[aria-pressed="true"]{opacity:1}
+.thumbs button[aria-pressed="true"]{box-shadow:0 0 0 2px var(--lava)}
+.thumbs img{width:100%;height:100%;object-fit:cover}
 .dlg-txt{padding:clamp(24px,3.5vw,48px);display:flex;flex-direction:column;gap:18px}
 .dlg-txt h4{font-family:var(--disp);font-weight:800;font-size:clamp(30px,3.4vw,48px);line-height:.95;letter-spacing:-.02em}
 .dlg-txt dl{display:grid;grid-template-columns:auto 1fr;gap:4px 20px;font-size:15px;margin-top:auto;padding-top:18px;border-top:1px solid #CFC6B8}
@@ -130,14 +152,19 @@ dialog[open]{animation:pop .45s cubic-bezier(.2,.7,.2,1)}
 
 @media (max-width:900px){
   .intro,.studio,.dlg{grid-template-columns:1fr}
-  .dlg img{height:36vh;min-height:0}
+  .shots>img{height:42vh}
+  .thumbs button{height:54px}
   .disc-grid,.cgrid{grid-template-columns:1fr 1fr}
   .people{grid-template-columns:1fr 1fr}
   .top nav{gap:14px;font-size:14px}
   /* su mobile il percorso scorre col dito */
-  .track-sec{height:auto!important}
-  .track-stick{position:static;height:auto;padding:40px 0}
-  .track{overflow-x:auto;scroll-snap-type:x mandatory;transform:none!important;padding-right:20px}
+  .track-stick{padding:40px 0;--h:58vw}
+  .arrows{display:none}
+  .card{width:80vw}
+  .card.tall{width:58vw}
+  .card.tall figure{height:78vw}
+  .years{display:none}
+  .track{scroll-snap-type:x mandatory;padding-right:20px}
   .track{align-items:flex-start;scroll-padding-left:clamp(20px,5vw,72px)}
   .card{scroll-snap-align:start}
   .year{display:none}
@@ -148,15 +175,33 @@ dialog[open]{animation:pop .45s cubic-bezier(.2,.7,.2,1)}
   .top{gap:12px}
   .logo{font-size:13px}
   .top nav{gap:12px;font-size:13px}
-  .hero h1{font-size:10.5vw}
+  .hero h1{font-size:11.8vw}
+  .contact h2{font-size:8.2vw}
+  .hero-txt{bottom:84px}
   .disc-grid,.cgrid{grid-template-columns:1fr}
+}
+/* telefono: aree di tocco comode e schermo reale sotto la barra del browser */
+@media (max-width:900px){
+  .top{padding-top:12px;padding-bottom:12px}
+  .top nav a,.logo,.cgrid a,.legal a{display:inline-block;padding:8px 0}
+  .hero{height:100svh}
+  /* stessa altezza per tutte le foto, cambia solo la larghezza */
+  .track-stick{--h:88vw;padding-top:80px}
+  .card{width:78vw}
+  .card.tall{width:64vw}
+  .card.tall figure{height:var(--h)}
+  .chips button{padding:10px 14px}
+}
+@media (max-width:380px){
+  .logo{font-size:11.5px}
+  .top nav{gap:10px;font-size:12.5px}
+}
+@media (hover:none){
+  .card img+img{display:none}
 }
 @media (prefers-reduced-motion:reduce){
   .hero img,.slats i,.hero h1,.hero p{animation:none;opacity:1;transform:none}
   .slats{display:none}
-  .track-sec{height:auto!important}
-  .track-stick{position:static;height:auto;padding:40px 0}
-  .track{overflow-x:auto;transform:none!important}
 }
 </style>
 </head>
@@ -180,24 +225,25 @@ dialog[open]{animation:pop .45s cubic-bezier(.2,.7,.2,1)}
 
 <section class="intro wrap">
   <h2>Dal 2018, tra Palermo e Gela, un cantiere alla volta.</h2>
-  <p>Riportiamo alla luce la pietra nascosta da interventi passati, disegniamo arredi su misura, curiamo la scelta dei materiali e i dettagli. Scorri per attraversare i nostri lavori, dal più recente.</p>
+  <p>Riportiamo alla luce la pietra nascosta da interventi passati, disegniamo arredi su misura, curiamo la scelta dei materiali e i dettagli. Sfoglia i nostri lavori, dal più recente.</p>
 </section>
 
 <section class="track-sec" id="lavori">
   <div class="track-stick">
     <div class="track-bar wrap">
       <h3 id="trackTitle">Lavori</h3>
-      <div class="chips" id="chips" role="group" aria-label="Filtra per tipologia"></div>
+      <div class="bar-r"><div class="chips" id="chips" role="group" aria-label="Filtra per tipologia"></div><div class="arrows"><button type="button" id="tPrev" aria-label="Lavori precedenti">←</button><button type="button" id="tNext" aria-label="Lavori successivi">→</button></div></div>
     </div>
-    <div class="track" id="track"></div>
+    <div class="track" id="track" role="group" aria-label="Lavori"></div>
     <div class="progress" aria-hidden="true"><i id="prog"></i></div>
+    <div class="years wrap" id="years" role="group" aria-label="Vai all'anno"></div>
   </div>
 </section>
 
 <dialog id="dlg" aria-labelledby="dlgTitle">
   <button class="close" id="close" aria-label="Chiudi">×</button>
   <div class="dlg">
-    <img id="dlgImg" alt="">
+    <div class="shots"><img id="dlgImg" alt=""><div class="thumbs" id="thumbs"></div></div>
     <div class="dlg-txt">
       <h4 id="dlgTitle"></h4>
       <p id="dlgDesc"></p>
@@ -248,14 +294,19 @@ dialog[open]{animation:pop .45s cubic-bezier(.2,.7,.2,1)}
 </section>
 
 <script src="progetti.js"></script>
+<script src="foto.js"></script>
+<script src="barra.js"></script>
 <script>
 const P=PROGETTI;
 const track=document.getElementById('track');
 let lastY=null,curType='Tutti',cur=null;
 P.forEach((p,i)=>{
   if(p.y!==lastY){const y=document.createElement('div');y.className='year';y.dataset.y=p.y;y.textContent=p.y;track.append(y);lastY=p.y}
-  const b=document.createElement('button');b.className='card';b.dataset.t=p.t;b.dataset.y=p.y;
-  b.innerHTML=`<figure><img loading="lazy" src="${U+p.img}" alt="${p.n}, ${p.c}"></figure><h4>${p.n}</h4><p>${p.c} · ${p.t}<span class="yr"> · ${p.y}</span></p>`;
+  const b=document.createElement('button');
+  // una card su tre è verticale, con una foto verticale del progetto
+  const G=FOTO[p.id],tv=i%3===1&&G.find(f=>f.v),c=tv||G[0],alt=G.find(f=>f!==c&&!!f.v===!!tv)||G[1];
+  b.className='card'+(tv?' tall':'');b.dataset.t=p.t;b.dataset.y=p.y;
+  b.innerHTML=`<figure><img loading="lazy" src="${U+c.g}" alt="${p.n}, ${p.c}"><img loading="lazy" src="${U+alt.g}" alt=""></figure><h4>${p.n}</h4><p>${p.c} · ${p.t}<span class="yr"> · ${p.y}</span></p>`;
   b.onclick=()=>openP(p);track.append(b);
 });
 
@@ -265,39 +316,57 @@ types.forEach((t,i)=>{const b=document.createElement('button');b.type='button';b
  b.onclick=()=>{curType=t;chips.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));
   track.querySelectorAll('.card').forEach(c=>c.hidden=!(t==='Tutti'||c.dataset.t===t));
   track.querySelectorAll('.year').forEach(y=>y.hidden=![...track.querySelectorAll('.card:not([hidden])')].some(c=>c.dataset.y===y.dataset.y));
-  title();size()};chips.append(b)});
+  document.querySelectorAll('#years button').forEach(b=>b.disabled=!track.querySelector(`.card[data-y="${b.textContent}"]:not([hidden])`));
+  title();track.scrollLeft=0;move()};chips.append(b)});
 // il titolo segue gli anni dei lavori visibili
 function title(){const ys=P.filter(p=>curType==='Tutti'||p.t===curType).map(p=>p.y),a=Math.max(...ys),z=Math.min(...ys);
   document.getElementById('trackTitle').textContent='Lavori '+(a===z?a:a+' – '+z)}
 title();
 
-// scroll orizzontale agganciato a quello verticale
-const sec=document.querySelector('.track-sec'),prog=document.getElementById('prog');
-const desktop=()=>innerWidth>900&&!matchMedia('(prefers-reduced-motion: reduce)').matches;
-function size(){if(!desktop()){sec.style.height='';return}const extra=track.scrollWidth-innerWidth;sec.style.height=(innerHeight+Math.max(extra,0))+'px';move()}
-function move(){if(!desktop())return;const k=Math.min(Math.max((scrollY-sec.offsetTop)/(sec.offsetHeight-innerHeight),0),1);const extra=track.scrollWidth-innerWidth;track.style.transform=`translateX(${-extra*k}px)`;prog.style.width=(k*100)+'%'}
-addEventListener('scroll',()=>{move();document.getElementById('top').classList.toggle('solid',scrollY>innerHeight*.8)},{passive:true});
-addEventListener('resize',size);addEventListener('load',size);size();
-// tastiera: con Tab su una card fuori vista porto la pagina alla posizione giusta (il browser scrollerebbe il contenitore nascosto)
-const stick=document.querySelector('.track-stick');
-stick.addEventListener('scroll',()=>{if(stick.scrollLeft)stick.scrollLeft=0});
-track.addEventListener('focusin',e=>{
-  const c=e.target.closest('.card');if(!c||!desktop())return;
-  stick.scrollLeft=0;
-  const extra=track.scrollWidth-innerWidth;if(extra<=0)return;
-  const want=Math.min(Math.max(c.offsetLeft-innerWidth*.15,0),extra);
-  scrollTo({top:sec.offsetTop+want,behavior:'auto'});
-});
+// striscia orizzontale indipendente: la pagina continua a scorrere in verticale normalmente
+const prog=document.getElementById('prog'),tPrev=document.getElementById('tPrev'),tNext=document.getElementById('tNext');
+const dolce=matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth';
+const cards=()=>[...track.querySelectorAll('.card:not([hidden])')];
+function move(){
+  const extra=track.scrollWidth-track.clientWidth,x=track.scrollLeft,fine=x>=extra-2;
+  prog.style.width=(extra>0?x/extra*100:100)+'%';
+  tPrev.disabled=x<2;tNext.disabled=fine;
+  let near=null,best=1e9;const l=cards();
+  l.forEach(c=>{const d=(c.offsetLeft+c.offsetWidth/2-x-innerWidth/2)/innerWidth;c.style.setProperty('--px',Math.max(-1,Math.min(1,d)).toFixed(3));if(Math.abs(d)<best){best=Math.abs(d);near=c}});
+  if(x<2)near=l[0];else if(fine)near=l[l.length-1];
+  document.querySelectorAll('#years button').forEach(b=>b.classList.toggle('on',!!near&&b.textContent===near.dataset.y));
+}
+const vai=x=>track.scrollTo({left:x,behavior:dolce});
+tPrev.onclick=()=>vai(track.scrollLeft-innerWidth*.7);
+tNext.onclick=()=>vai(track.scrollLeft+innerWidth*.7);
+// anni cliccabili sotto la barra
+[...new Set(P.map(p=>p.y))].forEach(y=>{const b=document.createElement('button');b.type='button';b.textContent=y;
+  b.onclick=()=>{const c=cards().find(c=>c.dataset.y==y);if(c)vai(c.offsetLeft-innerWidth*.14)};document.getElementById('years').append(b)});
+// col mouse si può anche trascinare; un trascinamento non apre la scheda
+let da=null,mosso=false;
+track.addEventListener('dragstart',e=>e.preventDefault());
+track.addEventListener('pointerdown',e=>{mosso=false;if(e.pointerType==='mouse'&&e.button===0)da={x:e.clientX,s:track.scrollLeft}});
+addEventListener('pointermove',e=>{if(!da)return;const d=e.clientX-da.x;if(Math.abs(d)>5){mosso=true;track.classList.add('drag')}if(mosso)track.scrollLeft=da.s-d});
+const molla=()=>{da=null;track.classList.remove('drag')};
+addEventListener('pointerup',molla);addEventListener('pointercancel',molla);
+track.addEventListener('click',e=>{if(mosso){e.stopPropagation();e.preventDefault();mosso=false}},true);
+track.addEventListener('scroll',move,{passive:true});
+addEventListener('scroll',()=>document.getElementById('top').classList.toggle('solid',scrollY>innerHeight*.45),{passive:true});
+addEventListener('resize',move);addEventListener('load',move);move();
 
 // modale
 const dlg=document.getElementById('dlg'),vis=()=>P.filter(p=>curType==='Tutti'||p.t===curType);
 function openP(p){
-  cur=p;const img=document.getElementById('dlgImg');img.src=U+p.img;img.alt=p.n+', '+p.c;
+  cur=p;const img=document.getElementById('dlgImg'),th=document.getElementById('thumbs'),G=FOTO[p.id];
+  const show=n=>{img.src=U+G[n].g;img.className=G[n].v?'v':'';img.alt=`${p.n}, foto ${n+1} di ${G.length}`;[...th.children].forEach((b,i)=>b.setAttribute('aria-pressed',i===n))};
+  th.innerHTML=G.map((f,n)=>`<button type="button" aria-label="Foto ${n+1}"><img src="${U+f.p}" alt=""></button>`).join('');
+  [...th.children].forEach((b,n)=>b.onclick=()=>show(n));show(0);
   document.getElementById('dlgTitle').textContent=p.n;document.getElementById('dlgDesc').textContent=p.d;
   // le righe senza dato non vengono mostrate
   document.getElementById('dlgFacts').innerHTML=[['Luogo',p.c],['Anno',p.y],['Tipologia',p.t],['Superficie',p.m]].filter(r=>r[1]).map(r=>`<dt>${r[0]}</dt><dd>${r[1]}</dd>`).join('');
   document.getElementById('dlgLink').href=SITE+p.s+'/';
   const multi=vis().length>1;document.getElementById('prev').hidden=document.getElementById('next').hidden=!multi;
+  dlg.scrollTop=0;
   if(!dlg.open){dlg.showModal();document.documentElement.style.overflow='hidden'}
 }
 // precedente/successivo: seguono il filtro attivo
