@@ -43,7 +43,8 @@ img{display:block;max-width:100%}
 .lens{position:absolute;left:50%;top:50%;width:var(--d,150vmax);height:var(--d,150vmax);margin:calc(var(--d,150vmax)/-2) 0 0 calc(var(--d,150vmax)/-2);border-radius:50%;overflow:hidden;will-change:transform}
 .lens .in{position:absolute;left:50%;top:50%;width:100vw;height:100vh;margin:-50vh 0 0 -50vw;will-change:transform}
 .lens img{width:100%;height:100%;object-fit:cover;will-change:transform}
-.lens .in::after{content:"";position:absolute;inset:-2px;background:rgba(10,12,11,.28)}
+/* sfumatura e non colore pieno: altrimenti Safari ci tinge la barra dell'orologio */
+.lens .in::after{content:"";position:absolute;inset:-2px;background:linear-gradient(rgba(10,12,11,.28),rgba(10,12,11,.28))}
 .hero .title{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);display:flex;justify-content:space-between;padding:0 clamp(20px,4vw,56px);font-family:var(--serif);font-weight:400;font-size:clamp(44px,9.5vw,170px);line-height:.9;letter-spacing:-.02em;pointer-events:none}
 .lens .title{color:#fff;z-index:1}
 .hero-foot{position:absolute;bottom:28px;left:clamp(20px,4vw,56px);right:clamp(20px,4vw,56px);display:flex;justify-content:space-between;gap:24px;font-size:15px;color:var(--muted);transition:opacity .3s}
