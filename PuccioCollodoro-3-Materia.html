@@ -90,6 +90,8 @@ header nav a:hover{text-decoration:underline;text-underline-offset:5px}
 .proj:nth-child(4n+2) img.v,.proj:nth-child(4n+3) img.v{aspect-ratio:4/5}
 /* galleria del progetto, nel colore del materiale scelto */
 dialog{border:0;margin:0;width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;background:var(--bg);color:var(--ink)}
+/* senza, Safari scurisce la barra dell'orologio */
+dialog::backdrop{background:var(--bg)}
 dialog[open]{display:flex;flex-direction:column;animation:in .5s cubic-bezier(.2,.7,.2,1)}
 .g-head{display:flex;justify-content:space-between;align-items:flex-start;gap:24px;padding-top:28px;padding-bottom:24px}
 .g-head h3{font-size:clamp(30px,4vw,64px)}

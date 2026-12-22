@@ -105,6 +105,8 @@ img{display:block;max-width:100%}
 /* ---------- scheda progetto a tutto schermo ---------- */
 .sheet{position:fixed;inset:0;z-index:80;background:var(--velvet);display:grid;grid-template-columns:1.5fr 1fr;opacity:0;visibility:hidden;transition:opacity .6s var(--ease),visibility .6s}
 .sheet.open{opacity:1;visibility:visible}
+/* su iPhone la pagina dietro spunterebbe sotto la barra di Safari */
+body:has(.sheet.open) :is(section,footer){visibility:hidden;transition:visibility 0s .6s}
 .sheet{grid-template-rows:minmax(0,1fr)}
 .sheet .img{overflow-y:auto;overscroll-behavior:contain;display:flex;flex-direction:column;gap:10px;scrollbar-width:thin;scrollbar-color:var(--champagne) transparent}
 .sheet .img img{flex:none;width:100%;height:auto;background:var(--velvet-2)}
