@@ -38,8 +38,12 @@ img{display:block;max-width:100%}
 .hero{height:260vh;position:relative}
 .hero-stick{position:sticky;top:0;height:100vh;overflow:hidden;display:grid;place-items:center;background:var(--paper)}
 /* la foto parte rimpicciolita: nella lente si vede già tutta la stanza */
-.lens{position:absolute;inset:0;clip-path:circle(var(--r,24vmin) at 50% 50%)}
-.lens img{width:100%;height:100%;object-fit:cover;transform:scale(var(--z,.56));filter:brightness(.72)}
+/* il cerchio è un disco già grande quanto serve, rimpicciolito con scale; il contenuto (.in) ha la scala inversa.
+   Muovendo solo dei transform lavora la scheda grafica: niente ridisegno a ogni scatto dello scroll */
+.lens{position:absolute;left:50%;top:50%;width:var(--d,150vmax);height:var(--d,150vmax);margin:calc(var(--d,150vmax)/-2) 0 0 calc(var(--d,150vmax)/-2);border-radius:50%;overflow:hidden;will-change:transform}
+.lens .in{position:absolute;left:50%;top:50%;width:100vw;height:100vh;margin:-50vh 0 0 -50vw;will-change:transform}
+.lens img{width:100%;height:100%;object-fit:cover;will-change:transform}
+.lens .in::after{content:"";position:absolute;inset:-2px;background:rgba(10,12,11,.28)}
 .hero .title{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);display:flex;justify-content:space-between;padding:0 clamp(20px,4vw,56px);font-family:var(--serif);font-weight:400;font-size:clamp(44px,9.5vw,170px);line-height:.9;letter-spacing:-.02em;pointer-events:none}
 .lens .title{color:#fff;z-index:1}
 .hero-foot{position:absolute;bottom:28px;left:clamp(20px,4vw,56px);right:clamp(20px,4vw,56px);display:flex;justify-content:space-between;gap:24px;font-size:15px;color:var(--muted);transition:opacity .3s}
@@ -148,7 +152,7 @@ footer a{text-decoration:none}
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
-  .hero{height:100vh}.lens{clip-path:none}.lens img{transform:none}
+  .hero{height:100vh}
   .detail,.row .name,.cursor-lens{transition:none}
 }
 </style>
@@ -164,7 +168,7 @@ footer a{text-decoration:none}
   <div class="hero-stick">
     <h1 class="title"><span>Puccio</span><span>Collodoro</span></h1>
     <!-- stesso titolo in bianco, visibile solo dentro la lente -->
-    <div class="lens" id="lens"><img src="https://www.pucciocollodoro.it/wp-content/uploads/2025/07/23-I-Casa-Matti-I-Palermo-I-2025-I-%C2%A9CarloOriente2025-scaled.jpg" alt="Casa Matì, Palermo: soggiorno a doppia altezza"><div class="title" aria-hidden="true"><span>Puccio</span><span>Collodoro</span></div></div>
+    <div class="lens" id="lens"><div class="in"><picture><source media="(max-width:600px) and (orientation:portrait)" srcset="anteprime/lente-telefono.jpg"><img src="https://www.pucciocollodoro.it/wp-content/uploads/2025/07/23-I-Casa-Matti-I-Palermo-I-2025-I-%C2%A9CarloOriente2025-scaled.jpg" alt="Casa Matì, Palermo: soggiorno a doppia altezza"></picture><div class="title" aria-hidden="true"><span>Puccio</span><span>Collodoro</span></div></div></div>
     <div class="hero-foot" id="heroFoot">
       <p>Studio di architettura, interni e comunicazione visiva. Palermo e Gela, dal 2018.</p>
       <p>Scorri per entrare</p>
@@ -258,28 +262,36 @@ P.forEach((p,i)=>{
 const cl=document.getElementById('cl');
 let tx=0,ty=0,x=0,y=0;
 addEventListener('mousemove',e=>{tx=e.clientX;ty=e.clientY});
-(function loop(){x+=(tx-x)*.18;y+=(ty-y)*.18;cl.style.left=x+'px';cl.style.top=y+'px';requestAnimationFrame(loop)})();
+if(matchMedia('(hover:hover)').matches)(function loop(){x+=(tx-x)*.18;y+=(ty-y)*.18;cl.style.left=x+'px';cl.style.top=y+'px';requestAnimationFrame(loop)})();
 R.addEventListener('mouseover',e=>{const r=e.target.closest('.row');if(r&&!r.classList.contains('open')){cl.style.backgroundImage=`url("${r.dataset.img}")`;cl.classList.add('on')}else if(r)cl.classList.remove('on')});
 R.addEventListener('mouseleave',()=>cl.classList.remove('on'));
 
 // hero: il cerchio si apre con lo scroll
 const hero=document.getElementById('hero'),lens=document.getElementById('lens'),foot=document.getElementById('heroFoot'),cap=document.getElementById('cap');
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const topBar=document.querySelector('.top');
-function onScroll(){
-  topBar.classList.toggle('solid',scrollY>hero.offsetHeight-90);
+const topBar=document.querySelector('.top'),stick=hero.firstElementChild,dentro=lens.firstElementChild,foto=lens.querySelector('img');
+// misure lette solo al ridimensionamento, non durante lo scroll
+let W,H,raggio,altezza,attesa=false,ultimoK=-1;
+function misura(){W=stick.clientWidth;H=stick.clientHeight;altezza=hero.offsetHeight;raggio=Math.ceil(Math.hypot(W,H)/2)+10;
+  lens.style.setProperty('--d',2*raggio+'px');
+  dentro.style.cssText=`width:${W}px;height:${H}px;margin:${-H/2}px 0 0 ${-W/2}px`;
+  ultimoK=-1;disegna()}
+function disegna(){
+  attesa=false;const y=scrollY;
+  topBar.classList.toggle('solid',y>altezza-90);
   if(reduce){topBar.classList.add('light');return}
-  const max=hero.offsetHeight-innerHeight;const k=Math.min(Math.max(scrollY/max,0),1);
-  const e=1-Math.pow(1-k,3);
-  const start=Math.min(innerWidth,innerHeight)*.24, end=Math.hypot(innerWidth,innerHeight)/2+10;
-  const r=start+(end-start)*e;
-  lens.style.setProperty('--r',r+'px');
+  const k=Math.min(Math.max(y/(altezza-H),0),1);
+  if(k===ultimoK)return;ultimoK=k;
+  const e=1-Math.pow(1-k,3),min=Math.min(W,H),r=min*.24+(raggio-min*.24)*e,sc=r/raggio;
+  lens.style.transform=`scale(${sc})`;
+  dentro.style.transform=`scale(${1/sc})`;
   // la foto cresce col cerchio, sempre un po' più grande: niente bordi vuoti
-  lens.style.setProperty('--z',Math.min(1,r/(Math.min(innerWidth,innerHeight)/2)*1.16));
+  foto.style.transform=`scale(${Math.min(1,r/(min/2)*1.16)})`;
   topBar.classList.toggle('light',k>.5);
-  foot.style.opacity=1-k*3;cap.style.opacity=k>.85?1:0;
+  foot.style.opacity=Math.max(0,1-k*3);cap.style.opacity=k>.85?1:0;
 }
-addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);onScroll();
+addEventListener('scroll',()=>{if(!attesa){attesa=true;requestAnimationFrame(disegna)}},{passive:true});
+addEventListener('resize',misura);misura();
 
 // form demo
 document.getElementById('form').onsubmit=e=>{e.preventDefault();const f=e.target;document.getElementById('ok').textContent=f.checkValidity()?'Richiesta registrata. È una versione dimostrativa: il modulo non invia nulla.':'Compila nome, email e consenso privacy per inviare.'};
