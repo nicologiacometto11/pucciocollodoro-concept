@@ -29,10 +29,23 @@ img{display:block;max-width:100%}
 button{font:inherit;color:inherit}
 :focus-visible{outline:2px solid var(--sulfur);outline-offset:3px}
 
+/* ================= header fisso ================= */
+/* stesse colonne dell'app: a sinistra trasparente sulla mappa, a destra copre il pannello che scorre */
+.top{position:fixed;z-index:20;inset:0 0 auto;height:68px;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(380px,1fr);pointer-events:none;border-bottom:1px solid transparent;transition:background-color .3s,border-color .3s}
+.top a{pointer-events:auto}
+.logo{justify-self:start;display:flex;align-items:center;gap:12px;margin-left:clamp(18px,3vw,40px);color:var(--tufo);transition:color .3s}
+.simbolo{width:26px;height:40px;flex:none}
+.nome{width:168px;height:22px;flex:none}
+.top nav{display:flex;justify-content:flex-end;align-items:center;gap:22px;padding:0 clamp(18px,3vw,40px);background:var(--tufo);font-family:var(--disp);font-size:14px}
+.top nav a{text-decoration:none}
+.top nav a:hover{text-decoration:underline;text-underline-offset:4px}
+.top.solid{background:var(--tufo);border-color:var(--tufo-2);pointer-events:auto}
+.top.solid .logo,body:has(.map.incity) .logo{color:var(--ink)}
+
 /* ================= l'app mappa ================= */
 .app{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(380px,1fr);height:100vh;min-height:620px}
 .map{position:relative;background:var(--sea);overflow:hidden;color:var(--tufo)}
-.map svg{position:absolute;inset:0;width:100%;height:100%}
+.map>svg{position:absolute;inset:0;width:100%;height:100%}
 .map .waves{position:absolute;inset:0;opacity:.5;background-image:repeating-linear-gradient(0deg,transparent 0 13px,rgba(233,221,198,.05) 13px 14px)}
 #island{transition:opacity .7s ease}
 #coast{fill:var(--tufo);stroke:var(--tufo);stroke-width:1;stroke-linejoin:round}
@@ -71,9 +84,7 @@ button{font:inherit;color:inherit}
 .office rect{fill:var(--ink)}
 .office text{font-family:var(--disp);font-size:11px;font-weight:600;fill:var(--ink)}
 
-.map-head{position:absolute;z-index:3;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:22px clamp(18px,3vw,40px)}
-.logo{display:flex;align-items:center;gap:12px;text-decoration:none;font-family:var(--disp);font-weight:600;font-size:15px;color:var(--tufo)}
-.logo i{width:32px;height:32px;border-radius:50%;border:1.5px solid currentColor;display:grid;place-items:center;font-style:italic;font-family:var(--serif);font-size:19px}
+.map-head{position:absolute;z-index:3;top:0;right:clamp(18px,3vw,40px);height:68px;display:flex;align-items:center}
 .back{white-space:nowrap;background:var(--tufo);color:var(--ink);border:0;border-radius:999px;padding:8px 16px;font-family:var(--disp);font-size:14px;font-weight:500;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .4s}
 .back.on{opacity:1;pointer-events:auto}
 .map-title{position:absolute;z-index:2;left:clamp(18px,3vw,40px);bottom:clamp(20px,4vh,44px);pointer-events:none;max-width:80%}
@@ -81,7 +92,6 @@ button{font:inherit;color:inherit}
 .map-title h1 b,.map-title h2 b{font-weight:300}
 .map-title p{font-family:var(--serif);font-style:italic;font-size:16px;color:rgba(233,221,198,.75);margin-top:12px}
 .map-title .swap{transition:opacity .5s}
-.map.incity .logo{color:var(--ink)}
 .map.incity .map-title{background:var(--tufo);padding:16px 22px 14px;border-radius:3px;box-shadow:0 18px 40px -20px rgba(19,38,42,.5)}
 .map.incity .map-title h2{color:var(--ink)}
 .map.incity .map-title p{color:var(--muted)}
@@ -89,10 +99,7 @@ button{font:inherit;color:inherit}
 .note{position:absolute;z-index:2;right:clamp(18px,3vw,40px);bottom:76px;max-width:22ch;text-align:right;line-height:1.35;font-family:var(--disp);font-size:13px;color:rgba(233,221,198,.75)}
 
 /* pannello */
-.panel{min-width:0;display:flex;flex-direction:column;overflow:auto;background:var(--tufo);border-left:1px solid var(--tufo-2)}
-.panel nav{display:flex;justify-content:flex-end;gap:22px;padding:24px clamp(18px,3vw,40px) 0;font-family:var(--disp);font-size:14px}
-.panel nav a{text-decoration:none}
-.panel nav a:hover{text-decoration:underline;text-underline-offset:4px}
+.panel{min-width:0;display:flex;flex-direction:column;overflow:auto;padding-top:52px;background:var(--tufo);border-left:1px solid var(--tufo-2)}
 .pbody{min-width:0;padding:clamp(24px,4vh,48px) clamp(18px,3vw,40px) 40px;flex:1;display:flex;flex-direction:column}
 .view{animation:viewIn .55s var(--ease)}
 @keyframes viewIn{from{opacity:0;transform:translateY(14px)}}
@@ -134,7 +141,7 @@ button{font:inherit;color:inherit}
 .deck-nav{display:flex;justify-content:space-between;align-items:center;margin-top:22px;padding-top:14px;border-top:1px solid var(--ink);font-family:var(--disp);font-size:14px}
 .deck-nav div{display:flex;gap:10px}
 .deck-nav button{width:40px;height:40px;border-radius:50%;border:1px solid var(--ink);background:none;cursor:pointer;font-size:18px;line-height:1}
-.deck-nav button:hover:not(:disabled){background:var(--ink);color:var(--tufo)}
+@media (hover:hover){.deck-nav button:hover:not(:disabled){background:var(--ink);color:var(--tufo)}}
 .deck-nav button:disabled{opacity:.3;cursor:default}
 .detail h3{font-family:var(--disp);font-weight:400;font-size:clamp(38px,3.6vw,58px);line-height:.98;letter-spacing:-.03em;margin:22px 0 6px}
 .detail .where{font-style:italic;color:var(--muted)}
@@ -144,7 +151,7 @@ button{font:inherit;color:inherit}
 .detail-nav{display:flex;justify-content:space-between;margin-top:auto;padding-top:28px;font-family:var(--disp);font-size:14px}
 .detail-nav button{background:none;border:0;cursor:pointer;padding:6px 0;border-bottom:1px solid currentColor}
 .linkbtn{background:none;border:0;cursor:pointer;font-family:var(--disp);font-size:14px;border-bottom:1px solid currentColor;padding:0 0 2px}
-.pbody .kicker{font-family:var(--disp);font-size:14px;color:var(--muted);margin-bottom:14px;display:flex;justify-content:space-between}
+.pbody .kicker{font-family:var(--disp);font-size:14px;color:var(--muted);margin-bottom:14px;display:flex;justify-content:space-between;align-items:baseline}
 
 /* ================= sezioni ================= */
 .wrap{padding-left:clamp(18px,4vw,56px);padding-right:clamp(18px,4vw,56px)}
@@ -175,7 +182,8 @@ button{font:inherit;color:inherit}
 form{display:grid;gap:20px;align-content:start}
 label{display:grid;gap:4px;font-family:var(--disp);font-size:14px;color:var(--muted)}
 input,select,textarea{font-family:var(--serif);font-size:18px;color:var(--ink);background:transparent;border:0;border-bottom:1.5px solid var(--ink);padding:8px 0;border-radius:0}
-input:focus,select:focus,textarea:focus{outline:none;border-color:var(--sea-2);background:rgba(233,198,70,.12)}
+select{-webkit-appearance:none;appearance:none;width:100%;min-height:46px;padding-right:28px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%2313262A' stroke-width='1.5'%3E%3Cpath d='M1 1.5l5 5 5-5'/%3E%3C/svg%3E") no-repeat right 4px center}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--sea-2);background-color:rgba(233,198,70,.12)}
 textarea{min-height:100px;resize:vertical}
 .send{justify-self:start;background:var(--ink);color:var(--tufo);border:0;border-radius:999px;padding:14px 28px;font-family:var(--disp);font-weight:500;font-size:16px;cursor:pointer;transition:background .3s,color .3s}
 .send:hover{background:var(--sulfur);color:var(--ink)}
@@ -186,13 +194,21 @@ footer a{text-decoration:none}
 @media (max-width:900px){
   .app{grid-template-columns:minmax(0,1fr);height:auto}
   .map{height:auto;aspect-ratio:1/1.12;min-height:0}
-  .logo span{display:none}
+  .nome{display:none}
   .map-title{left:14px;bottom:14px}
   .map.incity .map-title{padding:10px 14px 8px}
   .map-title h1,.map-title h2{font-size:clamp(28px,8vw,40px)!important}
   .map-title p{font-size:14px;margin-top:6px}
-  .panel{border-left:0;overflow:visible}
-  .panel nav{justify-content:flex-start}
+  .panel{border-left:0;overflow:visible;padding-top:0}
+  /* telefono: menu sopra la mappa; dentro una città serve lo sfondo pieno per leggerlo */
+  .top{height:64px;grid-template-columns:auto 1fr}
+  .top nav{background:none;color:var(--tufo)}
+  .top.solid nav,body:has(.map.incity) .top nav{color:var(--ink)}
+  body:has(.map.incity) .top{background:var(--tufo);border-color:var(--tufo-2)}
+  /* la mappa della città parte sotto l'header e il ritorno sta in basso: niente punti coperti */
+  .map>.citymap{top:64px;height:calc(100% - 64px)}
+  .map-head{top:auto;bottom:14px;right:14px;height:auto}
+  .pbody{scroll-margin-top:64px}
   .city text{font-size:19px}
   .city text.n{font-size:13px}
   .map-title h1,.map-title h2{font-size:clamp(34px,10vw,56px)}
@@ -207,8 +223,14 @@ footer a{text-decoration:none}
   .citymap .lbl{font-size:17px}
   .pin text,.office text{font-size:19px}
   .pin circle:not(.hit){r:11}
-  .panel nav a,.offices a,footer a,.linkbtn{display:inline-block;padding:8px 0}
+  .top nav a,.offices a,footer a,.linkbtn{display:inline-block;padding:8px 0}
   .contact-grid .big{padding:6px 0}
+  .band a{display:inline-block;padding:6px 0}
+  .member h3{line-height:1.15;margin-bottom:6px}
+  .detail-nav button{padding:10px 0}
+  /* miniature abbastanza grandi per il dito: scorrono di lato */
+  .thumbs{grid-auto-columns:72px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
+  .thumbs::-webkit-scrollbar{display:none}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
@@ -217,6 +239,12 @@ footer a{text-decoration:none}
 </style>
 </head>
 <body>
+<script src="logo.js"></script>
+
+<header class="top" id="top">
+  <a class="logo" href="#" aria-label="Pucciocollodoro Architetti"><svg class="simbolo" aria-hidden="true"><use href="#logo-simbolo"/></svg><svg class="nome" aria-hidden="true"><use href="#logo-nome"/></svg></a>
+  <nav><a href="#studio">Studio</a><a href="#contatti">Contatti</a></nav>
+</header>
 
 <section class="app" aria-label="Mappa dei progetti">
   <div class="map" id="map">
@@ -272,7 +300,6 @@ footer a{text-decoration:none}
     </svg>
 
     <div class="map-head">
-      <a class="logo" href="#"><i>&amp;</i><span>Puccio Collodoro Architetti</span></a>
       <button class="back" id="back" type="button">Tutta la Sicilia</button>
     </div>
     <div class="map-title"><div class="swap" id="mapTitle" aria-live="polite"><h1>La Sicilia,<br><b>un progetto alla volta.</b></h1><p>Scegli una città per entrare.</p></div></div>
@@ -280,7 +307,6 @@ footer a{text-decoration:none}
   </div>
 
   <aside class="panel">
-    <nav><a href="#studio">Studio</a><a href="#contatti">Contatti</a></nav>
     <div class="pbody" id="pbody"></div>
   </aside>
 </section>
@@ -482,6 +508,10 @@ const up=()=>{if(inProject)openCity(current);else if(current)toIsland()};
 back.onclick=up;
 addEventListener('keydown',e=>{if(e.key==='Escape')up()});
 home();
+
+/* header: sfondo pieno appena si scende */
+const topBar=document.getElementById('top'),onScroll=()=>topBar.classList.toggle('solid',scrollY>8);
+addEventListener('scroll',onScroll,{passive:true});onScroll();
 
 /* form */
 document.getElementById('form').onsubmit=e=>{e.preventDefault();document.getElementById('ok').textContent=e.target.checkValidity()?'Richiesta registrata. È una versione dimostrativa: il modulo non invia nulla.':'Inserisci nome ed email per inviare la richiesta.'};
