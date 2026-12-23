@@ -38,8 +38,9 @@ img{display:block;max-width:100%}
 .top nav a{text-decoration:none;color:var(--ivory);opacity:.8;transition:opacity .3s}
 .top nav a:hover{opacity:1}
 .top nav.r{justify-content:flex-end}
-.logo{font-family:var(--serif);font-size:24px;font-weight:400;text-decoration:none;letter-spacing:.02em;white-space:nowrap}
-.logo em{font-style:italic;color:var(--champagne);padding:0 .15em}
+.logo{display:flex;align-items:center;gap:12px;color:var(--ivory)}
+.simbolo{width:26px;height:40px;flex:none}
+.nome{width:168px;height:22px;flex:none}
 .appt{border:1px solid rgba(200,173,128,.55);padding:8px 18px;border-radius:999px}
 .appt:hover{border-color:var(--champagne)}
 
@@ -157,6 +158,7 @@ form{max-width:760px;margin:70px auto 0;display:grid;grid-template-columns:1fr 1
 label{display:grid;gap:4px;font-size:13px;color:var(--stone)}
 input,select,textarea{font:inherit;font-size:17px;color:var(--ivory);background:transparent;border:0;border-bottom:1px solid rgba(200,173,128,.35);padding:10px 0;border-radius:0}
 input:focus,select:focus,textarea:focus{outline:none;border-color:var(--champagne)}
+select{-webkit-appearance:none;appearance:none;width:100%;min-height:46px;padding-right:28px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%23C8AD80' stroke-width='1.5'%3E%3Cpath d='M1 1.5l5 5 5-5'/%3E%3C/svg%3E") no-repeat right 4px center}
 select option{color:var(--velvet)}
 textarea{resize:vertical;min-height:90px}
 .full{grid-column:1/-1}
@@ -176,16 +178,27 @@ footer{padding-top:80px;padding-bottom:40px;border-top:1px solid rgba(200,173,12
 .foot h5{font-family:var(--serif);font-weight:400;font-size:20px;margin-bottom:8px;color:var(--ivory)}
 .foot a{text-decoration:none;color:#CFC6BA}
 .foot a:hover{color:var(--champagne)}
-.foot .logo{font-size:30px}
+.foot .logo{display:inline-flex;flex-direction:column;gap:14px;color:var(--ivory)}
+.foot .simbolo{width:58px;height:90px}
+.foot .nome{width:184px;height:24px}
 .legal{display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;margin-top:60px;font-size:12px;color:var(--stone)}
 
 @media (max-width:900px){
   .top{grid-template-columns:1fr auto}
   .top nav.l{display:none}
   .top nav.r a:not(.appt){display:none}
-  .logo{font-size:18px}
+  .logo{gap:10px}
+  .top .nome{width:138px;height:18px}
   .appt{padding:6px 12px;font-size:13px}
-  .tabs{gap:22px}
+  /* i filtri escono dal bordo: si capisce che scorrono */
+  .tabs{gap:18px;margin-right:calc(-1*clamp(20px,5vw,80px));padding-right:20px;scrollbar-width:none}
+  .tabs::-webkit-scrollbar{display:none}
+  .tabs button sup{font-size:11px}
+  .founders h4{font-size:clamp(19px,5.4vw,24px)}
+  .sheet .nav button{padding:10px 0}
+  /* il velo di grana sta fisso sopra tutto: Safari legge quello e non colora la zona dell'orologio come il menu */
+  body::before{display:none}
+  .top.solid{background:var(--velvet);-webkit-backdrop-filter:none;backdrop-filter:none}
   #heroName{font-size:16px}
   .arch-wrap{width:66vw;height:62vh}
   .hero h1{transform:none;top:auto;bottom:140px;flex-direction:column;align-items:center}
@@ -210,7 +223,6 @@ footer{padding-top:80px;padding-bottom:40px;border-top:1px solid rgba(200,173,12
   .foot{grid-template-columns:1fr 1fr}
   .foot>div{min-width:0}
   .foot>div:first-child{grid-column:1/-1}
-  .foot .logo{font-size:26px}
 }
 /* telefono: aree di tocco comode e schermo reale sotto la barra del browser */
 @media (max-width:900px){
@@ -224,6 +236,7 @@ footer{padding-top:80px;padding-bottom:40px;border-top:1px solid rgba(200,173,12
   .appt{padding:9px 14px}
   .tabs button{padding-top:8px}
 }
+@media (max-width:360px){.top .nome{display:none}}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01s!important;animation-delay:0s!important;transition-duration:.01s!important}
   html{scroll-behavior:auto}
@@ -231,10 +244,11 @@ footer{padding-top:80px;padding-bottom:40px;border-top:1px solid rgba(200,173,12
 </style>
 </head>
 <body>
+<script src="logo.js"></script>
 
 <header class="top pad" id="top">
   <nav class="l"><a href="#opere">Opere</a><a href="#studio">Studio</a><a href="#metodo">Metodo</a></nav>
-  <a class="logo" href="#">Puccio<em>&amp;</em>Collodoro</a>
+  <a class="logo" href="#" aria-label="Pucciocollodoro Architetti"><svg class="simbolo" aria-hidden="true"><use href="#logo-simbolo"/></svg><svg class="nome" aria-hidden="true"><use href="#logo-nome"/></svg></a>
   <nav class="r"><a class="appt" href="#incontro">Incontro privato</a></nav>
 </header>
 
@@ -343,7 +357,7 @@ footer{padding-top:80px;padding-bottom:40px;border-top:1px solid rgba(200,173,12
 
   <footer>
     <div class="foot" style="text-align:left">
-      <div><a class="logo" href="#">Puccio<em>&amp;</em>Collodoro</a></div>
+      <div><a class="logo" href="#" aria-label="Pucciocollodoro Architetti"><svg class="simbolo" aria-hidden="true"><use href="#logo-simbolo"/></svg><svg class="nome" aria-hidden="true"><use href="#logo-nome"/></svg></a></div>
       <div><h5>Palermo</h5><a href="https://maps.google.com/?q=Via+XII+Gennaio+18+Palermo" target="_blank" rel="noopener">Via XII Gennaio 18<br>90141 Palermo</a></div>
       <div><h5>Gela</h5><a href="https://maps.google.com/?q=Via+Mazara+del+Vallo+35+Gela" target="_blank" rel="noopener">Via Mazara del Vallo 35<br>93012 Gela (CL)</a></div>
       <div><h5>Contatti</h5><a href="mailto:info@pucciocollodoro.it">info@pucciocollodoro.it</a><br><a href="tel:+393517848452">+39 351 784 8452</a></div>
