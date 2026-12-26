@@ -13,10 +13,10 @@
   --disp:"Archivo",sans-serif; --body:"Spectral",Georgia,serif;
 }
 *{box-sizing:border-box;margin:0;padding:0}
-body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:18px;line-height:1.65;font-weight:300;transition:background-color .9s ease,color .9s ease;-webkit-font-smoothing:antialiased}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:18px;line-height:1.65;font-weight:300;transition:background-color .5s ease;-webkit-font-smoothing:antialiased}
 a{color:inherit}
 /* texture di sfondo: cambia col materiale */
-#tex{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.14;transition:opacity .9s}
+#tex{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.14;transition:opacity .22s}
 #tex.t-pietra{background-color:transparent;filter:invert(1)}
 img{display:block;max-width:100%}
 :focus-visible{outline:2px solid currentColor;outline-offset:4px}
@@ -36,10 +36,13 @@ header nav a:hover{text-decoration:underline;text-underline-offset:5px}
 .hero h1{font-size:clamp(44px,min(6.7vw,13vh),140px);max-width:21ch;text-wrap:balance}
 .hero-row{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:clamp(24px,4vh,48px);align-items:end}
 .hero-row p{max-width:52ch;font-size:clamp(18px,1.5vw,21px)}
-.hero-row .hint{font-family:var(--disp);font-size:15px;color:var(--soft);justify-self:end;text-align:right;max-width:32ch}
+.hero-row .hint{font-family:var(--disp);font-size:15px;color:var(--soft);justify-self:end;text-align:right;max-width:48ch}
+.hint button{all:unset;cursor:pointer;color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+.hint button:focus-visible{outline:2px solid currentColor;outline-offset:3px}
 
 /* campionario */
 .swatches{display:grid;grid-template-columns:repeat(6,1fr);gap:clamp(10px,1.6vw,24px);margin-top:clamp(28px,5vh,52px)}
+#materiali{scroll-margin-top:40px}
 .sw{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;gap:10px}
 .sw .chip{aspect-ratio:1;border-radius:3px;background-repeat:no-repeat;transition:transform .5s cubic-bezier(.2,.7,.2,1),box-shadow .5s;box-shadow:0 1px 0 rgba(0,0,0,.08)}
 .sw:hover .chip{transform:translateY(-8px)}
@@ -62,8 +65,8 @@ header nav a:hover{text-decoration:underline;text-underline-offset:5px}
 .t-metallo{background-color:#A9C1B6;background-image:radial-gradient(circle,rgba(40,60,52,.55) 2.2px,transparent 2.6px);background-size:12px 12px}
 
 /* barra campioni fissa: compare quando il campionario è scrollato via */
-.bar{position:fixed;top:0;left:0;right:0;z-index:5;display:flex;justify-content:center;gap:clamp(4px,1vw,14px);padding:10px 16px;background:color-mix(in srgb,var(--bg) 90%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--rule);transform:translateY(-100%);visibility:hidden;transition:transform .35s ease,visibility 0s .35s,background-color .9s}
-.bar.on{transform:none;visibility:visible;transition:transform .35s ease,visibility 0s,background-color .9s}
+.bar{position:fixed;top:0;left:0;right:0;z-index:5;display:flex;justify-content:center;gap:clamp(4px,1vw,14px);padding:10px 16px;background:var(--bg);border-bottom:1px solid var(--rule);transform:translateY(-100%);visibility:hidden;transition:transform .35s ease,visibility 0s .35s,background-color .9s}
+.bar.on{transform:none;visibility:visible;transition:transform .35s ease,visibility 0s,background-color .5s ease}
 /* logo alle due estremità della barra; se non c'è posto resta il simbolo */
 .bar .logo{position:absolute;top:50%;transform:translateY(-50%)}
 .bar .sx{left:clamp(20px,4.5vw,64px)}
@@ -77,24 +80,33 @@ header nav a:hover{text-decoration:underline;text-underline-offset:5px}
 .mini:focus-visible{outline:2px solid currentColor;outline-offset:2px}
 
 /* risultati */
-.result{padding-top:clamp(90px,10vw,150px);padding-bottom:clamp(60px,8vw,110px)}
-.result-head{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:end;border-bottom:1px solid var(--rule);padding-bottom:28px}
-.result-head{scroll-margin-top:96px}
-.result-head h2{font-size:clamp(40px,6vw,96px)}
-.result-head p{max-width:40ch;font-size:clamp(19px,1.7vw,24px);line-height:1.5}
-.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(20px,3vw,44px) clamp(16px,2vw,28px);margin-top:48px}
-.grid{align-items:start;transition:opacity .25s ease}
-.grid.out{opacity:0}
-/* righe 7+5 e 5+7: ogni riga si chiude, con qualsiasi numero di card */
-.proj{grid-column:span 7;animation:in .7s cubic-bezier(.2,.7,.2,1) both}
-.proj:nth-child(4n+2),.proj:nth-child(4n+3){grid-column:span 5}
-.proj:nth-child(even){margin-top:clamp(0px,7vw,110px)}
+.result{padding-top:clamp(70px,7vw,110px);padding-bottom:clamp(56px,6vw,90px);--h:clamp(280px,calc(100vh - 380px),660px)}
+.result-head{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:clamp(28px,4vw,64px);align-items:end;border-bottom:1px solid var(--rule);padding-bottom:22px;scroll-margin-top:80px}
+.result-head h2{font-size:clamp(40px,5.2vw,88px)}
+.result-head p{max-width:58ch;font-size:clamp(17px,1.35vw,21px);line-height:1.45;text-wrap:pretty}
+/* la linea sotto il titolo si riempie mentre si scorre */
+.linea{position:absolute;left:0;bottom:-1px;height:2px;width:100%;background:currentColor;transform:scaleX(0);transform-origin:0 0}
+.steps{display:flex;align-items:center;gap:8px;font-family:var(--disp);font-size:15px}
+.steps span{margin-right:10px;color:var(--soft);white-space:nowrap;font-variant-numeric:tabular-nums}
+.steps button{width:44px;height:44px;border:1.5px solid currentColor;border-radius:50%;background:none;color:inherit;font-size:18px;line-height:1;cursor:pointer;transition:background-color .2s,color .2s,opacity .2s}
+.steps button:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+.steps button:disabled{opacity:.3;cursor:default}
+@media (hover:hover){.steps button:hover:not(:disabled){background:var(--ink);color:var(--bg)}}
+/* striscia: foto alte uguali, larghe secondo il loro formato; esce dai bordi della pagina */
+.grid{display:flex;align-items:flex-start;gap:clamp(16px,1.8vw,28px);margin:26px calc(-1*clamp(20px,4.5vw,64px)) 0;padding:0 clamp(20px,4.5vw,64px);scroll-padding-inline:clamp(20px,4.5vw,64px);overflow:auto hidden;overscroll-behavior-x:contain;scrollbar-width:none;cursor:grab;min-height:calc(var(--h) + 176px)}
+.grid::-webkit-scrollbar{display:none}
+.grid:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+/* cambio materiale: testata e progetti svaniscono e tornano insieme, senza spostarsi */
+.result-head>*,.grid{transition:opacity .22s ease}
+.result.out .result-head>*,.result.out .grid{opacity:0}
+.grid.drag,.g-strip.drag{cursor:grabbing;user-select:none;-webkit-user-select:none}
+.proj{flex:0 0 auto;width:calc(var(--h)*1.5)}
+.proj.v{width:calc(var(--h)*.76)}
 .proj button{all:unset;box-sizing:border-box;display:block;width:100%;cursor:pointer}
-.proj button:focus-visible{outline:2px solid currentColor;outline-offset:6px}
-.proj figure{overflow:hidden;border-radius:2px;background:var(--rule)}
-.proj img{width:100%;aspect-ratio:3/2;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
-.proj button:hover img{transform:scale(1.03)}
-.proj:nth-child(4n+2) img.v,.proj:nth-child(4n+3) img.v{aspect-ratio:4/5}
+.proj button:focus-visible{outline:2px solid currentColor;outline-offset:-4px}
+.proj figure{height:var(--h);overflow:hidden;border-radius:2px;background:var(--rule)}
+.proj img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+@media (hover:hover){.proj button:hover img{transform:scale(1.03)}}
 /* galleria del progetto, nel colore del materiale scelto */
 dialog{border:0;margin:0;width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;background:var(--bg);color:var(--ink)}
 /* senza, Safari scurisce la barra dell'orologio */
@@ -104,17 +116,35 @@ dialog[open]{display:flex;flex-direction:column;animation:in .5s cubic-bezier(.2
 .g-head h3{font-size:clamp(30px,4vw,64px)}
 .g-head p{font-family:var(--disp);font-size:16px;color:var(--soft);margin-top:8px}
 .g-close{flex:none;font-family:var(--disp);font-size:15px;font-weight:600;color:inherit;background:none;border:1.5px solid currentColor;border-radius:99px;padding:9px 18px;cursor:pointer}
-.g-strip{flex:1;min-height:0;display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x proximity;scroll-padding-inline:clamp(20px,4.5vw,64px)}
+dialog:focus{outline:none}
+.g-strip{flex:1;min-height:0;display:flex;gap:14px;overflow:auto hidden;overscroll-behavior-x:contain;scrollbar-width:none;cursor:grab;scroll-padding-inline:clamp(20px,4.5vw,64px)}
+.g-strip::-webkit-scrollbar{display:none}
 .g-strip img{flex:0 0 auto;height:100%;aspect-ratio:3/2;object-fit:cover;scroll-snap-align:start;border-radius:2px;background:var(--rule)}
 .g-strip img.v{aspect-ratio:2/3}
-.g-txt{max-width:74ch;padding-top:22px;padding-bottom:28px}
+/* sotto le foto: racconto, scheda e frecce su una riga; la linea in alto avanza con le foto */
+.g-foot{position:relative;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr) auto;grid-template-rows:auto 1fr;gap:20px clamp(32px,5vw,80px);align-items:start;margin:22px clamp(20px,4.5vw,64px) 0;padding:22px 0 30px;border-top:1px solid var(--rule)}
+.g-foot .linea{top:-1px;bottom:auto}
+.g-foot>p,.g-dati{grid-row:1/3}
+.g-foot .steps{justify-content:flex-end}
+.g-next{all:unset;box-sizing:border-box;grid-column:3;align-self:end;cursor:pointer;text-align:right;font-family:var(--disp);font-size:18px;font-weight:600;font-stretch:110%;line-height:1.35}
+.g-next span{display:block;font-size:14px;font-weight:400;font-stretch:100%;color:var(--soft);margin-bottom:3px}
+.g-next b{font-weight:inherit;text-decoration:underline transparent;text-underline-offset:4px;transition:text-decoration-color .2s}
+.g-next:hover b{text-decoration-color:currentColor}
+.g-next:focus-visible{outline:2px solid currentColor;outline-offset:6px}
+.g-foot p{font-size:clamp(17px,1.35vw,21px);line-height:1.5;text-wrap:pretty}
+.g-dati{display:flex;flex-wrap:wrap;gap:16px clamp(24px,2.6vw,40px);font-family:var(--disp);font-size:16px;line-height:1.35}
+.g-dati dt{color:var(--soft);font-size:14px;margin-bottom:3px}
+.g-dati dd{font-weight:500}
+.g-dati .riga{flex:0 0 100%}
+.g-dati dd::first-letter{text-transform:uppercase}
 .proj h3{font-size:clamp(22px,2.2vw,32px);margin-top:16px}
 .proj .where{font-family:var(--disp);font-size:16px;color:var(--soft);margin-top:4px}
-.proj p{margin-top:10px;max-width:46ch}
-/* card finale: riempie la riga quando i progetti sono dispari */
-.proj.more{display:flex;align-items:flex-end;aspect-ratio:3/2;border:1px solid var(--rule);border-radius:2px;padding:clamp(18px,2vw,28px);text-decoration:none;font-size:clamp(22px,2.2vw,32px);transition:background-color .3s}
-.proj.more:hover{background:var(--rule)}
-@keyframes in{from{opacity:0;transform:translateY(30px)}}
+.proj p{margin-top:10px;max-width:62ch;text-wrap:pretty}
+/* card finale: chiude la striscia */
+.proj.more{display:flex;align-items:flex-end;width:calc(var(--h)*.76);height:var(--h);border:1px solid var(--rule);border-radius:2px;padding:clamp(18px,2vw,28px);font-size:clamp(22px,2.2vw,32px);background:none;color:inherit;text-align:left;cursor:pointer;transition:background-color .3s}
+.proj.more:focus-visible{outline:2px solid currentColor;outline-offset:-4px}
+@media (hover:hover){.proj.more:hover{background:var(--rule)}}
+@keyframes in{from{opacity:0;transform:translateX(60px)}}
 
 /* studio */
 .studio{border-top:1px solid var(--rule);padding-top:clamp(72px,6.5vw,110px);padding-bottom:clamp(72px,6.5vw,110px);display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);grid-template-rows:auto auto 1fr;column-gap:clamp(32px,5vw,88px)}
@@ -130,7 +160,7 @@ dialog[open]{display:flex;flex-direction:column;animation:in .5s cubic-bezier(.2
 .team img{width:100%;height:100%;object-fit:cover;object-position:50% 14%;filter:grayscale(1) contrast(1.05);mix-blend-mode:multiply}
 
 /* contatti */
-.contact{background:var(--ink);color:#EAE6DF;padding-top:clamp(80px,9vw,130px);padding-bottom:32px;transition:background-color .9s}
+.contact{background:var(--ink);color:#EAE6DF;padding-top:clamp(80px,9vw,130px);padding-bottom:32px;transition:background-color .5s ease}
 .contact h2{font-size:clamp(42px,7vw,120px);max-width:12ch}
 .contact-grid{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:32px;margin-top:64px}
 .contact-grid h4{font-family:var(--disp);font-weight:600;font-size:15px;margin-bottom:8px}
@@ -143,7 +173,15 @@ dialog[open]{display:flex;flex-direction:column;animation:in .5s cubic-bezier(.2
 .social a{padding:8px 0}
 
 @media (max-width:900px){
-  .hero-row,.result-head,.studio,.contact-grid{grid-template-columns:1fr}
+  .hero-row,.studio,.contact-grid{grid-template-columns:1fr}
+  /* foto verticali: su telefono riempiono lo schermo; si ferma una casa alla volta */
+  .result{--h:max(240px,min(92vw,54svh))}
+  .result-head{grid-template-columns:1fr auto;gap:14px 20px;padding-bottom:20px}
+  .result-head p{grid-column:1/-1;grid-row:2}
+  .steps button{display:none}
+  .steps span{margin:0 0 6px}
+  .grid{margin-top:20px;gap:14px;min-height:0;scroll-snap-type:x mandatory}
+  .proj,.proj.v,.proj.more{width:calc(var(--h)*.86);scroll-snap-align:start}
   .studio{grid-template-rows:none}
   .studio .lead,.studio .lead+p{max-width:46ch;font-size:inherit;line-height:inherit}
   .studio .lead+p{margin-top:18px;padding-top:0;border:0}
@@ -157,13 +195,18 @@ dialog[open]{display:flex;flex-direction:column;animation:in .5s cubic-bezier(.2
   .sw[aria-pressed="true"] .chip{transform:translateY(-10px)}
   .mini{padding:10px 12px 10px 10px}
   .mini i{width:20px;height:20px}
-  .hero-row .hint{justify-self:start;text-align:left}
-  .g-strip{flex:none}
+  .hero-row .hint{justify-self:start;text-align:left;max-width:none}
+  .g-strip{flex:none;scroll-snap-type:x proximity}
+  .g-foot{grid-template-columns:1fr;grid-template-rows:none;gap:22px;margin-top:18px;padding-top:16px}
+  .g-foot .steps{order:-1;min-height:0;margin:0 0 -8px;padding:0}
+  .g-foot .steps button{display:none}
+  .g-foot .steps{justify-content:flex-start}
+  .g-foot>p,.g-dati{grid-row:auto}
+  .g-next{grid-column:1;width:100%;text-align:left;border-top:1px solid var(--rule);padding-top:16px}
   /* stessa altezza per tutte: niente vuoti sotto le foto orizzontali */
   .g-strip img{height:54vw;width:auto}
   .mini span{display:none}
-  .bar{gap:2px;background:var(--bg);-webkit-backdrop-filter:none;backdrop-filter:none}
-  .proj,.proj:nth-child(n){grid-column:1/-1;margin-top:0}
+  .bar{gap:2px}
   header nav{gap:14px;font-size:14px}
   .nome{display:none}
 }
@@ -194,17 +237,19 @@ dialog[open]{display:flex;flex-direction:column;animation:in .5s cubic-bezier(.2
   <h1 class="d">Ogni spazio comincia da un materiale.</h1>
   <div class="hero-row">
     <p>Siamo uno studio di architettura e interni tra Palermo e Gela. Il rovere sotto i piedi, la pietra lavica alle pareti, il marmo di un lavabo monolitico: i materiali sono il filo dei nostri progetti.</p>
-    <p class="hint">Scegli un materiale dal campionario per vedere dove l'abbiamo usato. <span aria-hidden="true">↓</span></p>
+    <p class="hint">Scegli un materiale dal campionario per vedere dove l'abbiamo usato, o <button type="button" data-tutti>guarda tutti i progetti</button>. <span aria-hidden="true">↓</span></p>
   </div>
   <div class="swatches" id="materiali" role="group" aria-label="Campionario materiali"></div>
 </section>
 
 <section class="result pad">
-  <div class="result-head" aria-live="polite" aria-atomic="true">
+  <div class="result-head">
     <h2 class="d" id="mName">Legno</h2>
-    <p id="mDesc"></p>
+    <p id="mDesc" aria-live="polite"></p>
+    <div class="steps"><span id="gN"></span><button type="button" id="gPrev" aria-label="Progetto precedente">←</button><button type="button" id="gNext" aria-label="Progetto successivo">→</button></div>
+    <i class="linea" id="prog" aria-hidden="true"></i>
   </div>
-  <div class="grid" id="grid"></div>
+  <div class="grid" id="grid" tabindex="0" role="group" aria-label="Progetti con questo materiale"></div>
 </section>
 
 <section class="studio pad" id="studio">
@@ -219,10 +264,16 @@ dialog[open]{display:flex;flex-direction:column;animation:in .5s cubic-bezier(.2
   </ul>
 </section>
 
-<dialog id="gal" aria-labelledby="gTitle">
+<dialog id="gal" aria-labelledby="gTitle" tabindex="-1">
   <div class="g-head pad"><div><h3 class="d" id="gTitle"></h3><p id="gWhere"></p></div><button class="g-close" id="gClose" type="button">Chiudi</button></div>
   <div class="g-strip pad" id="gStrip" tabindex="0" role="group" aria-label="Foto del progetto"></div>
-  <p class="g-txt pad" id="gTxt"></p>
+  <div class="g-foot">
+    <p id="gTxt"></p>
+    <dl class="g-dati" id="gDati"></dl>
+    <div class="steps"><span id="fN"></span><button type="button" id="fPrev" aria-label="Foto precedente">←</button><button type="button" id="fNext" aria-label="Foto successiva">→</button></div>
+    <button class="g-next" id="gNextP" type="button"><span>Progetto successivo</span><b></b> →</button>
+    <i class="linea" id="fProg" aria-hidden="true"></i>
+  </div>
 </dialog>
 
 <section class="contact pad" id="contatti">
@@ -240,7 +291,7 @@ dialog[open]{display:flex;flex-direction:column;animation:in .5s cubic-bezier(.2
 <script src="barra.js"></script>
 <script>
 const M={
- rovere:{t:0.14,n:'Legno',bg:'#D2B48F',ink:'#2B2015',dark:'#3A2C1D',d:"Rovere naturale e teak: parquet a spina, arredi su misura, testate dei letti, scale rivestite e librerie in legno massello."},
+ rovere:{t:0.14,n:'Legno',bg:'#D2B48F',ink:'#2B2015',dark:'#3A2C1D',d:"Rovere naturale, teak e olmo: parquet a spina, arredi su misura, testate dei letti, scale rivestite e librerie in legno massello."},
  marmo:{t:0.14,n:'Marmo',bg:'#E6E3DE',ink:'#262422',dark:'#2E2C2A',d:"Dal marmo Billiemi al marmo bianco al nero Marquinia: scale, lavabi e isole."},
  pietra:{t:0.12,n:'Pietra',bg:'#4A4540',ink:'#EDE7DF',dark:'#25221F',d:"Spesso è già lì, nascosta da vecchi interventi: la riportiamo alla luce. Altre volte la portiamo noi, in lastre grigie o in pietra lavica."},
  resina:{t:0.12,n:'Resina',bg:'#E6C3B9',ink:'#3A2320',dark:'#4A2E29',d:"Dal pavimento di una zona cucina all'effetto vellutato di una suite."},
@@ -265,20 +316,31 @@ const USO={
  cortile:{pietra:"Murature storiche riportate alla luce e rivestimenti murali in pietra lavica.",ceramica:"Gres a spina di pesce bicolore e un bancone in piastrelle verde petrolio."},
  archi:{pietra:"La pietra dei muri portanti, nascosta da interventi precedenti, è stata riportata a vista.",ceramica:"Il forno è rivestito in piastrelle smaltate verdi."},
  torino:{metallo:"Lamiera microforata verde pastello attraversa tutti gli ambienti; in rosa antico nella sala da tè."},
- melania:{marmo:"Marmo bianco, scelto con resina e tessuto rosa cipria, metallo dorato e parquet naturale.",resina:"Resina e tessuto rosa cipria, per le finiture \"pop\" del negozio.",metallo:"Metallo dorato."}
+ melania:{marmo:"Marmo bianco, scelto con resina e tessuto rosa cipria, metallo dorato e parquet naturale.",resina:"Resina e tessuto rosa cipria, per le finiture \"pop\" del negozio.",metallo:"Metallo dorato."},
+ patio:{rovere:"Il rovere naturale della scala, al centro della casa.",ceramica:"Gres porcellanato grigio di grande formato in tutta la casa, anche sulla parete della scala.",metallo:"Una scala a chiocciola interamente in ferro, che porta alla terrazza."},
+ zummo:{rovere:"Espositori e arredi in legno, per mettere in risalto il pane appena sfornato."},
+ ciccio:{ceramica:"Pavimento in gres con motivo geometrico.",metallo:"Il bancone è in lamiera ondulata cromata; nella sala, un'installazione in ferro battuto."},
+ smorta:{pietra:"Una parete in blocchi di pietra calcarea, scalfiti a mano dal committente."},
+ another:{marmo:"Pavimento in marmo bianco e nero, posato a spina di pesce.",resina:"Una scatola gialla, tutta rifinita in resina.",metallo:"Un tunnel di archi in metallo nero, sempre più piccoli."},
+ guaca:{resina:"La resina identifica la zona cassa.",ceramica:"Piastrelle gialle e bianche per la zona vendita."},
+ seaview:{rovere:"Arredi su misura in rovere naturale e una parete di listelli in legno."},
+ erasmus:{rovere:"Bancone, mobili e tavoli in olmo chiaro.",resina:"Pareti in resina grigia, in continuità con il pavimento."},
+ ferro:{rovere:"Una seduta interamente in rovere naturale e un grande desk in legno laccato."},
+ crocchia:{ceramica:"Le stesse piastrelle su pareti e banconi, in due varianti di colore."},
+ arcipelago:{metallo:"Una facciata interamente rivestita in alluminio."}
 };
 // foto (posizione in foto.js, ed eventuale inquadratura) in cui il materiale si vede meglio; se manca vale la copertina
-const VISTA={mati:{rovere:2,resina:6,ceramica:[1,"50% 100%"]},panto:{rovere:2,marmo:1},capo:{rovere:1},demetra:{rovere:3,metallo:3},floro:{rovere:1},levante:{rovere:2},seta:{rovere:2,marmo:1},m5:{metallo:1},toh:{pietra:1,metallo:3},vitina:{rovere:1,metallo:4},cortile:{pietra:1,ceramica:3},archi:{pietra:1,ceramica:5},torino:{metallo:2},melania:{marmo:[5,"50% 100%"],resina:4,metallo:1}};
+const VISTA={mati:{rovere:2,resina:6,ceramica:[1,"50% 100%"]},panto:{rovere:2,marmo:1},capo:{rovere:1},demetra:{rovere:3,metallo:3},floro:{rovere:1},levante:{rovere:2},seta:{rovere:2,marmo:1},m5:{metallo:1},toh:{pietra:1,metallo:3},vitina:{rovere:1,metallo:4},cortile:{pietra:1,ceramica:3},archi:{pietra:1,ceramica:5},torino:{metallo:2},patio:{rovere:1,ceramica:5,metallo:4},ciccio:{ceramica:4,metallo:1},smorta:{pietra:2},another:{resina:3},guaca:{ceramica:4},seaview:{rovere:2},melania:{marmo:[5,"50% 100%"],resina:4,metallo:1}};
 // campioni: dettagli veri ritagliati dalle foto dei progetti (file, ingrandimento, posizione)
 const CAMPIONI={
  rovere:['2024/01/DSCF4954_%C2%A9-Benedetto-Tarantino-1.jpg','auto 165%','82% 88%'],
  marmo:['2020/08/02-Vista-scala-laterale-1365x2048.jpg','300%','8% 100%'],
- pietra:['2025/03/TCN8388_%C2%A9-Benedetto-Tarantino.jpg','auto 165%','4% 55%'],
+ pietra:['2026/06/TC_2466-HDR_%C2%A9-Benedetto-Tarantino-scaled.jpg','625%','100% 89.6%'],
  resina:['2020/08/17-Dettaglio-rosa-1-1536x1024.jpg','cover','38% 50%'],
- ceramica:['2026/06/TC_2573_%C2%A9-Benedetto-Tarantino.jpg','auto 210%','100% 40%'],
+ ceramica:['2025/07/5-I-Casa-Matti-I-Palermo-I-2025-I-%C2%A9CarloOriente2025.jpg','476%','19% 93.6%'],
  metallo:['2020/06/12_%C2%A9-Benedetto-Tarantino.jpg','auto 150%','0% 40%']
 };
-const P=PROGETTI.filter(p=>USO[p.id]).map(p=>({...p,u:USO[p.id]}));
+const P=PROGETTI.map(p=>({...p,u:USO[p.id]||{}}));
 
 const sw=document.getElementById('materiali'),grid=document.getElementById('grid'),root=document.documentElement.style,bar=document.getElementById('bar');
 Object.entries(M).forEach(([k,m],i)=>{
@@ -287,7 +349,7 @@ Object.entries(M).forEach(([k,m],i)=>{
   // stesso controllo nella barra fissa: scrolla ai risultati solo se sono sopra la vista
   const q=document.createElement('button');q.className='mini';q.type='button';q.dataset.k=k;q.setAttribute('aria-pressed',i===0);q.setAttribute('aria-label',m.n);
   q.innerHTML=`<i style="background:${m.bg}"></i><span>${m.n}</span>`;
-  q.onclick=()=>pick(k,document.querySelector('.result-head').getBoundingClientRect().top<100);bar.append(q);
+  q.onclick=()=>pick(k,document.querySelector('.result-head').getBoundingClientRect().top<bar.offsetHeight);bar.append(q);
 });
 // colore secondario: parte da ink al 62% e sale finché il contrasto sullo sfondo è almeno 4,5:1 (WCAG AA)
 const rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
@@ -295,38 +357,109 @@ const lum=c=>{const [r,g,b]=c.map(v=>{v/=255;return v<=.03928?v/12.92:((v+.055)/
 const ratio=(a,b)=>{const x=lum(a),y=lum(b);return (Math.max(x,y)+.05)/(Math.min(x,y)+.05)};
 function soft(ink,bg){const i=rgb(ink),b=rgb(bg);for(let a=.62;a<=1.001;a+=.02){const c=i.map((v,n)=>Math.round(v*a+b[n]*(1-a)));if(ratio(c,b)>=4.5)return `rgb(${c})`}return ink}
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
-let timer;
+const vista=(p,k)=>{const [n,pos]=[(VISTA[p.id]||{})[k]||0].flat();return[FOTO[p.id][n],pos]};
+const result=document.querySelector('.result'),tex=document.getElementById('tex');
+let timer,cambio=0;
+// k = materiale, oppure 'tutti' per l'elenco completo (che tiene i colori del momento)
+let ultimo='rovere';
+const anni=P.map(p=>p.y),luoghi=[...new Set(P.map(p=>p.c))];
+const TUTTI={n:'Tutti',d:`${P.length} progetti dal ${Math.min(...anni)} al ${Math.max(...anni)}, tra ${luoghi.slice(0,-1).join(', ')} e ${luoghi.at(-1)}.`};
 function pick(k,scroll,first){
-  const m=M[k];
+  const tutti=k==='tutti',nota=p=>tutti?p.d.split('. ')[0].replace(/\.?$/,'.'):p.u[k];
+  if(!tutti)ultimo=k;
+  const m=tutti?{...M[ultimo],...TUTTI}:M[k];
   document.querySelectorAll('.sw,.mini').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k));
   const on=sw.querySelector('.sw[aria-pressed="true"]');
   if(on&&sw.scrollWidth>sw.clientWidth)sw.scrollTo({left:on.offsetLeft-(sw.clientWidth-on.offsetWidth)/2,behavior:calm?'auto':'smooth'});
-  root.setProperty('--bg',m.bg);root.setProperty('--ink',m.ink);
-  const light=lum(rgb(m.ink))>.4;
-  root.setProperty('--soft',soft(m.ink,m.bg));
-  root.setProperty('--rule',light?'rgba(237,231,223,.22)':'rgba(38,36,34,.18)');
-  const tex=document.getElementById('tex');tex.className='t-'+k;tex.style.opacity=m.t;
+  root.setProperty('--bg',m.bg);
   document.querySelector('.contact').style.backgroundColor=m.dark;
-  document.getElementById('mName').textContent=m.n;
-  document.getElementById('mDesc').textContent=m.d;
-  const list=P.filter(p=>p.u[k]);
-  const draw=()=>{
-    grid.innerHTML=list.map((p,i)=>{const [n,pos]=[(VISTA[p.id]||{})[k]||0].flat(),f=FOTO[p.id][n];return `<article class="proj" style="animation-delay:${i*.08}s"><button type="button" data-id="${p.id}" aria-label="Apri le foto di ${p.n}"><figure><img class="${f.v?'v':''}"${pos?` style="object-position:${pos}"`:''} loading="lazy" src="${U+f.g}" alt="${p.n}, ${p.c}. Materiale in evidenza: ${m.n.toLowerCase()}"></figure></button><h3 class="d">${p.n}</h3><div class="where">${[p.c+', '+p.y,p.t,p.m].filter(Boolean).join(' · ')}</div><p>${p.u[k]}</p></article>`}).join('')+(list.length%2?`<a class="proj more d" style="animation-delay:${list.length*.08}s" href="https://www.pucciocollodoro.it/progetti-definitivi-171/" target="_blank" rel="noopener">Tutti i progetti dello studio →</a>`:'');
-    grid.classList.remove('out');
+  const list=tutti?P:P.filter(p=>p.u[k]);
+  const mio=++cambio;
+  // testi, colori e progetti cambiano nello stesso istante, mentre non si vedono
+  const draw=async()=>{
+    root.setProperty('--ink',m.ink);root.setProperty('--soft',soft(m.ink,m.bg));
+    root.setProperty('--rule',lum(rgb(m.ink))>.4?'rgba(237,231,223,.22)':'rgba(38,36,34,.18)');
+    tex.className='t-'+ultimo;tex.style.opacity=m.t;
+    document.getElementById('mName').textContent=m.n;
+    document.getElementById('mDesc').textContent=m.d;
+    grid.innerHTML=list.map((p,i)=>{const [f,pos]=vista(p,k);return `<article class="proj${f.v?' v':''}"><button type="button" data-id="${p.id}" aria-label="Apri le foto di ${p.n}"><figure><img draggable="false"${pos?` style="object-position:${pos}"`:''} loading="${i<3?'eager':'lazy'}" src="${U+f.g}" alt="${p.n}, ${p.c}${tutti?'':'. Materiale in evidenza: '+m.n.toLowerCase()}"></figure></button><h3 class="d">${p.n}</h3><div class="where">${[p.c+', '+p.y,p.t,p.m].filter(Boolean).join(' · ')}</div><p>${nota(p)}</p></article>`}).join('')+(tutti?'':`<button type="button" class="proj more d" data-tutti>Tutti i ${P.length} progetti dello studio →</button>`);
+    grid.scrollLeft=0;case_.aggiorna();
+    // si riparte con le prime foto già pronte (al massimo mezzo secondo di attesa)
+    if(!first)await Promise.race([Promise.allSettled([...grid.querySelectorAll('img')].slice(0,3).map(i=>i.decode())),new Promise(r=>setTimeout(r,500))]);
+    if(mio===cambio)result.classList.remove('out');
   };
   clearTimeout(timer);
-  if(first)draw();else{grid.classList.add('out');timer=setTimeout(draw,calm?0:260)}
+  if(first)draw();else{result.classList.add('out');tex.style.opacity=0;timer=setTimeout(draw,calm?0:220)}
   if(scroll)document.querySelector('.result-head').scrollIntoView({behavior:calm?'auto':'smooth'});
 }
+// striscia orizzontale (progetti e foto): frecce, contatore e linea seguono lo scorrimento; la rotella resta alla pagina
+function striscia(el,voce,n,prev,next,linea){
+  const bordo=()=>parseFloat(getComputedStyle(el).paddingLeft);
+  const aggiorna=()=>{
+    const c=[...el.querySelectorAll(voce)],x=el.scrollLeft,extra=el.scrollWidth-el.clientWidth,b=bordo();
+    let i=c.findIndex(e=>e.offsetLeft-el.offsetLeft+e.offsetWidth/2>x+b);if(i<0||x>=extra-2&&extra>2)i=c.length-1;
+    n.textContent=`${i+1} di ${c.length}`;
+    prev.disabled=x<2;next.disabled=x>=extra-2;prev.hidden=next.hidden=extra<=2;
+    linea.style.transform=`scaleX(${extra>2?Math.min(1,Math.max(0,x/extra)):1})`;
+  };
+  const vai=v=>{
+    const b=bordo(),x=el.scrollLeft,pos=[...el.children].map(e=>e.offsetLeft-el.offsetLeft-b);
+    const t=v>0?pos.find(p=>p>x+4):pos.reverse().find(p=>p<x-4);
+    el.scrollTo({left:t===undefined?(v>0?el.scrollWidth:0):t,behavior:calm?'auto':'smooth'});
+  };
+  prev.onclick=()=>vai(-1);next.onclick=()=>vai(1);
+  el.addEventListener('scroll',aggiorna,{passive:true});addEventListener('resize',aggiorna);
+  // col mouse si può anche trascinare; un trascinamento non vale come clic
+  let da=null,mosso=false;
+  el.addEventListener('dragstart',e=>e.preventDefault());
+  el.addEventListener('pointerdown',e=>{mosso=false;if(e.pointerType==='mouse'&&e.button===0)da={x:e.clientX,s:el.scrollLeft}});
+  addEventListener('pointermove',e=>{if(!da)return;const d=e.clientX-da.x;if(Math.abs(d)>5){mosso=true;el.classList.add('drag')}if(mosso)el.scrollLeft=da.s-d});
+  const molla=()=>{da=null;el.classList.remove('drag')};
+  addEventListener('pointerup',molla);addEventListener('pointercancel',molla);
+  el.addEventListener('click',e=>{if(mosso){e.stopPropagation();e.preventDefault();mosso=false}},true);
+  const tasti=e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();vai(e.key==='ArrowRight'?1:-1)}};
+  return{aggiorna,tasti};
+}
+const $=id=>document.getElementById(id);
+const case_=striscia(grid,'article',$('gN'),$('gPrev'),$('gNext'),$('prog'));
+grid.addEventListener('keydown',case_.tasti);
 pick('rovere',false,true);
+document.addEventListener('click',e=>{if(e.target.closest('[data-tutti]'))pick('tutti',true)});
+// a pagina caricata prepara le prime foto degli altri materiali
+addEventListener('load',()=>setTimeout(()=>Object.keys(M).forEach(k=>P.filter(p=>p.u[k]).slice(0,3).forEach(p=>{new Image().src=U+vista(p,k)[0].g})),800));
 // galleria
-const gal=document.getElementById('gal');
-grid.addEventListener('click',e=>{const b=e.target.closest('[data-id]');if(!b)return;const p=P.find(x=>x.id===b.dataset.id);
-  document.getElementById('gTitle').textContent=p.n;document.getElementById('gWhere').textContent=[p.c+', '+p.y,p.uso,p.m,'Foto '+p.f].filter(x=>x&&x!=='Foto ').join(' · ');document.getElementById('gTxt').textContent=p.d;
-  const s=document.getElementById('gStrip');s.innerHTML=FOTO[p.id].map((f,n)=>`<img class="${f.v?'v':''}" src="${U+f.g}" alt="${p.n}, foto ${n+1}">`).join('');
-  gal.showModal();s.scrollLeft=0;document.documentElement.style.overflow='hidden'});
+const gal=document.getElementById('gal'),foto=striscia($('gStrip'),'img',$('fN'),$('fPrev'),$('fNext'),$('fProg'));
+gal.addEventListener('keydown',foto.tasti);
+function apri(id){
+  const p=P.find(x=>x.id===id);
+  document.getElementById('gTitle').textContent=p.n;document.getElementById('gWhere').textContent=[p.c+', '+p.y,p.uso].join(' · ');document.getElementById('gTxt').textContent=p.d;
+  $('gDati').innerHTML=[['Materiali',p.mat],['Zona',(p.where||'').replace(/^Zona /,'')],['Superficie',p.m],['Foto',p.f]].filter(r=>r[1]).map(r=>`<div${r[0]==='Materiali'?' class="riga"':''}><dt>${r[0]}</dt><dd>${r[1]}</dd></div>`).join('');
+  const s=document.getElementById('gStrip');s.innerHTML=FOTO[p.id].map((f,n)=>`<img class="${f.v?'v':''}" draggable="false" src="${U+f.g}" alt="${p.n}, foto ${n+1}">`).join('');
+  // il successivo segue l'ordine del materiale scelto; dopo l'ultimo si ricomincia
+  const giro=[...grid.querySelectorAll('[data-id]')].map(b=>b.dataset.id),poi=giro[(giro.indexOf(id)+1)%giro.length];
+  $('gNextP').querySelector('b').textContent=P.find(x=>x.id===poi).n;$('gNextP').onclick=()=>apri(poi);
+  if(!gal.open)gal.showModal();gal.focus();gal.scrollTop=0;s.scrollLeft=0;foto.aggiorna();document.documentElement.style.overflow='hidden';
+}
+grid.addEventListener('click',e=>{const b=e.target.closest('[data-id]');if(b)apri(b.dataset.id)});
 document.getElementById('gClose').onclick=()=>gal.close();
 gal.addEventListener('close',()=>{document.documentElement.style.overflow=''});
+// menu e logo: scorrimento morbido (quello del browser in Safari dura 0,2 s e sembra un salto)
+let corsa;
+const ferma=()=>cancelAnimationFrame(corsa);
+['wheel','touchstart','pointerdown','keydown'].forEach(t=>addEventListener(t,ferma,{passive:true}));
+document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{
+  if(calm||e.metaKey||e.ctrlKey||e.shiftKey)return;
+  e.preventDefault();ferma();
+  const h=a.getAttribute('href'),el=h==='#'?null:document.querySelector(h),da=scrollY;
+  const fine=el?Math.min(da+el.getBoundingClientRect().top-parseFloat(getComputedStyle(el).scrollMarginTop),document.documentElement.scrollHeight-innerHeight):0;
+  const durata=Math.min(1300,600+Math.abs(fine-da)*.3);let t0;
+  const passo=t=>{
+    t0??=t;const x=Math.min(1,(t-t0)/durata);
+    scrollTo(0,da+(fine-da)*(x<.5?4*x**3:1-(2-2*x)**3/2));
+    if(x<1)corsa=requestAnimationFrame(passo);else location.hash=h; // aggiorna indirizzo e punto di partenza della tastiera
+  };
+  corsa=requestAnimationFrame(passo);
+}));
 // la barra compare solo quando il campionario è fuori vista e si sta guardando la sezione risultati
 let swSeen=true,resSeen=false,oltre=false;
 // su telefono resta fino in fondo alla pagina, su schermo grande solo sui risultati

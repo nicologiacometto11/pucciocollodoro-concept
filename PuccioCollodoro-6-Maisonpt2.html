@@ -275,7 +275,7 @@ footer{padding-top:80px;padding-bottom:40px;border-top:1px solid rgba(200,173,12
 <section class="collection pad" id="opere">
   <div class="col-head">
     <h2 class="sec-title">Le opere</h2>
-    <p>Una selezione dei nostri lavori dal 2020 a oggi. Apri un'opera per leggerne la scheda.</p>
+    <p>Tutti i nostri lavori, dal 2018 a oggi. Apri un'opera per leggerne la scheda.</p>
   </div>
   <div class="tabs" id="tabs" role="group" aria-label="Filtra le opere"></div>
   <div class="grid" id="grid"></div>
@@ -392,8 +392,10 @@ types.forEach((t,i)=>{const b=document.createElement('button');b.type='button';b
   b.innerHTML=t+'<sup>'+(i?P.filter(p=>p.t===t).length:P.length)+'</sup>';
   b.onclick=()=>{tabs.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));grid.querySelectorAll('.card').forEach(c=>c.hidden=!(i===0||c.dataset.t===t));layout()};tabs.append(b)});
 /* due opere a tutta larghezza, solo su schermo grande e con l'elenco completo: così le righe da tre si chiudono */
+// foto a tutta larghezza: posizioni scelte perché le righe da tre restino sempre piene (28 progetti)
+const LARGHE=[0,13,17,24];
 function layout(){const v=[...grid.querySelectorAll('.card:not([hidden])')],full=innerWidth>900&&v.length===P.length;let n=0;
-  v.forEach((c,i)=>{const w=full&&(i===0||i===10);c.classList.toggle('wide',w);c.classList.toggle('mid',!w&&n%3===1);if(!w)n++})}
+  v.forEach((c,i)=>{const w=full&&LARGHE.includes(i);c.classList.toggle('wide',w);c.classList.toggle('mid',!w&&n%3===1);if(!w)n++})}
 layout();addEventListener('resize',layout);
 
 /* scheda */

@@ -116,7 +116,6 @@ dialog[open]{animation:pop .45s cubic-bezier(.2,.7,.2,1)}
 .dlg-nav{display:flex;gap:10px;flex-wrap:wrap}
 .dlg-nav button{font:inherit;font-size:14px;color:var(--lava);background:transparent;border:1px solid #BDB3A4;padding:9px 14px;border-radius:4px;cursor:pointer}
 .dlg-nav button:hover{background:var(--lava);color:var(--bone);border-color:var(--lava)}
-.dlg-link{font-size:15px;color:var(--lava)}
 .close{position:absolute;top:14px;right:14px;width:42px;height:42px;border-radius:50%;border:0;background:var(--lava);color:var(--bone);font-size:20px;cursor:pointer}
 
 /* discipline */
@@ -184,7 +183,7 @@ dialog[open]{animation:pop .45s cubic-bezier(.2,.7,.2,1)}
 /* telefono: aree di tocco comode e schermo reale sotto la barra del browser */
 @media (max-width:900px){
   .top{padding-top:12px;padding-bottom:12px}
-  .top nav a,.cgrid a,.legal a,.dlg-link{display:inline-block;padding:8px 0}
+  .top nav a,.cgrid a,.legal a{display:inline-block;padding:8px 0}
   .boring a{display:inline-block;padding:6px 0}
   .top.solid{background:var(--lava);-webkit-backdrop-filter:none;backdrop-filter:none}
   .hero{height:100svh}
@@ -252,7 +251,6 @@ dialog[open]{animation:pop .45s cubic-bezier(.2,.7,.2,1)}
       <p id="dlgDesc"></p>
       <dl id="dlgFacts"></dl>
       <div class="dlg-nav"><button type="button" id="prev">← Precedente</button><button type="button" id="next">Successivo →</button></div>
-      <a class="dlg-link" id="dlgLink" href="#" target="_blank" rel="noopener">Vedi il progetto sul sito ↗</a>
     </div>
   </div>
 </dialog>
@@ -367,7 +365,6 @@ function openP(p){
   document.getElementById('dlgTitle').textContent=p.n;document.getElementById('dlgDesc').textContent=p.d;
   // le righe senza dato non vengono mostrate
   document.getElementById('dlgFacts').innerHTML=[['Luogo',p.c],['Anno',p.y],['Tipologia',p.t],['Superficie',p.m]].filter(r=>r[1]).map(r=>`<dt>${r[0]}</dt><dd>${r[1]}</dd>`).join('');
-  document.getElementById('dlgLink').href=SITE+p.s+'/';
   const multi=vis().length>1;document.getElementById('prev').hidden=document.getElementById('next').hidden=!multi;
   dlg.scrollTop=0;
   if(!dlg.open){dlg.showModal();document.documentElement.style.overflow='hidden'}
