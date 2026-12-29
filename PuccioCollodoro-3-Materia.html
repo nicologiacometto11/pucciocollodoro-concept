@@ -296,10 +296,10 @@ dialog:focus{outline:none}
 const M={
  rovere:{t:0.14,f:'#A28867',n:'Legno',bg:'#D2B48F',ink:'#2B2015',dark:'#3A2C1D',d:"Rovere naturale, teak e olmo: parquet a spina, arredi su misura, testate dei letti, scale rivestite e librerie in legno massello."},
  marmo:{t:0.14,f:'#BFBEBB',n:'Marmo',bg:'#E6E3DE',ink:'#262422',dark:'#2E2C2A',d:"Dal marmo Billiemi al marmo bianco al nero Marquinia: scale, lavabi e isole."},
- pietra:{t:0.12,n:'Pietra',bg:'#4A4540',ink:'#EDE7DF',dark:'#25221F',d:"Spesso è già lì, nascosta da vecchi interventi: la riportiamo alla luce. Altre volte la portiamo noi, in lastre grigie o in pietra lavica."},
- resina:{t:0.12,n:'Resina',bg:'#E6C3B9',ink:'#3A2320',dark:'#4A2E29',d:"Dal pavimento di una zona cucina all'effetto vellutato di una suite."},
- ceramica:{t:0.07,n:'Ceramica',bg:'#2F5A55',ink:'#E6EEEA',dark:'#16302D',d:"Cementine siciliane d'epoca recuperate, piastrelle smaltate verdi, gres a spina di pesce bianco e nero."},
- metallo:{t:0.08,n:'Metallo',bg:'#B5CABF',ink:'#1F2E28',dark:'#22352D',d:"Lamiere microforate color pastello, finiture dorate, ripiani sottili in metallo nero: il dettaglio leggero che tiene insieme lo spazio."}
+ pietra:{t:0.12,f:'#6A635B',n:'Pietra',bg:'#4A4540',ink:'#EDE7DF',dark:'#25221F',d:"Spesso è già lì, nascosta da vecchi interventi: la riportiamo alla luce. Altre volte la portiamo noi, in lastre grigie o in pietra lavica."},
+ resina:{t:0.12,f:'#D9B4AA',n:'Resina',bg:'#E6C3B9',ink:'#3A2320',dark:'#4A2E29',d:"Dal pavimento di una zona cucina all'effetto vellutato di una suite."},
+ ceramica:{t:0.07,f:'#41736C',n:'Ceramica',bg:'#2F5A55',ink:'#E6EEEA',dark:'#16302D',d:"Cementine siciliane d'epoca recuperate, piastrelle smaltate verdi, gres a spina di pesce bianco e nero."},
+ metallo:{t:0.08,f:'#8FAA9C',n:'Metallo',bg:'#B5CABF',ink:'#1F2E28',dark:'#22352D',d:"Lamiere microforate color pastello, finiture dorate, ripiani sottili in metallo nero: il dettaglio leggero che tiene insieme lo spazio."}
 };
 // note sull'uso dei materiali, riprese dalle schede dei progetti sul sito
 const USO={
@@ -338,10 +338,10 @@ const VISTA={mati:{rovere:2,resina:6,ceramica:[1,"50% 100%"]},panto:{rovere:2,ma
 const CAMPIONI={
  rovere:['materie/campione-rovere.webp','cover','50% 50%'],
  marmo:['materie/campione-marmo.webp','cover','50% 50%'],
- pietra:['2026/06/TC_2466-HDR_%C2%A9-Benedetto-Tarantino-scaled.jpg','625%','100% 89.6%'],
- resina:['2020/08/17-Dettaglio-rosa-1-1536x1024.jpg','cover','38% 50%'],
- ceramica:['2025/07/5-I-Casa-Matti-I-Palermo-I-2025-I-%C2%A9CarloOriente2025.jpg','476%','19% 93.6%'],
- metallo:['2020/06/12_%C2%A9-Benedetto-Tarantino.jpg','auto 150%','0% 40%']
+ pietra:['materie/campione-pietra.webp','cover','50% 50%'],
+ resina:['materie/campione-resina.webp','cover','50% 50%'],
+ ceramica:['materie/campione-ceramica.webp','cover','50% 50%'],
+ metallo:['materie/campione-metallo.webp','cover','50% 50%']
 };
 const P=PROGETTI.map(p=>({...p,u:USO[p.id]||{}}));
 
@@ -365,6 +365,8 @@ function soft(ink,bg){const i=rgb(ink),b=rgb(bg);for(let a=.62;a<=1.001;a+=.02){
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const vista=(p,k)=>{const [n,pos]=[(VISTA[p.id]||{})[k]||0].flat();return[FOTO[p.id][n],pos]};
 const result=document.querySelector('.result'),tex=document.getElementById('tex');
+// quando cambiano i testi: nel momento in cui il materiale ci arriva sotto (millisecondi)
+const CAMBIO={rovere:560,marmo:480,pietra:560,resina:360,ceramica:600,metallo:640};
 let timer,cambio=0;
 // k = materiale, oppure 'tutti' per l'elenco completo (che tiene i colori del momento)
 let ultimo='rovere';
@@ -398,7 +400,7 @@ function pick(k,scroll,first){
     if(mio===cambio)result.classList.remove('out');
   };
   clearTimeout(timer);
-  if(first)draw();else{result.classList.add('out');tex.style.opacity=0;timer=setTimeout(draw,calm?0:entra?720:220)}
+  if(first)draw();else{result.classList.add('out');tex.style.opacity=0;timer=setTimeout(draw,calm?0:entra?CAMBIO[k]:220)}
   if(scroll){const h=document.querySelector('.result-head'),vai=()=>{if(mio===cambio)scorri(h)};if(calm)h.scrollIntoView();else setTimeout(vai,entra?1050:0)}
 }
 // striscia orizzontale (progetti e foto): frecce, contatore e linea seguono lo scorrimento; la rotella resta alla pagina
@@ -436,7 +438,7 @@ pick('rovere',false,true);
 // all'apertura il pavimento si posa da solo, partendo dal campione; gli altri materiali si caricano dopo
 if(materie)materie.carica('rovere').then(()=>{
   if(cambio===1){origine=centro(sw.querySelector('.sw[aria-pressed="true"] i'));tex.style.opacity=0;root.setProperty('--soft',soft(M.rovere.ink,M.rovere.f));materie.entra('rovere',...origine,2200)}
-  materie.carica('marmo');
+  ['marmo','pietra','ceramica'].forEach(k=>materie.carica(k).catch(()=>{}));
 }).catch(()=>{});
 document.addEventListener('click',e=>{if(e.target.closest('[data-tutti]'))pick('tutti',true)});
 // a pagina caricata prepara le prime foto degli altri materiali
