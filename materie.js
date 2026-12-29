@@ -210,10 +210,9 @@ void main(){
   col=mix(vec3(.115,.225,.210),col,smoothstep(.5,1.3,bordo));
   gl_FragColor=vec4(col*buio,1.);
 }`;
-// metallo: la lamiera arriva a punti, i punti si uniscono, poi si apre foro dopo foro.
-// Dove passa una scritta i fori si chiudono (vedi `testi`) e si riaprono quando se ne va
+// metallo: la lamiera arriva a punti, i punti si uniscono, poi si apre foro dopo foro
 const METALLO=COMUNE+CASO+`
-uniform float lato;uniform sampler2D scritte;
+uniform float lato;
 vec2 vicino(vec2 w,float a){vec2 s=vec2(1.,1.7320508)*a,k=mod(w,s)-s*.5,j=mod(w-s*.5,s)-s*.5;return dot(k,k)<dot(j,j)?k:j;}
 void main(){
   vec2 p=punto(),w=p+vec2(0.,scorri),v=vicino(w,lato),centro=p-v-c;
@@ -230,11 +229,10 @@ void main(){
   col+=(1.-smoothstep(0.,.5,punzone))*.05;
   // foro: si apre con un piccolo rimbalzo; dentro si vede una seconda lamiera, spostata
   float raggio=lato*.285*punzone*(1.+.55*(1.-punzone)*sin(punzone*3.14159));
-  raggio*=1.-texture2D(scritte,(p-v)/res).r;
   float d=rr-raggio;
-  if(raggio>.3){
+  if(punzone>0.){
     vec2 z=v/(rr+1e-3);float verso=dot(z,L);
-    col+=smoothstep(1.8,.3,abs(d-.7))*(-verso*.065+.010)*smoothstep(.3,3.,raggio);
+    col+=smoothstep(1.8,.3,abs(d-.7))*(-verso*.065+.010);
     vec3 fondo=vec3(.655,.752,.703); // appena più scuro della lamiera: sopra ci sono i testi
     vec2 v2=vicino(w-(luce-p)*.022+lato*.31,lato);
     fondo*=1.-.05*smoothstep(1.,-1.,length(v2)-lato*.285);
@@ -287,21 +285,6 @@ function posa(s,scorri){
   s.buffer??=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,s.buffer);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(v),gl.DYNAMIC_DRAW);s.n=v.length/12;
 }
 
-/* ---------- scritte: una mappa piccola e sfumata di dove si trovano, riga per riga ---------- */
-const mappa=document.createElement('canvas'),penna=mappa.getContext('2d'),riga=document.createRange();let mappaT;
-function testi(){
-  const q=5,righe=[];mappa.width=Math.ceil(W/q);mappa.height=Math.ceil(H/q);
-  for(const e of document.querySelectorAll('header a,.hero h1,.hero p,.sw span,.result h2,.result h3,.result p,.result .where,.result .steps,.studio h2,.studio p,.studio li')){
-    const b=e.getBoundingClientRect();if(b.bottom<-30||b.top>H+30||b.right<-30||b.left>W+30)continue;
-    if(e.matches('.logo,.steps'))righe.push(b);else{riga.selectNodeContents(e);righe.push(...riga.getClientRects())}
-  }
-  // dal margine più largo e tenue al più stretto e pieno
-  for(const [m,g] of [[26,45],[22,100],[18,165],[14,220],[11,255]]){penna.fillStyle=`rgb(${g},${g},${g})`;for(const b of righe)penna.fillRect((b.left-m)/q,(b.top-m*.7)/q,(b.width+m*2)/q,(b.height+m*1.4)/q)}
-  gl.activeTexture(gl.TEXTURE0);
-  if(!mappaT){mappaT=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,mappaT);for(const [k,v] of [[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE],[gl.TEXTURE_MIN_FILTER,gl.LINEAR]])gl.texParameteri(gl.TEXTURE_2D,k,v)}
-  gl.bindTexture(gl.TEXTURE_2D,mappaT);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,mappa);
-}
-
 /* ---------- disegno ---------- */
 let W,H,D,lx,ly,mx,my,raf=0,strati=[],morto=false;
 const misura=()=>{W=innerWidth;H=tela.clientHeight||innerHeight;D=Math.min(devicePixelRatio||1,W<700?2:1.5);tela.width=W*D;tela.height=H*D;gl.viewport(0,0,tela.width,tela.height);lx??=mx=W*.72;ly??=my=H*.25;sveglia()};
@@ -310,7 +293,6 @@ function strato(s){
   const {p,u}=prog[s.k],scorri=scrollY*.35;gl.useProgram(p);
   gl.uniform2f(u.res,W,H);gl.uniform2f(u.luce??null,lx,ly);gl.uniform1f(u.dpr??null,D);gl.uniform1f(u.scorri??null,scorri);gl.uniform1f(u.t,s.t);gl.uniform2f(u.c,s.x,s.y);
   (immagini[s.k]||[]).forEach((x,i)=>{gl.activeTexture(gl.TEXTURE0+i);gl.bindTexture(gl.TEXTURE_2D,x);gl.uniform1i(u[['uno','due'][i]],i)});
-  if(s.k==='metallo'){testi();gl.uniform1i(u.scritte,0)}
   if(s.k==='vuoto')gl.blendFunc(gl.ZERO,gl.ONE_MINUS_SRC_ALPHA);else gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);
   if(s.k==='rovere'){
     posa(s,scorri);gl.uniform1f(u.col,s.col);gl.uniform1f(u.passo,s.passo);gl.bindBuffer(gl.ARRAY_BUFFER,s.buffer);
@@ -343,10 +325,6 @@ const aggiungi=(k,x,y,ms,curva)=>new Promise(fine=>{
 addEventListener('resize',misura);
 addEventListener('pointermove',e=>{if(e.pointerType==='mouse'){mx=e.clientX;my=e.clientY;if(strati.length)sveglia()}},{passive:true});
 addEventListener('scroll',()=>{if(!strati.length)return;if(matchMedia('(hover:none)').matches){mx=W*(.5+.4*Math.sin(scrollY/420));my=H*(.35+.2*Math.cos(scrollY/560))}sveglia()},{passive:true});
-// nel metallo i fori seguono le scritte anche quando scorre la striscia o cambiano i progetti
-const segui=()=>{if(strati.some(s=>s.k==='metallo'))sveglia()};
-addEventListener('scroll',segui,{passive:true,capture:true});
-new MutationObserver(segui).observe(document.body,{subtree:true,childList:true,characterData:true});
 // se il telefono si riprende la memoria grafica resta il colore di fondo
 tela.addEventListener('webglcontextlost',()=>{morto=true;strati=[]});
 misura();
