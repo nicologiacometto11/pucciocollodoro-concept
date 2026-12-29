@@ -180,14 +180,7 @@ dialog[open]{animation:pop .45s cubic-bezier(.2,.7,.2,1)}
 /* discipline: quattro parole enormi; quella attiva da leggera diventa "pop" e mostra un progetto */
 .disc{padding-top:clamp(64px,8vw,116px);padding-bottom:clamp(64px,8vw,116px);border-top:1px solid var(--linea);border-bottom:1px solid var(--linea)}
 /* il titolo sale a gradini: ogni parola è più grande della precedente */
-.disc h2{color:var(--mattone);font-family:var(--disp);font-weight:500;font-size:min(2.76vw,54px);line-height:.95;letter-spacing:-.03em;white-space:nowrap}
-.disc h2 span{display:inline-block;letter-spacing:-.03em;transform-origin:0 80%;opacity:0;transform:scale(.55);transition:transform .8s cubic-bezier(.2,.8,.2,1),opacity .5s}
-.disc h2 span+span{margin-left:.17em}
-.disc h2 span:nth-child(2){font-size:1.47em;transition-delay:.16s}
-.disc h2 span:nth-child(3){font-size:2.16em;transition-delay:.32s}
-.disc h2 span:nth-child(4){font-size:3.18em;transition-delay:.48s}
-.disc h2 span:nth-child(5){font-size:4.67em;transition-delay:.64s}
-.disc h2.su span{opacity:1;transform:none}
+.disc h2{color:var(--mattone);font-family:var(--disp);font-weight:500;font-size:clamp(34px,4.6vw,72px);letter-spacing:-.022em;line-height:1.02;text-wrap:balance}
 .voci{position:relative;list-style:none;margin:clamp(20px,2.4vw,34px) 0 0;padding:0}
 .voce h3{font-weight:400}
 .voce button{display:block;margin:0 0 0 -.05em;padding:0;border:0;background:none;color:var(--mattone);font:inherit;font-family:var(--disp);font-size:clamp(56px,8.3vw,160px);line-height:1.08;letter-spacing:-.04em;text-align:left;cursor:pointer;transition:font-weight .35s}
@@ -309,11 +302,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:#fff;box-shado
   .disc{padding-top:56px;padding-bottom:56px}
   .studio h2{font-size:42px}
   /* discipline: ogni foto sta sotto la sua parola, sempre visibile */
-  .disc h2{font-size:3.75vw;color:var(--ruggine)}
-  .disc h2 span:nth-child(2){font-size:1.3em}
-  .disc h2 span:nth-child(3){font-size:1.69em}
-  .disc h2 span:nth-child(4){font-size:2.2em}
-  .disc h2 span:nth-child(5){font-size:2.86em}
+  .disc h2{font-size:min(42px,12vw)}
   .voci{margin-top:30px}
   .voce+.voce{margin-top:44px}
   .voce button{font-size:12.8vw}
@@ -363,7 +352,6 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:#fff;box-shado
 @media (prefers-reduced-motion:reduce){
   .hero video,.hero p{animation:none;opacity:1;transform:none}
   .voce button,.voce figure,.voce.on figure{transition:none}
-  .disc h2 span{opacity:1;transform:none;transition:none}
   .cantieri svg *,.cantieri.su svg *{stroke-dashoffset:0;transition:none}
   .apertura{display:none}
 }
@@ -451,7 +439,7 @@ a.addEventListener('animationend',e=>{if(e.animationName==='via'){ev.forEach(x=>
 </section>
 
 <section class="disc wrap">
-  <h2 id="scala"><span>Dalla</span> <span>piccola</span> <span>alla</span> <span>grande</span> <span>scala.</span></h2>
+  <h2>Dalla piccola alla&nbsp;grande&nbsp;scala.</h2>
   <ul class="voci" id="voci">
     <li class="voce on"><h3><button type="button" aria-pressed="true">Architettura</button></h3><figure><img loading="lazy" src="https://www.pucciocollodoro.it/wp-content/uploads/2025/01/IMG_8227_%40-Alberto-Mineo-2-1.jpg" style="background-image:url('https://www.pucciocollodoro.it/wp-content/uploads/2025/01/IMG_8227_%40-Alberto-Mineo-2-1-480x720.jpg')" alt="Casa Patio, Palermo: scala in legno e vetro che sale lungo una parete in gres"><figcaption>Progettazione architettonica in larga e piccola scala.<small>Casa Patio, Palermo</small></figcaption></figure></li>
     <li class="voce"><h3><button type="button" aria-pressed="false">Interni</button></h3><figure><img loading="lazy" src="https://www.pucciocollodoro.it/wp-content/uploads/2025/07/5-I-Casa-Matti-I-Palermo-I-2025-I-%C2%A9CarloOriente2025.jpg" style="background-image:url('https://www.pucciocollodoro.it/wp-content/uploads/2025/07/5-I-Casa-Matti-I-Palermo-I-2025-I-%C2%A9CarloOriente2025-480x720.jpg')" alt="Casa Matì, Palermo: zona pranzo con boiserie in rovere e cementine"><figcaption>Case, locali, negozi e strutture ricettive, con arredi su misura.<small>Casa Matì, Palermo</small></figcaption></figure></li>
@@ -692,8 +680,6 @@ const centro=new IntersectionObserver(l=>l.forEach(e=>{if(e.isIntersecting&&stre
 voci.forEach(v=>centro.observe(v));
 
 // il titolo a gradini sale quando ci si arriva
-const scala=document.getElementById('scala');
-new IntersectionObserver((l,o)=>{if(l[0].isIntersecting){scala.classList.add('su');o.disconnect()}},{rootMargin:'0px 0px -18%'}).observe(scala);
 
 // modulo dimostrativo, come in Lente: controlla i campi ma non invia nulla
 document.getElementById('form').onsubmit=e=>{e.preventDefault();document.getElementById('ok').textContent=e.target.checkValidity()?'Richiesta registrata. È una versione dimostrativa: il modulo non invia nulla.':'Compila nome, email e consenso privacy per inviare.'};
