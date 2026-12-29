@@ -49,10 +49,10 @@ img{display:block;max-width:100%}
 @keyframes via{to{opacity:0;visibility:hidden}}
 
 /* hero con apertura a listelli (come la porta in rovere di Casa Matì) */
-/* foto nitida sopra, testo sotto sul fondo pieno */
+/* video nitido sopra, testo sotto sul fondo pieno */
 .hero{display:flex;flex-direction:column;height:100vh;min-height:560px;padding-top:80px}
 .hero .foto{position:relative;flex:1;min-height:0;overflow:hidden}
-.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.08);animation:settle 2.4s cubic-bezier(.2,.7,.2,1) calc(var(--via) + .2s) forwards}
+.hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.08);animation:settle 2.4s cubic-bezier(.2,.7,.2,1) calc(var(--via) + .2s) forwards}
 .slats{position:absolute;inset:0;display:flex}
 .slats i{flex:1;background:var(--salvia);transform-origin:left;animation:open .9s cubic-bezier(.7,0,.2,1) forwards}
 .hero .foto::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;opacity:.10;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E")}
@@ -274,7 +274,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:#fff;box-shado
   .card img+img{display:none}
 }
 @media (prefers-reduced-motion:reduce){
-  .hero img,.slats i,.hero p{animation:none;opacity:1;transform:none}
+  .hero video,.slats i,.hero p{animation:none;opacity:1;transform:none}
   .slats,.apertura{display:none}
 }
 </style>
@@ -301,14 +301,22 @@ a.addEventListener('animationend',e=>{if(e.animationName==='via'){ev.forEach(x=>
 
 <section class="hero">
   <div class="foto">
-    <img src="https://www.pucciocollodoro.it/wp-content/uploads/2025/03/TCN8376_%C2%A9-Benedetto-Tarantino-1.jpg" alt="Cortile Pantelleria, Palermo: sala con muratura storica e pavimento a spina bianco e nero">
+    <video id="film" muted loop playsinline preload="auto" poster="video/casa-mati.webp" aria-label="Video di Casa Matì, Palermo: soggiorno, cucina, bagni e camere">
+      <source src="video/casa-mati-telefono.mp4" type="video/mp4" media="(max-width:600px)">
+      <source src="video/casa-mati.mp4" type="video/mp4">
+    </video>
+    <script>
+    // parte quando finisce l'apertura e si ferma quando non si vede; con "riduci movimento" resta la foto
+    (()=>{const film=document.getElementById('film');film.muted=true;
+    film.addEventListener('animationstart',()=>new IntersectionObserver(([e])=>e.isIntersecting?film.play().catch(()=>{}):film.pause()).observe(film),{once:true})})();
+    </script>
     <div class="slats" aria-hidden="true">
       <i style="animation-delay:calc(var(--via) + .10s)"></i><i style="animation-delay:calc(var(--via) + .16s)"></i><i style="animation-delay:calc(var(--via) + .22s)"></i><i style="animation-delay:calc(var(--via) + .28s)"></i><i style="animation-delay:calc(var(--via) + .34s)"></i><i style="animation-delay:calc(var(--via) + .40s)"></i><i style="animation-delay:calc(var(--via) + .46s)"></i><i style="animation-delay:calc(var(--via) + .52s)"></i><i style="animation-delay:calc(var(--via) + .58s)"></i><i style="animation-delay:calc(var(--via) + .64s)"></i><i style="animation-delay:calc(var(--via) + .70s)"></i><i style="animation-delay:calc(var(--via) + .76s)"></i>
     </div>
   </div>
   <div class="hero-txt wrap">
     <h1>Puccio Collodoro Architetti</h1>
-    <p>Architetti a Palermo e Gela. Progettiamo case, locali e negozi che hanno un carattere tutto loro.<small>Cortile Pantelleria, Palermo — foto Benedetto Tarantino</small></p>
+    <p>Architetti a Palermo e Gela. Progettiamo case, locali e negozi che hanno un carattere tutto loro.<small>Casa Matì, Palermo</small></p>
   </div>
 </section>
 
