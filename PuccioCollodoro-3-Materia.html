@@ -17,6 +17,7 @@ body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:18p
 a{color:inherit}
 /* texture di sfondo: cambia col materiale */
 #tex{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.14;transition:opacity .22s}
+#materie{position:fixed;inset:0;width:100%;height:100%;height:100lvh;z-index:-1;pointer-events:none}
 #tex.t-pietra{background-color:transparent;filter:invert(1)}
 img{display:block;max-width:100%}
 :focus-visible{outline:2px solid currentColor;outline-offset:4px}
@@ -289,10 +290,12 @@ dialog:focus{outline:none}
 <script src="progetti.js"></script>
 <script src="foto.js"></script>
 <script src="barra.js"></script>
+<script src="materie.js"></script>
 <script>
+// f: il punto scuro del materiale vero, su cui i testi piccoli devono restare leggibili
 const M={
- rovere:{t:0.14,n:'Legno',bg:'#D2B48F',ink:'#2B2015',dark:'#3A2C1D',d:"Rovere naturale, teak e olmo: parquet a spina, arredi su misura, testate dei letti, scale rivestite e librerie in legno massello."},
- marmo:{t:0.14,n:'Marmo',bg:'#E6E3DE',ink:'#262422',dark:'#2E2C2A',d:"Dal marmo Billiemi al marmo bianco al nero Marquinia: scale, lavabi e isole."},
+ rovere:{t:0.14,f:'#A28867',n:'Legno',bg:'#D2B48F',ink:'#2B2015',dark:'#3A2C1D',d:"Rovere naturale, teak e olmo: parquet a spina, arredi su misura, testate dei letti, scale rivestite e librerie in legno massello."},
+ marmo:{t:0.14,f:'#BFBEBB',n:'Marmo',bg:'#E6E3DE',ink:'#262422',dark:'#2E2C2A',d:"Dal marmo Billiemi al marmo bianco al nero Marquinia: scale, lavabi e isole."},
  pietra:{t:0.12,n:'Pietra',bg:'#4A4540',ink:'#EDE7DF',dark:'#25221F',d:"Spesso è già lì, nascosta da vecchi interventi: la riportiamo alla luce. Altre volte la portiamo noi, in lastre grigie o in pietra lavica."},
  resina:{t:0.12,n:'Resina',bg:'#E6C3B9',ink:'#3A2320',dark:'#4A2E29',d:"Dal pavimento di una zona cucina all'effetto vellutato di una suite."},
  ceramica:{t:0.07,n:'Ceramica',bg:'#2F5A55',ink:'#E6EEEA',dark:'#16302D',d:"Cementine siciliane d'epoca recuperate, piastrelle smaltate verdi, gres a spina di pesce bianco e nero."},
@@ -333,8 +336,8 @@ const USO={
 const VISTA={mati:{rovere:2,resina:6,ceramica:[1,"50% 100%"]},panto:{rovere:2,marmo:1},capo:{rovere:1},demetra:{rovere:3,metallo:3},floro:{rovere:1},levante:{rovere:2},seta:{rovere:2,marmo:1},m5:{metallo:1},toh:{pietra:1,metallo:3},vitina:{rovere:1,metallo:4},cortile:{pietra:1,ceramica:3},archi:{pietra:1,ceramica:5},torino:{metallo:2},patio:{rovere:1,ceramica:5,metallo:4},ciccio:{ceramica:4,metallo:1},smorta:{pietra:2},another:{resina:3},guaca:{ceramica:4},seaview:{rovere:2},melania:{marmo:[5,"50% 100%"],resina:4,metallo:1}};
 // campioni: dettagli veri ritagliati dalle foto dei progetti (file, ingrandimento, posizione)
 const CAMPIONI={
- rovere:['2024/01/DSCF4954_%C2%A9-Benedetto-Tarantino-1.jpg','auto 165%','82% 88%'],
- marmo:['2020/08/02-Vista-scala-laterale-1365x2048.jpg','300%','8% 100%'],
+ rovere:['materie/campione-rovere.webp','cover','50% 50%'],
+ marmo:['materie/campione-marmo.webp','cover','50% 50%'],
  pietra:['2026/06/TC_2466-HDR_%C2%A9-Benedetto-Tarantino-scaled.jpg','625%','100% 89.6%'],
  resina:['2020/08/17-Dettaglio-rosa-1-1536x1024.jpg','cover','38% 50%'],
  ceramica:['2025/07/5-I-Casa-Matti-I-Palermo-I-2025-I-%C2%A9CarloOriente2025.jpg','476%','19% 93.6%'],
@@ -342,14 +345,17 @@ const CAMPIONI={
 };
 const P=PROGETTI.map(p=>({...p,u:USO[p.id]||{}}));
 
+// punto da cui parte il cambio: il campione cliccato
+let origine=[innerWidth/2,innerHeight/2];
+const centro=e=>{const r=e.getBoundingClientRect();return[r.left+r.width/2,r.top+r.height/2]};
 const sw=document.getElementById('materiali'),grid=document.getElementById('grid'),root=document.documentElement.style,bar=document.getElementById('bar');
 Object.entries(M).forEach(([k,m],i)=>{
   const b=document.createElement('button');b.className='sw';b.type='button';b.dataset.k=k;b.setAttribute('aria-pressed',i===0);
-  b.innerHTML=`<i class="chip" style="background-image:url('${U+CAMPIONI[k][0]}');background-size:${CAMPIONI[k][1]};background-position:${CAMPIONI[k][2]}"></i><span>${m.n}</span>`;b.onclick=()=>pick(k,true);sw.append(b);
+  b.innerHTML=`<i class="chip" style="background-image:url('${(CAMPIONI[k][0].startsWith('materie/')?'':U)+CAMPIONI[k][0]}');background-size:${CAMPIONI[k][1]};background-position:${CAMPIONI[k][2]}"></i><span>${m.n}</span>`;b.onclick=()=>{origine=centro(b.querySelector('i'));pick(k,true)};sw.append(b);
   // stesso controllo nella barra fissa: scrolla ai risultati solo se sono sopra la vista
   const q=document.createElement('button');q.className='mini';q.type='button';q.dataset.k=k;q.setAttribute('aria-pressed',i===0);q.setAttribute('aria-label',m.n);
   q.innerHTML=`<i style="background:${m.bg}"></i><span>${m.n}</span>`;
-  q.onclick=()=>pick(k,document.querySelector('.result-head').getBoundingClientRect().top<bar.offsetHeight);bar.append(q);
+  q.onclick=()=>{origine=centro(q.querySelector('i'));pick(k,document.querySelector('.result-head').getBoundingClientRect().top<bar.offsetHeight)};bar.append(q);
 });
 // colore secondario: parte da ink al 62% e sale finché il contrasto sullo sfondo è almeno 4,5:1 (WCAG AA)
 const rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
@@ -371,15 +377,18 @@ function pick(k,scroll,first){
   document.querySelectorAll('.sw,.mini').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k));
   const on=sw.querySelector('.sw[aria-pressed="true"]');
   if(on&&sw.scrollWidth>sw.clientWidth)sw.scrollTo({left:on.offsetLeft-(sw.clientWidth-on.offsetWidth)/2,behavior:calm?'auto':'smooth'});
-  root.setProperty('--bg',m.bg);
+  // i materiali veri entrano con la loro animazione; negli altri casi tutto resta com'era
+  const resta=materie&&materie.attuale===ultimo,entra=!first&&!tutti&&!resta&&materie&&materie.pronta(k);
+  if(entra)materie.entra(k,...origine,1700).then(()=>{if(ultimo===k)root.setProperty('--bg',m.bg)});
+  else{root.setProperty('--bg',m.bg);if(!first&&!resta&&materie&&materie.attuale)materie.esce(...origine,1000)}
   document.querySelector('.contact').style.backgroundColor=m.dark;
   const list=tutti?P:P.filter(p=>p.u[k]);
   const mio=++cambio;
   // testi, colori e progetti cambiano nello stesso istante, mentre non si vedono
   const draw=async()=>{
-    root.setProperty('--ink',m.ink);root.setProperty('--soft',soft(m.ink,m.bg));
+    root.setProperty('--ink',m.ink);root.setProperty('--soft',soft(m.ink,entra||resta?m.f:m.bg));
     root.setProperty('--rule',lum(rgb(m.ink))>.4?'rgba(237,231,223,.22)':'rgba(38,36,34,.18)');
-    tex.className='t-'+ultimo;tex.style.opacity=m.t;
+    tex.className='t-'+ultimo;tex.style.opacity=entra||resta?0:m.t;
     document.getElementById('mName').textContent=m.n;
     document.getElementById('mDesc').textContent=m.d;
     grid.innerHTML=list.map((p,i)=>{const [f,pos]=vista(p,k);return `<article class="proj${f.v?' v':''}"><button type="button" data-id="${p.id}" aria-label="Apri le foto di ${p.n}"><figure><img draggable="false"${pos?` style="object-position:${pos}"`:''} loading="${i<3?'eager':'lazy'}" src="${U+f.g}" alt="${p.n}, ${p.c}${tutti?'':'. Materiale in evidenza: '+m.n.toLowerCase()}"></figure></button><h3 class="d">${p.n}</h3><div class="where">${[p.c+', '+p.y,p.t,p.m].filter(Boolean).join(' · ')}</div><p>${nota(p)}</p></article>`}).join('')+(tutti?'':`<button type="button" class="proj more d" data-tutti>Tutti i ${P.length} progetti dello studio →</button>`);
@@ -389,8 +398,8 @@ function pick(k,scroll,first){
     if(mio===cambio)result.classList.remove('out');
   };
   clearTimeout(timer);
-  if(first)draw();else{result.classList.add('out');tex.style.opacity=0;timer=setTimeout(draw,calm?0:220)}
-  if(scroll)document.querySelector('.result-head').scrollIntoView({behavior:calm?'auto':'smooth'});
+  if(first)draw();else{result.classList.add('out');tex.style.opacity=0;timer=setTimeout(draw,calm?0:entra?720:220)}
+  if(scroll){const h=document.querySelector('.result-head'),vai=()=>{if(mio===cambio)scorri(h)};if(calm)h.scrollIntoView();else setTimeout(vai,entra?1050:0)}
 }
 // striscia orizzontale (progetti e foto): frecce, contatore e linea seguono lo scorrimento; la rotella resta alla pagina
 function striscia(el,voce,n,prev,next,linea){
@@ -424,6 +433,11 @@ const $=id=>document.getElementById(id);
 const case_=striscia(grid,'article',$('gN'),$('gPrev'),$('gNext'),$('prog'));
 grid.addEventListener('keydown',case_.tasti);
 pick('rovere',false,true);
+// all'apertura il pavimento si posa da solo, partendo dal campione; gli altri materiali si caricano dopo
+if(materie)materie.carica('rovere').then(()=>{
+  if(cambio===1){origine=centro(sw.querySelector('.sw[aria-pressed="true"] i'));tex.style.opacity=0;root.setProperty('--soft',soft(M.rovere.ink,M.rovere.f));materie.entra('rovere',...origine,2200)}
+  materie.carica('marmo');
+}).catch(()=>{});
 document.addEventListener('click',e=>{if(e.target.closest('[data-tutti]'))pick('tutti',true)});
 // a pagina caricata prepara le prime foto degli altri materiali
 addEventListener('load',()=>setTimeout(()=>Object.keys(M).forEach(k=>P.filter(p=>p.u[k]).slice(0,3).forEach(p=>{new Image().src=U+vista(p,k)[0].g})),800));
@@ -450,16 +464,19 @@ const ferma=()=>cancelAnimationFrame(corsa);
 document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{
   if(calm||e.metaKey||e.ctrlKey||e.shiftKey)return;
   e.preventDefault();ferma();
-  const h=a.getAttribute('href'),el=h==='#'?null:document.querySelector(h),da=scrollY;
+  const h=a.getAttribute('href');scorri(h==='#'?null:document.querySelector(h),()=>{location.hash=h}); // aggiorna indirizzo e punto di partenza della tastiera
+}));
+function scorri(el,dopo){
+  ferma();const da=scrollY;
   const fine=el?Math.min(da+el.getBoundingClientRect().top-parseFloat(getComputedStyle(el).scrollMarginTop),document.documentElement.scrollHeight-innerHeight):0;
   const durata=Math.min(1300,600+Math.abs(fine-da)*.3);let t0;
   const passo=t=>{
     t0??=t;const x=Math.min(1,(t-t0)/durata);
     scrollTo(0,da+(fine-da)*(x<.5?4*x**3:1-(2-2*x)**3/2));
-    if(x<1)corsa=requestAnimationFrame(passo);else location.hash=h; // aggiorna indirizzo e punto di partenza della tastiera
+    if(x<1)corsa=requestAnimationFrame(passo);else dopo?.();
   };
   corsa=requestAnimationFrame(passo);
-}));
+}
 // la barra compare solo quando il campionario è fuori vista e si sta guardando la sezione risultati
 let swSeen=true,resSeen=false,oltre=false;
 // su telefono resta fino in fondo alla pagina, su schermo grande solo sui risultati
