@@ -2,7 +2,7 @@
 const MATERIALI={rovere:'Legno',marmo:'Marmo',pietra:'Pietra',resina:'Resina',ceramica:'Ceramica',metallo:'Metallo'};
 // note sull'uso dei materiali, riprese dalle schede dei progetti sul sito
 const USO={
- mati:{rovere:"Parquet a spina di pesce ungherese dal living alla zona notte, e una porta a tutta altezza in listelli di rovere e vetro.",marmo:"La scala è rivestita interamente in marmo, con un parapetto in vetro.",resina:"Pavimento in resina nella zona cucina e pranzo.",ceramica:"Un tappeto di cementine siciliane dei primi del Novecento, recuperate dalla vecchia abitazione."},
+ mati:{rovere:"Parquet a spina di pesce ungherese dal living alla zona notte, e una porta a tutta altezza in listelli di rovere e vetro.",marmo:"I primi gradini della scala, in marmo, si fondono nel mobile in rovere per la zona TV.",resina:"Pavimento in resina nella zona cucina e pranzo.",ceramica:"Un tappeto di cementine siciliane dei primi del Novecento, recuperate dalla vecchia abitazione."},
  panto:{rovere:"Rovere naturale per le testate dei letti e per la scala che porta alla cucina.",marmo:"Un lavabo monolitico in marmo, realizzato a mano su misura, appoggiato a una lunga mensola sospesa; marmo Billiemi sulle pareti dell'ingresso.",resina:"Resina a effetto velluto, anche nel pavimento dell'ingresso."},
  capo:{rovere:"Rovere naturale e rattan nel volume della camera da letto e nel blocco cucina."},
  demetra:{rovere:"Una libreria sospesa con fianchi in legno massello.",metallo:"Ripiani in metallo verniciato nero."},
@@ -31,3 +31,5 @@ const USO={
  crocchia:{ceramica:"Le stesse piastrelle su pareti e banconi, in due varianti di colore."},
  arcipelago:{metallo:"Una facciata interamente rivestita in alluminio."}
 };
+// foto (posizione in foto.js, ed eventuale inquadratura) in cui il materiale si vede meglio; se manca vale la copertina
+const VISTA={mati:{rovere:2,marmo:3,resina:6,ceramica:[1,"50% 100%"]},panto:{rovere:2,marmo:1,resina:1},capo:{rovere:1},demetra:{rovere:3,metallo:3},floro:{rovere:1},levante:{rovere:2},seta:{rovere:2,marmo:1},m5:{metallo:1},toh:{pietra:1,metallo:3},vitina:{rovere:1,metallo:4},cortile:{pietra:1,ceramica:3},archi:{pietra:1,ceramica:5},torino:{metallo:2},patio:{rovere:1,ceramica:5,metallo:4},ciccio:{ceramica:4,metallo:1},smorta:{pietra:2},another:{resina:3},guaca:{ceramica:4},seaview:{rovere:2},melania:{marmo:[5,"50% 100%"],resina:4,metallo:1},ferro:{rovere:4},erasmus:{resina:1}};

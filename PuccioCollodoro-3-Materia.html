@@ -340,7 +340,7 @@ dialog:focus{outline:none}
 
 <script src="progetti.js"></script>
 <script src="foto.js"></script>
-<script src="materiali.js"></script>
+<script src="materiali.js?v=2"></script>
 <script src="barra.js"></script>
 <script src="materie.js"></script>
 <script>
@@ -353,8 +353,6 @@ const M={
  ceramica:{t:0.07,f:'#41736C',n:'Ceramica',bg:'#2F5A55',ink:'#E6EEEA',dark:'#16302D',d:"Cementine siciliane d'epoca recuperate, piastrelle smaltate verdi, gres a spina di pesce bianco e nero."},
  metallo:{t:0.08,f:'#6F897C',n:'Metallo',bg:'#B5CABF',ink:'#050B08',dark:'#22352D',d:"Lamiere microforate color pastello, finiture dorate, ripiani sottili in metallo nero: il dettaglio leggero che tiene insieme lo spazio."}
 };
-// foto (posizione in foto.js, ed eventuale inquadratura) in cui il materiale si vede meglio; se manca vale la copertina
-const VISTA={mati:{rovere:2,resina:6,ceramica:[1,"50% 100%"]},panto:{rovere:2,marmo:1},capo:{rovere:1},demetra:{rovere:3,metallo:3},floro:{rovere:1},levante:{rovere:2},seta:{rovere:2,marmo:1},m5:{metallo:1},toh:{pietra:1,metallo:3},vitina:{rovere:1,metallo:4},cortile:{pietra:1,ceramica:3},archi:{pietra:1,ceramica:5},torino:{metallo:2},patio:{rovere:1,ceramica:5,metallo:4},ciccio:{ceramica:4,metallo:1},smorta:{pietra:2},another:{resina:3},guaca:{ceramica:4},seaview:{rovere:2},melania:{marmo:[5,"50% 100%"],resina:4,metallo:1}};
 // campioni: dettagli veri ritagliati dalle foto dei progetti (file, ingrandimento, posizione)
 const CAMPIONI={
  rovere:['materie/campione-rovere.webp','cover','50% 50%'],
