@@ -160,6 +160,20 @@ dialog[open]{animation:pop .45s cubic-bezier(.2,.7,.2,1)}
 .dlg-nav button:hover{background:var(--ruggine);color:#fff}
 .close{position:absolute;top:14px;right:14px;width:42px;height:42px;border-radius:50%;border:0;background:var(--ruggine);color:#fff;font-size:20px;cursor:pointer}
 
+/* lavori in corso: finché non c'è una foto, un disegno tecnico che si traccia da solo */
+.corso{padding-top:clamp(64px,7vw,104px);padding-bottom:clamp(64px,7vw,104px);border-top:1px solid var(--linea)}
+.corso h2{color:var(--mattone);font-family:var(--disp);font-weight:500;font-size:clamp(34px,4.6vw,72px);letter-spacing:-.022em;line-height:1.02}
+.cantieri{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(18px,2.4vw,36px);margin-top:clamp(26px,3vw,44px)}
+.cantieri figure{aspect-ratio:4/3;overflow:hidden;background:var(--linea)}
+.cantieri img,.cantieri svg{display:block;width:100%;height:100%;object-fit:cover}
+.cantieri svg{fill:none;stroke:var(--ruggine);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.cantieri svg *{stroke-dasharray:1;stroke-dashoffset:1}
+.cantieri.su svg *{stroke-dashoffset:0;transition:stroke-dashoffset 1.6s cubic-bezier(.5,0,.2,1)}
+.cantieri.su svg :nth-child(2n){transition-delay:.35s}
+.cantieri.su svg :nth-child(3n){transition-delay:.7s}
+.cantieri h3{color:var(--ruggine);font-family:var(--disp);font-weight:500;font-size:clamp(20px,1.8vw,28px);letter-spacing:-.01em;margin-top:14px}
+.cantieri p{font-size:15px}
+
 /* discipline: quattro parole enormi; quella attiva da leggera diventa "pop" e mostra un progetto */
 .disc{padding-top:clamp(64px,8vw,116px);padding-bottom:clamp(64px,8vw,116px);border-top:1px solid var(--linea);border-bottom:1px solid var(--linea)}
 /* il titolo sale a gradini: ogni parola è più grande della precedente */
@@ -188,13 +202,22 @@ dialog[open]{animation:pop .45s cubic-bezier(.2,.7,.2,1)}
 .studio .txt{display:grid;grid-template-columns:1fr 1fr 1fr;gap:20px clamp(28px,4vw,64px);align-items:start}
 .studio .txt p{max-width:46ch}
 .people{display:grid;grid-template-columns:repeat(4,1fr);gap:28px clamp(10px,1.4vw,20px)}
-/* ritratti scontornati: il colore è quello della cornice */
-.people figure{overflow:hidden;aspect-ratio:4/5;background:var(--mattone)}
-.people div:nth-child(even) figure{background:var(--linea)}
+/* ritratti scontornati: il colore è quello della cornice, uguale per tutti */
+.people figure{overflow:hidden;aspect-ratio:4/5;background:var(--linea)}
 .people img{width:100%;height:100%;object-fit:cover;object-position:50% 58%;transition:scale .9s cubic-bezier(.2,.7,.2,1)}
 .people div:hover img{scale:1.04}
 .people b{display:block;font-family:var(--disp);font-weight:600;font-size:clamp(18px,1.6vw,24px);letter-spacing:-.01em;margin-top:14px;line-height:1.15}
 .people span{font-size:15px}
+.press{border-top:1px solid var(--linea);padding-top:clamp(36px,4.4vw,64px);margin-top:20px}
+.press ul{list-style:none;margin:clamp(20px,2.6vw,38px) 0 0;padding:0}
+.press li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:8px clamp(24px,4vw,64px);align-items:baseline;padding:clamp(14px,1.35vw,20px) 0;border-top:1px solid var(--linea)}
+.press li:last-child{padding-bottom:0}
+.press h3{color:var(--mattone);font-family:var(--disp);font-weight:400;font-size:clamp(30px,3.3vw,56px);line-height:1.05;letter-spacing:-.03em;transition:font-weight .35s}
+.press li:hover h3,.press li:focus-within h3{font-weight:800}
+.press p{display:flex;flex-wrap:wrap;gap:6px 22px}
+.press a{color:var(--ruggine);text-decoration:underline;text-decoration-color:transparent;text-underline-offset:4px;transition:text-decoration-color .2s}
+.press a::after{content:"↗\FE0E";margin-left:4px;font-size:.8em}
+.press a:hover,.press a:focus-visible{text-decoration-color:currentColor}
 .boring{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;border-top:1px solid var(--linea);padding-top:40px;margin-top:20px}
 .boring strong{font-family:var(--disp);font-weight:500;font-size:clamp(40px,6.4vw,104px);letter-spacing:-.03em;line-height:1;color:var(--mattone)}
 .boring p{max-width:40ch}
@@ -269,6 +292,16 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:#fff;box-shado
   .tre[aria-expanded="true"]+nav{visibility:visible;opacity:1}
   .contact h2{font-size:12.4vw}
   .mail{font-size:7.4vw}
+  /* i cantieri si scorrono col dito come i lavori */
+  .corso{padding-top:56px;padding-bottom:56px}
+  .corso h2{font-size:42px}
+  .cantieri{display:flex;gap:18px;margin:26px -20px 0;padding:0 20px;overflow-x:auto;scrollbar-width:none}
+  .cantieri::-webkit-scrollbar{display:none}
+  .cantieri article{flex:0 0 78vw}
+  .press h3{font-size:34px}
+  .press li{grid-template-columns:1fr;padding:18px 0}
+  .press p{gap:0 20px}
+  .press a{padding:8px 0}
   .disc{padding-top:56px;padding-bottom:56px}
   .studio h2{font-size:42px}
   /* discipline: ogni foto sta sotto la sua parola, sempre visibile */
@@ -327,6 +360,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:#fff;box-shado
   .hero video,.hero p{animation:none;opacity:1;transform:none}
   .voce button,.voce figure,.voce.on figure{transition:none}
   .disc h2 span{opacity:1;transform:none;transition:none}
+  .cantieri svg *,.cantieri.su svg *{stroke-dashoffset:0;transition:none}
   .apertura{display:none}
 }
 </style>
@@ -407,6 +441,11 @@ a.addEventListener('animationend',e=>{if(e.animationName==='via'){ev.forEach(x=>
   </div>
 </dialog>
 
+<section class="corso wrap" id="in-corso">
+  <h2>Lavori in corso</h2>
+  <div class="cantieri" id="cantieri"></div>
+</section>
+
 <section class="disc wrap">
   <h2 id="scala"><span>Dalla</span> <span>piccola</span> <span>alla</span> <span>grande</span> <span>scala.</span></h2>
   <ul class="voci" id="voci">
@@ -428,6 +467,20 @@ a.addEventListener('animationend',e=>{if(e.animationName==='via'){ev.forEach(x=>
     <div><figure><img loading="lazy" src="persone/andrea-collodoro.webp" alt="Andrea Collodoro"></figure><b>Andrea Collodoro</b><span>Socio fondatore</span></div>
     <div><figure><img loading="lazy" src="persone/giandomenico-cannistraro.webp" alt="Giandomenico Cannistraro"></figure><b>Giandomenico Cannistraro</b><span>Architetto</span></div>
     <div><figure><img loading="lazy" src="persone/alessandra-licari.webp" alt="Alessandra Licari"></figure><b>Alessandra Licari</b><span>Architetto</span></div>
+  </div>
+  <!-- articoli sui lavori dello studio: il nome è quello del progetto, il link porta all'articolo -->
+  <div class="press" id="press">
+    <h2>Press</h2>
+    <ul>
+      <li><h3>Ambiente Cucina</h3><p><a href="https://www.ambientecucinaweb.it/lanima-autentica-di-una-casa-palermitana/" target="_blank" rel="noopener">Casa Matì</a> <a href="https://www.ambientecucinaweb.it/le-funzioni-fluide-di-una-mini-casa/" target="_blank" rel="noopener">Dimora del Capo</a> <a href="https://www.ambientecucinaweb.it/un-bb-con-vista-nel-cuore-di-palermo/" target="_blank" rel="noopener">Pànto</a> <a href="https://www.ambientecucinaweb.it/superfici-soft-touch-in-un-open-space-a-palermo/" target="_blank" rel="noopener">Casa Medici</a> <a href="https://www.ambientecucinaweb.it/i-tre-colori-dellospitalita/" target="_blank" rel="noopener">Seaview Apartments</a></p></li>
+      <li><h3>Floornature</h3><p><a href="https://www.floornature.com/pucciocollodoro-architetti-designs-casa-mura-gela-sicily-pen-17081/" target="_blank" rel="noopener">Casa Mura</a> <a href="https://www.floornature.com/pucciocollodoro-architetti-panto-ndash-rooftop-boutique-room-16299/" target="_blank" rel="noopener">Pànto</a> <a href="https://www.floornature.com/puccio-collodoro-architetti-minimalist-pop-project-melania-c-15718/" target="_blank" rel="noopener">Melania Caruso</a> <a href="https://www.floornature.com/pucciocollodoro-architetti-interior-design-gran-cafe-torino-15534/" target="_blank" rel="noopener">Gran Cafè Torino</a> <a href="https://www.floornature.com/seaview-apartments-interior-design-project-palermo-pucciocol-15218/" target="_blank" rel="noopener">Seaview Apartments</a></p></li>
+      <li><h3>Area</h3><p><a href="https://www.area-arch.it/dimora-del-capo-by-puccio-collodoro-architetti/" target="_blank" rel="noopener">Dimora del Capo</a></p></li>
+      <li><h3>ARKT</h3><p><a href="https://arkt.space/en/unforgattable-a-new-conceptual-project-by-puccio-collodoro-architetti/" target="_blank" rel="noopener">Unforgettable</a> <a href="https://arkt.space/en/smorta-tatto-from-an-ordinary-cellar-to-an-extraordinary-creative-space/" target="_blank" rel="noopener">Smorta Tattoo</a> <a href="https://arkt.space/en/ciccios-burger/" target="_blank" rel="noopener">Ciccio's Burger</a> <a href="https://arkt.space/en/casa-floro-modernity-and-elegance-in-a-70s-residence/" target="_blank" rel="noopener">Casa Floro</a> <a href="https://arkt.space/en/dimora-del-capo-refined-holiday-space-in-the-heart-of-palermo/" target="_blank" rel="noopener">Dimora del Capo</a> <a href="https://arkt.space/en/a-hi-tech-medical-office-in-the-heart-of-palermo/" target="_blank" rel="noopener">Studio Medico Ferro</a> <a href="https://arkt.space/en/levante-house-between-sky-and-sea/" target="_blank" rel="noopener">Casa Levante</a> <a href="https://arkt.space/en/donna-vitina-cucina-mediterranea/" target="_blank" rel="noopener">Donna Vitina</a> <a href="https://arkt.space/en/renovating-an-old-workshop-in-minimal-pop-style/" target="_blank" rel="noopener">Another Burger</a></p></li>
+      <li><h3>HomeWorldDesign</h3><p><a href="https://homeworlddesign.com/panto-rooftop-boutique-rooms-by-puccio-collodoro-architetti/" target="_blank" rel="noopener">Pànto</a> <a href="https://homeworlddesign.com/sea-view-apartments-palermo-puccio-collodoro-architetti/" target="_blank" rel="noopener">Seaview Apartments</a></p></li>
+      <li><h3>FoodInSpace</h3><p><a href="https://www.foodinspace.net/project/gran-caffe-torino-palermo-italy/" target="_blank" rel="noopener">Gran Cafè Torino</a> <a href="https://www.foodinspace.net/project/guacamholy-palermo-italy/" target="_blank" rel="noopener">Guacamholy Mexi.Co</a></p></li>
+      <li><h3>ARQA</h3><p><a href="https://arqa.com/arqa-comunidad/gran-caffe-torino.html" target="_blank" rel="noopener">Gran Cafè Torino</a> <a href="https://arqa.com/arqa-comunidad/sea-view-appartaments.html" target="_blank" rel="noopener">Seaview Apartments</a></p></li>
+      <li><h3>e-architect</h3><p><a href="https://www.e-architect.com/italy/seaview-apartments-in-palermo-sicily" target="_blank" rel="noopener">Seaview Apartments</a></p></li>
+    </ul>
   </div>
   <div class="boring">
     <strong>No boring people.</strong>
@@ -610,6 +663,22 @@ addEventListener('keydown',e=>{if(!dlg.open)return;if(e.key==='ArrowRight')step(
 document.getElementById('close').onclick=()=>dlg.close();
 dlg.addEventListener('close',()=>{document.documentElement.style.overflow=''});
 dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+
+// lavori in corso: DA COMPILARE con i dati dello studio. Con una foto (es. 'cantieri/nome.webp') il disegno sparisce
+const CANTIERI=[
+  {n:'Nome del progetto',c:'Città',t:'Tipologia',foto:''},
+  {n:'Nome del progetto',c:'Città',t:'Tipologia',foto:''},
+  {n:'Nome del progetto',c:'Città',t:'Tipologia',foto:''}
+];
+const linee=l=>l.split('|').map(d=>`<path pathLength="1" d="${d}"/>`).join('');
+const DISEGNI=[ // sezione di una casa, pianta, facciata con ponteggio
+  'M30 248H370|M96 248V128L200 66L304 128V248|M80 138L200 54L320 138|M96 172H232|M118 248H140V233H158V218H176V203H194V188H212V172H232|M304 172H270|M262 248V196H288V248|M126 160V138H160V160Z|M252 160V130H282V160Z|M200 66V98M190 98H210|M44 248V214M44 214C24 214 24 180 44 180S64 214 44 214|M344 248V206M344 206C320 206 322 164 344 164S368 206 344 206|M96 268H304M96 262V274M304 262V274',
+  'M70 60H330V240H70Z|M78 68H322V232H78Z|M190 68V130M190 166V232|M190 150H236M272 150H322|M190 130A36 36 0 0 1 226 166H190|M236 150A36 36 0 0 0 272 186V150|M94 84H150V112H94Z|M94 196H172V218H94Z|M118 158A17 17 0 1 0 152 158A17 17 0 1 0 118 158|M250 84H306V126H250ZM250 98H306|M206 206H250V232M264 206H308V222H264Z|M120 240V252H168V240M330 100H342V136H330|M70 40H330M70 34V46M330 34V46M190 36V44|M48 60V240M42 60H54M42 240H54',
+  'M30 252H370|M120 252V86H250V252|M112 86H258|M136 104H160V132H136ZM173 104H197V132H173ZM210 104H234V132H210Z|M136 152H160V180H136ZM173 152H197V180H173ZM210 152H234V180H210Z|M136 200H160V228H136ZM210 200H234V228H210Z|M173 252V200H197V252|M92 252V72M106 252V72M264 252V72M278 252V72|M92 100H278M92 148H278M92 196H278|M92 100L106 148M106 148L92 196M264 100L278 148M278 148L264 196|M326 252V44M336 252V44M326 74L336 94M336 94L326 114M326 114L336 134M336 134L326 154M326 154L336 174M336 174L326 194M326 194L336 214|M172 44H362L331 26L172 44|M200 41V62M194 62H206V70H194Z'
+];
+const cantieri=document.getElementById('cantieri');
+cantieri.innerHTML=CANTIERI.map((x,i)=>`<article><figure>${x.foto?`<img loading="lazy" src="${x.foto}" alt="${x.n}, ${x.c}">`:`<svg viewBox="20 0 360 290" aria-hidden="true">${linee(DISEGNI[i%DISEGNI.length])}</svg>`}</figure><h3>${x.n}</h3><p>${x.c} · ${x.t}</p></article>`).join('');
+new IntersectionObserver((l,o)=>{if(l[0].isIntersecting){cantieri.classList.add('su');o.disconnect()}},{rootMargin:'0px 0px -20%'}).observe(cantieri);
 
 // discipline: col mouse (o da tastiera) si accende la parola indicata, su telefono quella a metà schermo
 const voci=[...document.querySelectorAll('.voce')],stretto=matchMedia('(max-width:600px)');
