@@ -61,8 +61,7 @@ img{display:block;max-width:100%}
 .hero .foto::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;opacity:.10;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E")}
 .hero-txt{padding-top:clamp(20px,3.2vh,34px);padding-bottom:78px}
 .hero h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-.hero p{display:flex;justify-content:space-between;align-items:baseline;gap:8px 32px;flex-wrap:wrap;font-size:18px;opacity:0;animation:rise .9s cubic-bezier(.2,.7,.2,1) calc(var(--via) + .9s) forwards}
-.hero small{font-size:13px}
+.hero p{text-align:center;text-wrap:balance;font-size:18px;opacity:0;animation:rise .9s cubic-bezier(.2,.7,.2,1) calc(var(--via) + .9s) forwards}
 @keyframes open{to{transform:scaleX(0)}}
 @keyframes settle{to{transform:scale(1)}}
 @keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
@@ -71,6 +70,13 @@ img{display:block;max-width:100%}
 .intro{padding-top:clamp(90px,12vw,170px);padding-bottom:clamp(60px,8vw,110px);display:grid;grid-template-columns:1.4fr 1fr;gap:48px;align-items:end}
 .intro h2{color:var(--mattone);font-family:var(--disp);font-weight:500;font-size:clamp(36px,5vw,84px);line-height:1;letter-spacing:-.022em;max-width:16ch}
 .intro p{max-width:44ch}
+/* pc: titolo su due righe a tutta larghezza, testo sotto */
+@media (min-width:901px){
+  .intro{grid-template-columns:1fr;gap:clamp(26px,2.6vw,44px);padding-top:clamp(64px,7vw,116px);padding-bottom:clamp(20px,2.4vw,40px)}
+  .intro h2{max-width:none;font-size:clamp(54px,7.4vw,148px)}
+  .intro h2 span{display:block;white-space:nowrap}
+  .intro p{max-width:none;font-size:clamp(19px,1.75vw,32px);line-height:1.4;text-wrap:balance}
+}
 
 /* percorso orizzontale */
 .track-sec{position:relative}
@@ -347,12 +353,12 @@ a.addEventListener('animationend',e=>{if(e.animationName==='via'){ev.forEach(x=>
   </div>
   <div class="hero-txt wrap">
     <h1>Puccio Collodoro Architetti</h1>
-    <p>Architetti a Palermo e Gela. Progettiamo case, locali e negozi che hanno un carattere tutto loro.<small>Casa Matì, Palermo</small></p>
+    <p>Architetti a Palermo e Gela. Progettiamo case, locali e negozi che hanno un carattere tutto loro.</p>
   </div>
 </section>
 
 <section class="intro wrap">
-  <h2>Dal 2018, tra Palermo e Gela, un cantiere alla volta.</h2>
+  <h2><span>Dal 2018, tra Palermo e Gela,</span> <span>un cantiere alla volta.</span></h2>
   <p>Riportiamo alla luce la pietra nascosta da interventi passati, disegniamo arredi su misura, curiamo la scelta dei materiali e i dettagli. Sfoglia i nostri lavori, dal più recente.</p>
 </section>
 
