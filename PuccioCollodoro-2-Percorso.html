@@ -97,14 +97,27 @@ img{display:block;max-width:100%}
 .chips button{font:inherit;font-size:14px;color:var(--ruggine);background:transparent;border:1px solid var(--ruggine);padding:7px 14px;border-radius:4px;cursor:pointer}
 .chips button[aria-pressed="true"]{background:var(--ruggine);color:#fff}
 .chips button:disabled{opacity:.35;cursor:default}
-.filtri{display:grid;gap:8px;min-width:0}
+.filtri{display:grid;gap:8px;min-width:0;flex:1}
+/* il filtro dei materiali si apre di fianco al suo bottone, senza spostare il resto */
+.mat-riga,.mat-apri .chips{flex-wrap:nowrap}
+.mat-riga{overflow-x:auto;scrollbar-width:none}
+.mat-riga::-webkit-scrollbar{display:none}
+.mat-riga button{flex:none;white-space:nowrap}
+.mat-riga button:focus-visible{outline:2px solid currentColor;outline-offset:-5px}
+.mat-apri{flex:none;display:grid;grid-template-columns:0fr;visibility:hidden;opacity:0;transition:grid-template-columns .5s cubic-bezier(.2,.7,.2,1),opacity .3s,visibility 0s .5s}
+.mat-apri .chips{min-width:0;overflow:hidden}
+#matTasto[aria-expanded="true"]+.mat-apri{grid-template-columns:1fr;visibility:visible;opacity:1;transition:grid-template-columns .5s cubic-bezier(.2,.7,.2,1),opacity .3s .1s}
+#matTasto.scelto{background:var(--ruggine);color:#fff}
+#matTasto svg{width:10px;height:10px;margin-left:9px;fill:none;stroke:currentColor;stroke-width:1.8;transition:rotate .4s}
+#matTasto[aria-expanded="true"] svg{rotate:180deg}
 /* materiali: un campione vero accanto al nome */
 .chips i{display:inline-block;width:18px;height:18px;margin:-2px 8px -2px -4px;vertical-align:middle;border-radius:50%;background:center/cover}
 .track{display:flex;gap:clamp(18px,2.4vw,36px);padding-left:clamp(20px,5vw,72px);padding-right:clamp(20px,5vw,72px);position:relative;overflow:auto hidden;overscroll-behavior-x:contain;scrollbar-width:none;cursor:grab}
 .track::-webkit-scrollbar{display:none}
 .track.drag{cursor:grabbing;user-select:none}
 .track.drag .card{pointer-events:none}
-.bar-r{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.bar-r{display:flex;align-items:center;gap:20px;flex:1 0 100%;min-width:0}
+@media (min-width:1380px){.track-bar{flex-wrap:nowrap}.track-bar h3{flex:0 0 250px}.bar-r{flex:1}}
 .arrows{display:flex;gap:8px}
 .arrows button{width:44px;height:44px;border-radius:50%;border:1px solid var(--ruggine);background:none;color:var(--ruggine);font-size:18px;line-height:1;cursor:pointer;transition:background .2s,color .2s}
 .arrows button:hover:not(:disabled){background:var(--ruggine);color:#fff}
@@ -159,8 +172,14 @@ dialog[open]{animation:pop .45s cubic-bezier(.2,.7,.2,1)}
 
 /* discipline: quattro parole enormi; quella attiva da leggera diventa "pop" e mostra un progetto */
 .disc{padding-top:clamp(64px,8vw,116px);padding-bottom:clamp(64px,8vw,116px);border-top:1px solid var(--linea);border-bottom:1px solid var(--linea)}
-.disc h2{--u:min(1vw,19px);--da:calc(1.7*var(--u));--a:calc(11.69*var(--u));color:var(--ruggine);font-family:var(--disp);font-weight:500;font-size:var(--a);line-height:.95;white-space:nowrap}
-.disc h2 span{display:inline-block;white-space:pre;letter-spacing:calc(-.03em*var(--t));font-size:calc(var(--da) + (var(--a) - var(--da))*var(--t));font-weight:calc(400 + 400*var(--t));transform-origin:0 80%;opacity:0;transform:scale(.2);transition:transform .7s cubic-bezier(.3,1.5,.5,1),opacity .3s;transition-delay:calc(var(--n)*42ms)}
+/* il titolo sale a gradini: ogni parola è più grande della precedente */
+.disc h2{color:var(--mattone);font-family:var(--disp);font-weight:500;font-size:min(2.76vw,54px);line-height:.95;letter-spacing:-.03em;white-space:nowrap}
+.disc h2 span{display:inline-block;letter-spacing:-.03em;transform-origin:0 80%;opacity:0;transform:scale(.55);transition:transform .8s cubic-bezier(.2,.8,.2,1),opacity .5s}
+.disc h2 span+span{margin-left:.17em}
+.disc h2 span:nth-child(2){font-size:1.47em;transition-delay:.16s}
+.disc h2 span:nth-child(3){font-size:2.16em;transition-delay:.32s}
+.disc h2 span:nth-child(4){font-size:3.18em;transition-delay:.48s}
+.disc h2 span:nth-child(5){font-size:4.67em;transition-delay:.64s}
 .disc h2.su span{opacity:1;transform:none}
 .voci{position:relative;list-style:none;margin:clamp(20px,2.4vw,34px) 0 0;padding:0}
 .voce h3{font-weight:400}
@@ -263,7 +282,11 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:#fff;box-shado
   .disc{padding-top:56px;padding-bottom:56px}
   .studio h2{font-size:42px}
   /* discipline: ogni foto sta sotto la sua parola, sempre visibile */
-  .disc h2{--da:3.2vw;--a:10.24vw}
+  .disc h2{font-size:3.75vw;color:var(--ruggine)}
+  .disc h2 span:nth-child(2){font-size:1.3em}
+  .disc h2 span:nth-child(3){font-size:1.69em}
+  .disc h2 span:nth-child(4){font-size:2.2em}
+  .disc h2 span:nth-child(5){font-size:2.86em}
   .voci{margin-top:30px}
   .voce+.voce{margin-top:44px}
   .voce button{font-size:12.8vw}
@@ -376,7 +399,7 @@ a.addEventListener('animationend',e=>{if(e.animationName==='via'){ev.forEach(x=>
   <div class="track-stick">
     <div class="track-bar wrap">
       <h3 id="trackTitle">Lavori</h3>
-      <div class="bar-r"><div class="filtri"><div class="chips" id="chips" role="group" aria-label="Filtra per tipologia"></div><div class="chips" id="chipsMat" role="group" aria-label="Filtra per materiale"></div></div><div class="arrows"><button type="button" id="tPrev" aria-label="Lavori precedenti">←</button><button type="button" id="tNext" aria-label="Lavori successivi">→</button></div></div>
+      <div class="bar-r"><div class="filtri"><div class="chips" id="chips" role="group" aria-label="Filtra per tipologia"></div><div class="chips mat-riga"><button type="button" id="matTasto" aria-expanded="false" aria-controls="matApri"></button><div class="mat-apri" id="matApri"><div class="chips" id="chipsMat" role="group" aria-label="Filtra per materiale"></div></div></div></div><div class="arrows"><button type="button" id="tPrev" aria-label="Lavori precedenti">←</button><button type="button" id="tNext" aria-label="Lavori successivi">→</button></div></div>
     </div>
     <div class="track" id="track" role="group" aria-label="Lavori"></div>
     <div class="progress" aria-hidden="true"><i id="prog"></i></div>
@@ -398,7 +421,7 @@ a.addEventListener('animationend',e=>{if(e.animationName==='via'){ev.forEach(x=>
 </dialog>
 
 <section class="disc wrap">
-  <h2 id="scala">Dalla piccola alla grande scala.</h2>
+  <h2 id="scala"><span>Dalla</span> <span>piccola</span> <span>alla</span> <span>grande</span> <span>scala.</span></h2>
   <ul class="voci" id="voci">
     <li class="voce on"><h3><button type="button" aria-pressed="true">Architettura</button></h3><figure><img loading="lazy" src="https://www.pucciocollodoro.it/wp-content/uploads/2025/01/IMG_8227_%40-Alberto-Mineo-2-1.jpg" style="background-image:url('https://www.pucciocollodoro.it/wp-content/uploads/2025/01/IMG_8227_%40-Alberto-Mineo-2-1-480x720.jpg')" alt="Casa Patio, Palermo: scala in legno e vetro che sale lungo una parete in gres"><figcaption>Progettazione architettonica in larga e piccola scala.<small>Casa Patio, Palermo</small></figcaption></figure></li>
     <li class="voce"><h3><button type="button" aria-pressed="false">Interni</button></h3><figure><img loading="lazy" src="https://www.pucciocollodoro.it/wp-content/uploads/2025/07/5-I-Casa-Matti-I-Palermo-I-2025-I-%C2%A9CarloOriente2025.jpg" style="background-image:url('https://www.pucciocollodoro.it/wp-content/uploads/2025/07/5-I-Casa-Matti-I-Palermo-I-2025-I-%C2%A9CarloOriente2025-480x720.jpg')" alt="Casa Matì, Palermo: zona pranzo con boiserie in rovere e cementine"><figcaption>Case, locali, negozi e strutture ricettive, con arredi su misura.<small>Casa Matì, Palermo</small></figcaption></figure></li>
@@ -508,10 +531,18 @@ P.forEach((p,i)=>{
 const vis=(t=curType,m=curMat)=>P.filter(p=>(t==='Tutti'||p.t===t)&&(!m||(USO[p.id]||{})[m]));
 const chip=(dove,html,scegli,attivo,lavori)=>{const b=document.createElement('button');b.type='button';b.innerHTML=html;
  b.onclick=()=>{scegli();filtra()};b.stato=()=>{b.setAttribute('aria-pressed',attivo());b.disabled=!lavori().length};document.getElementById(dove).append(b)};
+const campione=k=>`<i style="background-image:url(materie/campione-${k}.webp)"></i>${MATERIALI[k]}`;
 ['Tutti',...new Set(P.map(p=>p.t))].forEach(t=>chip('chips',t,()=>curType=t,()=>curType===t,()=>vis(t)));
-chip('chipsMat','Tutti i materiali',()=>curMat='',()=>!curMat,()=>vis(curType,''));
-Object.entries(MATERIALI).forEach(([k,n])=>chip('chipsMat',`<i style="background-image:url(materie/campione-${k}.webp)"></i>${n}`,()=>curMat=k,()=>curMat===k,()=>vis(curType,k)));
-const stato=()=>document.querySelectorAll('.chips button').forEach(b=>b.stato());
+chip('chipsMat','Tutti',()=>curMat='',()=>!curMat,()=>vis(curType,''));
+Object.keys(MATERIALI).forEach(k=>chip('chipsMat',campione(k),()=>curMat=k,()=>curMat===k,()=>vis(curType,k)));
+// il bottone "Materiale" apre e chiude; dopo la scelta si richiude e la mostra
+const matTasto=document.getElementById('matTasto');
+const apriMat=v=>{matTasto.setAttribute('aria-expanded',v);matTasto.parentNode.scrollTo({left:0,behavior:'smooth'})};
+matTasto.onclick=()=>apriMat(matTasto.getAttribute('aria-expanded')!=='true');
+document.getElementById('chipsMat').addEventListener('click',e=>{if(e.target.closest('button')){matTasto.focus({preventScroll:true});apriMat(false)}});
+const stato=()=>{document.querySelectorAll('#chips button,#chipsMat button').forEach(b=>b.stato());
+  matTasto.innerHTML=(curMat?campione(curMat):'Materiale')+'<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4"/></svg>';
+  matTasto.classList.toggle('scelto',!!curMat);matTasto.setAttribute('aria-label',curMat?`Materiale: ${MATERIALI[curMat]}`:'Materiale')};
 // con un materiale scelto la card mostra la foto in cui si vede meglio e la sua nota; la copertina passa sotto il mouse
 const vista=(p,k=curMat)=>[(VISTA[p.id]||{})[k]||0].flat();
 const metti=(img,f)=>{const s=U+f.g;if(img.getAttribute('src')===s)return;img.classList.add('attesa');img.onload=()=>img.classList.remove('attesa');img.src=s};
@@ -601,10 +632,8 @@ voci.forEach(v=>{const b=v.querySelector('button');['pointerenter','focus','clic
 const centro=new IntersectionObserver(l=>l.forEach(e=>{if(e.isIntersecting&&stretto.matches)accendi(e.target)}),{rootMargin:'-45% 0px -54%'});
 voci.forEach(v=>centro.observe(v));
 
-// "dalla piccola alla grande scala": ogni lettera è un gradino, più grande e più spessa della precedente
-const scala=document.getElementById('scala'),lettere=[...scala.textContent];
-scala.setAttribute('aria-label',scala.textContent);
-scala.innerHTML=lettere.map((l,i)=>`<span aria-hidden="true" style="--n:${i};--t:${(i/(lettere.length-1)).toFixed(3)}">${l}</span>`).join('');
+// il titolo a gradini sale quando ci si arriva
+const scala=document.getElementById('scala');
 new IntersectionObserver((l,o)=>{if(l[0].isIntersecting){scala.classList.add('su');o.disconnect()}},{rootMargin:'0px 0px -18%'}).observe(scala);
 
 // modulo dimostrativo, come in Lente: controlla i campi ma non invia nulla
