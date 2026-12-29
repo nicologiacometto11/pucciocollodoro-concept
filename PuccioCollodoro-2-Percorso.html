@@ -56,7 +56,6 @@ img{display:block;max-width:100%}
 @keyframes scopri{to{clip-path:inset(-10% -5% -10% 0)}}
 @keyframes via{to{opacity:0;visibility:hidden}}
 
-/* hero con apertura a listelli (come la porta in rovere di Casa Matì) */
 /* video nitido sopra, testo sotto sul fondo pieno */
 .hero{display:flex;flex-direction:column;height:100vh;min-height:560px;padding-top:80px}
 .hero .foto{position:relative;flex:1;min-height:0;overflow:hidden}
@@ -64,15 +63,10 @@ img{display:block;max-width:100%}
 .avvia{position:absolute;right:clamp(20px,5vw,72px);bottom:20px;z-index:2;display:grid;place-items:center;width:60px;height:60px;padding:0;border:0;border-radius:50%;background:var(--salvia);color:var(--ruggine);cursor:pointer}
 .avvia[hidden]{display:none}
 .avvia svg{width:26px;height:26px;fill:currentColor}
-.slats{position:absolute;inset:0;display:flex}
-.slats i{flex:1;background:var(--salvia);transform-origin:left;animation:open .9s cubic-bezier(.7,0,.2,1) forwards}
-/* i listelli si aprono solo su telefono: su pc il video appare in dissolvenza */
-@media (min-width:601px){.slats{display:none}}
 .hero .foto::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;opacity:.10;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E")}
 .hero-txt{padding-top:clamp(20px,3.2vh,34px);padding-bottom:78px}
 .hero h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .hero p{text-align:center;text-wrap:balance;font-size:18px;opacity:0;animation:rise .9s cubic-bezier(.2,.7,.2,1) calc(var(--via) + .9s) forwards}
-@keyframes open{to{transform:scaleX(0)}}
 @keyframes settle{to{transform:scale(1)}}
 @keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
 
@@ -108,10 +102,6 @@ img{display:block;max-width:100%}
 .mat-apri .chips{min-width:0;overflow:hidden}
 #matTasto[aria-expanded="true"]+.mat-apri{grid-template-columns:1fr;visibility:visible;opacity:1;transition:grid-template-columns .5s cubic-bezier(.2,.7,.2,1),opacity .3s .1s}
 #matTasto.scelto{background:var(--ruggine);color:#fff}
-#matTasto svg{width:10px;height:10px;margin-left:9px;fill:none;stroke:currentColor;stroke-width:1.8;transition:rotate .4s}
-#matTasto[aria-expanded="true"] svg{rotate:180deg}
-/* materiali: un campione vero accanto al nome */
-.chips i{display:inline-block;width:18px;height:18px;margin:-2px 8px -2px -4px;vertical-align:middle;border-radius:50%;background:center/cover}
 .track{display:flex;gap:clamp(18px,2.4vw,36px);padding-left:clamp(20px,5vw,72px);padding-right:clamp(20px,5vw,72px);position:relative;overflow:auto hidden;overscroll-behavior-x:contain;scrollbar-width:none;cursor:grab}
 .track::-webkit-scrollbar{display:none}
 .track.drag{cursor:grabbing;user-select:none}
@@ -334,10 +324,10 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:#fff;box-shado
   .card img+img{display:none}
 }
 @media (prefers-reduced-motion:reduce){
-  .hero video,.slats i,.hero p{animation:none;opacity:1;transform:none}
+  .hero video,.hero p{animation:none;opacity:1;transform:none}
   .voce button,.voce figure,.voce.on figure{transition:none}
   .disc h2 span{opacity:1;transform:none;transition:none}
-  .slats,.apertura{display:none}
+  .apertura{display:none}
 }
 </style>
 </head>
@@ -367,9 +357,6 @@ a.addEventListener('animationend',e=>{if(e.animationName==='via'){ev.forEach(x=>
       <source src="video/casa-mati-telefono.mp4" type="video/mp4" media="(max-width:600px)">
       <source src="video/casa-mati.mp4" type="video/mp4">
     </video>
-    <div class="slats" aria-hidden="true">
-      <i style="animation-delay:calc(var(--via) + .10s)"></i><i style="animation-delay:calc(var(--via) + .16s)"></i><i style="animation-delay:calc(var(--via) + .22s)"></i><i style="animation-delay:calc(var(--via) + .28s)"></i><i style="animation-delay:calc(var(--via) + .34s)"></i><i style="animation-delay:calc(var(--via) + .40s)"></i><i style="animation-delay:calc(var(--via) + .46s)"></i><i style="animation-delay:calc(var(--via) + .52s)"></i><i style="animation-delay:calc(var(--via) + .58s)"></i><i style="animation-delay:calc(var(--via) + .64s)"></i><i style="animation-delay:calc(var(--via) + .70s)"></i><i style="animation-delay:calc(var(--via) + .76s)"></i>
-    </div>
     <button class="avvia" id="avvia" type="button" aria-label="Avvia il video" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></button>
     <script>
     // parte quando finisce l'apertura e si ferma quando non si vede. Se il telefono lo blocca (risparmio energetico)
@@ -531,17 +518,16 @@ P.forEach((p,i)=>{
 const vis=(t=curType,m=curMat)=>P.filter(p=>(t==='Tutti'||p.t===t)&&(!m||(USO[p.id]||{})[m]));
 const chip=(dove,html,scegli,attivo,lavori)=>{const b=document.createElement('button');b.type='button';b.innerHTML=html;
  b.onclick=()=>{scegli();filtra()};b.stato=()=>{b.setAttribute('aria-pressed',attivo());b.disabled=!lavori().length};document.getElementById(dove).append(b)};
-const campione=k=>`<i style="background-image:url(materie/campione-${k}.webp)"></i>${MATERIALI[k]}`;
 ['Tutti',...new Set(P.map(p=>p.t))].forEach(t=>chip('chips',t,()=>curType=t,()=>curType===t,()=>vis(t)));
 chip('chipsMat','Tutti',()=>curMat='',()=>!curMat,()=>vis(curType,''));
-Object.keys(MATERIALI).forEach(k=>chip('chipsMat',campione(k),()=>curMat=k,()=>curMat===k,()=>vis(curType,k)));
+Object.keys(MATERIALI).forEach(k=>chip('chipsMat',MATERIALI[k],()=>curMat=k,()=>curMat===k,()=>vis(curType,k)));
 // il bottone "Materiale" apre e chiude; dopo la scelta si richiude e la mostra
 const matTasto=document.getElementById('matTasto');
 const apriMat=v=>{matTasto.setAttribute('aria-expanded',v);matTasto.parentNode.scrollTo({left:0,behavior:'smooth'})};
 matTasto.onclick=()=>apriMat(matTasto.getAttribute('aria-expanded')!=='true');
 document.getElementById('chipsMat').addEventListener('click',e=>{if(e.target.closest('button')){matTasto.focus({preventScroll:true});apriMat(false)}});
 const stato=()=>{document.querySelectorAll('#chips button,#chipsMat button').forEach(b=>b.stato());
-  matTasto.innerHTML=(curMat?campione(curMat):'Materiale')+'<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4"/></svg>';
+  matTasto.textContent=curMat?MATERIALI[curMat]:'Materiale';
   matTasto.classList.toggle('scelto',!!curMat);matTasto.setAttribute('aria-label',curMat?`Materiale: ${MATERIALI[curMat]}`:'Materiale')};
 // con un materiale scelto la card mostra la foto in cui si vede meglio e la sua nota; la copertina passa sotto il mouse
 const vista=(p,k=curMat)=>[(VISTA[p.id]||{})[k]||0].flat();
