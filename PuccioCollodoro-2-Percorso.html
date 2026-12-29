@@ -150,16 +150,32 @@ dialog[open]{animation:pop .45s cubic-bezier(.2,.7,.2,1)}
 .boring a{color:var(--ruggine)}
 
 /* contatti */
-.contact{background:var(--mattone);color:#fff;padding-top:clamp(80px,10vw,140px);padding-bottom:40px}
-.contact h2{font-family:var(--disp);font-weight:800;font-size:clamp(44px,8vw,130px);line-height:.88;letter-spacing:-.04em}
-.contact h2 a{text-decoration:none}
-.contact h2 a:hover{color:var(--salvia)}
+.contact{background:var(--mattone);color:#fff;padding-top:clamp(80px,7.6vw,120px);padding-bottom:28px}
 .contact :focus-visible{outline-color:#fff}
-.cgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:64px;font-size:15px}
+.scrivi{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(40px,6vw,96px)}
+.contact h2{font-family:var(--disp);font-weight:800;font-size:clamp(44px,4.7vw,96px);line-height:.95;letter-spacing:-.04em}
+.mail{display:inline-block;margin-top:clamp(28px,3vw,44px);font-family:var(--disp);font-weight:700;font-size:clamp(20px,2.4vw,42px);letter-spacing:-.02em;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.7);padding-bottom:6px;transition:border-color .2s}
+.mail:hover{border-color:#fff}
+.cgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 24px;margin-top:clamp(36px,4vw,60px);font-size:15px}
 .cgrid h4{font-family:var(--disp);font-size:15px;margin-bottom:6px}
 .cgrid a{text-decoration:none}
 .cgrid a:hover{text-decoration:underline}
-.legal{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:80px;align-items:center;font-size:13px;border-top:1px solid rgba(255,255,255,.4);padding-top:20px}
+/* modulo: sul mattone solo testo bianco, ogni tinta più scura scende sotto 4,5:1 */
+form{display:grid;gap:20px;align-content:start}
+label{display:grid;gap:4px;font-size:15px}
+input,select,textarea{font:inherit;font-size:17px;color:#fff;background:transparent;border:0;border-bottom:1px solid rgba(255,255,255,.7);padding:10px 0;border-radius:0;width:100%}
+select{-webkit-appearance:none;appearance:none;min-height:46px;padding-right:28px;cursor:pointer;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%23fff' stroke-width='1.5'%3E%3Cpath d='M1 1.5l5 5 5-5'/%3E%3C/svg%3E") no-repeat right 4px center}
+select option{color:var(--testo)}
+textarea{display:block;min-height:110px;resize:vertical}
+::placeholder{color:#fff;opacity:.93}
+input:focus,select:focus,textarea:focus{outline:none;border-color:#fff;box-shadow:0 1px 0 #fff}
+.consent{display:flex;align-items:center;gap:12px;cursor:pointer}
+.consent input{width:20px;height:20px;flex:none;accent-color:var(--ruggine)}
+.consent input:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.send{justify-self:start;font:inherit;font-weight:600;color:var(--ruggine);background:var(--salvia);border:0;border-radius:99px;padding:15px 32px;cursor:pointer;transition:background .2s}
+.send:hover{background:#fff}
+.ok{min-height:1.55em;font-size:15px}
+.legal{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:48px;align-items:center;font-size:13px;border-top:1px solid rgba(255,255,255,.4);padding-top:20px}
 
 /* social: solo le icone; il margine negativo le allinea al bordo del testo, l'area di tocco resta larga */
 .legal .social{display:flex;gap:4px;margin:0 -10px}
@@ -171,7 +187,8 @@ dialog[open]{animation:pop .45s cubic-bezier(.2,.7,.2,1)}
   .intro,.studio,.dlg{grid-template-columns:1fr}
   .shots>img{height:42vh}
   .thumbs button{height:54px}
-  .disc-grid,.cgrid{grid-template-columns:1fr 1fr}
+  .disc-grid{grid-template-columns:1fr 1fr}
+  .scrivi{grid-template-columns:minmax(0,1fr);gap:56px}
   .people{grid-template-columns:1fr 1fr}
   .top nav{gap:14px;font-size:14px}
   /* su mobile il percorso scorre col dito */
@@ -195,7 +212,9 @@ dialog[open]{animation:pop .45s cubic-bezier(.2,.7,.2,1)}
   .hero h1{font-size:11.8vw;line-height:.88}
   .hero h1 br{display:inline}
   .contact h2{font-size:8.2vw}
-  .disc-grid,.cgrid{grid-template-columns:1fr}
+  .mail{font-size:6vw}
+  .disc-grid{grid-template-columns:1fr}
+  .cgrid{gap:20px 16px}
 }
 /* telefono: aree di tocco comode e schermo reale sotto la barra del browser */
 @media (max-width:900px){
@@ -214,6 +233,7 @@ dialog[open]{animation:pop .45s cubic-bezier(.2,.7,.2,1)}
 }
 @media (max-width:380px){
   .top nav{gap:10px;font-size:12.5px}
+  .cgrid{gap:20px 12px;font-size:13.5px}
 }
 @media (hover:none){
   .card img+img{display:none}
@@ -316,12 +336,28 @@ a.addEventListener('animationend',e=>{if(e.animationName==='via'){ev.forEach(x=>
 </section>
 
 <section class="contact wrap" id="contatti">
-  <h2><a href="mailto:info@pucciocollodoro.it">Parliamo del<br>tuo progetto</a></h2>
-  <div class="cgrid">
-    <div><h4>Scrivici</h4><a href="mailto:info@pucciocollodoro.it">info@pucciocollodoro.it</a></div>
-    <div><h4>Chiamaci</h4><a href="tel:+393517848452">+39 351 784 8452</a></div>
-    <div><h4>Palermo</h4><a href="https://maps.google.com/?q=Via+XII+Gennaio+18+Palermo" target="_blank" rel="noopener">Via XII Gennaio 18</a></div>
-    <div><h4>Gela</h4><a href="https://maps.google.com/?q=Via+Mazara+del+Vallo+35+Gela" target="_blank" rel="noopener">Via Mazara del Vallo 35</a></div>
+  <div class="scrivi">
+    <div>
+      <h2>Parliamo del<br>tuo progetto</h2>
+      <a class="mail" href="mailto:info@pucciocollodoro.it">info@pucciocollodoro.it</a>
+      <div class="cgrid">
+        <div><h4>Palermo</h4><a href="https://maps.google.com/?q=Via+XII+Gennaio+18+Palermo" target="_blank" rel="noopener">Via XII Gennaio 18<br>90141 Palermo</a></div>
+        <div><h4>Gela</h4><a href="https://maps.google.com/?q=Via+Mazara+del+Vallo+35+Gela" target="_blank" rel="noopener">Via Mazara del Vallo 35<br>93012 Gela (CL)</a></div>
+        <div><h4>Telefono</h4><a href="tel:+393517848452">+39 351 784 8452</a></div>
+        <div><h4>Lavora con noi</h4><a href="mailto:job@pucciocollodoro.it">job@pucciocollodoro.it</a></div>
+      </div>
+    </div>
+    <form id="form" novalidate>
+      <label>Nome e cognome<input name="nome" required autocomplete="name"></label>
+      <label>Email<input name="email" type="email" required autocomplete="email"></label>
+      <label>Che tipo di progetto?
+        <select name="tipo"><option>Casa</option><option>Ristorante o bar</option><option>Negozio</option><option>Struttura ricettiva</option><option>Altro</option></select>
+      </label>
+      <label>Raccontaci qualcosa<textarea name="msg" placeholder="Dove si trova, quanti metri quadri, cosa vorresti cambiare"></textarea></label>
+      <label class="consent"><input type="checkbox" required> Accetto il trattamento dei dati secondo la privacy policy.</label>
+      <button class="send" type="submit">Invia richiesta</button>
+      <p class="ok" id="ok" aria-live="polite"></p>
+    </form>
   </div>
   <div class="legal"><span>© 2026 Puccio Collodoro Architetti</span><span class="social">
     <a href="https://www.instagram.com/pucciocollodoro/" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M7.500 2.500h9a5 5 0 0 1 5 5v9a5 5 0 0 1-5 5h-9a5 5 0 0 1-5-5v-9a5 5 0 0 1 5-5zm0 1.900a3.100 3.100 0 0 0-3.100 3.100v9a3.100 3.100 0 0 0 3.100 3.100h9a3.100 3.100 0 0 0 3.100-3.100v-9a3.100 3.100 0 0 0-3.100-3.100zM12 7.200a4.800 4.800 0 1 1 0 9.600 4.800 4.800 0 0 1 0-9.600zm0 1.900a2.900 2.900 0 1 0 0 5.800 2.900 2.900 0 0 0 0-5.800z"/><circle cx="17" cy="7" r="1.200"/></svg></a>
@@ -412,6 +448,9 @@ addEventListener('keydown',e=>{if(!dlg.open)return;if(e.key==='ArrowRight')step(
 document.getElementById('close').onclick=()=>dlg.close();
 dlg.addEventListener('close',()=>{document.documentElement.style.overflow=''});
 dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+
+// modulo dimostrativo, come in Lente: controlla i campi ma non invia nulla
+document.getElementById('form').onsubmit=e=>{e.preventDefault();document.getElementById('ok').textContent=e.target.checkValidity()?'Richiesta registrata. È una versione dimostrativa: il modulo non invia nulla.':'Compila nome, email e consenso privacy per inviare.'};
 </script>
 </body>
 </html>
