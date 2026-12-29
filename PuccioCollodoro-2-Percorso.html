@@ -208,16 +208,17 @@ dialog[open]{animation:pop .45s cubic-bezier(.2,.7,.2,1)}
 .people div:hover img{scale:1.04}
 .people b{display:block;font-family:var(--disp);font-weight:600;font-size:clamp(18px,1.6vw,24px);letter-spacing:-.01em;margin-top:14px;line-height:1.15}
 .people span{font-size:15px}
-.press{border-top:1px solid var(--linea);padding-top:clamp(36px,4.4vw,64px);margin-top:20px}
+.press{scroll-margin-top:64px;border-top:1px solid var(--linea);padding-top:clamp(36px,4.4vw,64px);margin-top:20px}
 .press ul{list-style:none;margin:clamp(20px,2.6vw,38px) 0 0;padding:0}
 .press li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:8px clamp(24px,4vw,64px);align-items:baseline;padding:clamp(14px,1.35vw,20px) 0;border-top:1px solid var(--linea)}
 .press li:last-child{padding-bottom:0}
 .press h3{color:var(--mattone);font-family:var(--disp);font-weight:400;font-size:clamp(30px,3.3vw,56px);line-height:1.05;letter-spacing:-.03em;transition:font-weight .35s}
-.press li:hover h3,.press li:focus-within h3{font-weight:800}
+@media(hover:hover){.press li:hover h3{font-weight:800}}
 .press p{display:flex;flex-wrap:wrap;gap:6px 22px}
 .press a{color:var(--ruggine);text-decoration:underline;text-decoration-color:transparent;text-underline-offset:4px;transition:text-decoration-color .2s}
 .press a::after{content:"↗\FE0E";margin-left:4px;font-size:.8em}
-.press a:hover,.press a:focus-visible{text-decoration-color:currentColor}
+.press a:focus-visible{text-decoration-color:currentColor}
+@media(hover:hover){.press a:hover{text-decoration-color:currentColor}}
 .boring{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;border-top:1px solid var(--linea);padding-top:40px;margin-top:20px}
 .boring strong{font-family:var(--disp);font-weight:500;font-size:clamp(40px,6.4vw,104px);letter-spacing:-.03em;line-height:1;color:var(--mattone)}
 .boring p{max-width:40ch}
@@ -382,7 +383,7 @@ a.addEventListener('animationend',e=>{if(e.animationName==='via'){ev.forEach(x=>
 <header class="top wrap" id="top">
   <a class="logo" href="#" aria-label="Pucciocollodoro Architetti"><svg class="simbolo" aria-hidden="true"><use href="#logo-simbolo"/></svg><svg class="nome" aria-hidden="true"><use href="#logo-nome"/></svg></a>
   <button class="tre" id="tre" type="button" aria-label="Apri il menu" aria-expanded="false" aria-controls="menu"><i></i><i></i><i></i></button>
-  <nav id="menu"><a href="#lavori">Lavori</a><a href="#studio">Studio</a><a href="#contatti">Contatti</a></nav>
+  <nav id="menu"><a href="#lavori">Lavori</a><a href="#studio">Studio</a><a href="#press">Press</a><a href="#contatti">Contatti</a></nav>
 </header>
 
 <section class="hero">
