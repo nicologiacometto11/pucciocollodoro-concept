@@ -148,7 +148,15 @@ dialog[open]{animation:pop .45s cubic-bezier(.2,.7,.2,1)}
 .cgrid h4{font-family:var(--disp);font-size:15px;margin-bottom:6px}
 .cgrid a{text-decoration:none}
 .cgrid a:hover{text-decoration:underline}
-.legal{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:80px;font-size:13px;color:#5C544B;border-top:1px solid #CFC6B8;padding-top:20px}
+.legal{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:80px;align-items:center;font-size:13px;color:#5C544B;border-top:1px solid #CFC6B8;padding-top:20px}
+
+/* social: stessi cerchi delle frecce del percorso */
+.legal .social{display:flex;flex-wrap:wrap;gap:10px}
+.legal .social a{display:grid;place-items:center;width:52px;height:52px;padding:0;border:1px solid var(--lava);border-radius:99px;color:var(--lava);text-decoration:none;transition:background .2s,color .2s,border-color .2s}
+.legal .social a:hover{background:var(--petrol);border-color:var(--petrol);color:var(--bone)}
+.legal .social a:focus-visible{outline-color:var(--lava)}
+.legal .social svg{width:22px;height:22px;fill:currentColor}
+.legal .social .nome-social{width:auto;padding:0 20px;font-size:14px;font-weight:600}
 
 @media (max-width:900px){
   .intro,.studio,.dlg{grid-template-columns:1fr}
@@ -291,7 +299,11 @@ dialog[open]{animation:pop .45s cubic-bezier(.2,.7,.2,1)}
     <div><h4>Palermo</h4><a href="https://maps.google.com/?q=Via+XII+Gennaio+18+Palermo" target="_blank" rel="noopener">Via XII Gennaio 18</a></div>
     <div><h4>Gela</h4><a href="https://maps.google.com/?q=Via+Mazara+del+Vallo+35+Gela" target="_blank" rel="noopener">Via Mazara del Vallo 35</a></div>
   </div>
-  <div class="legal"><span>© 2026 Puccio Collodoro Architetti</span><span><a href="https://www.instagram.com/pucciocollodoro/">Instagram</a> · <a href="https://www.facebook.com/pucciocollodoro/">Facebook</a> · <a href="https://www.archilovers.com/teams/723946/pucciocollodoro-architetti.html">Archilovers</a></span></div>
+  <div class="legal"><span>© 2026 Puccio Collodoro Architetti</span><span class="social">
+    <a href="https://www.instagram.com/pucciocollodoro/" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M7.500 2.500h9a5 5 0 0 1 5 5v9a5 5 0 0 1-5 5h-9a5 5 0 0 1-5-5v-9a5 5 0 0 1 5-5zm0 1.900a3.100 3.100 0 0 0-3.100 3.100v9a3.100 3.100 0 0 0 3.100 3.100h9a3.100 3.100 0 0 0 3.100-3.100v-9a3.100 3.100 0 0 0-3.100-3.100zM12 7.200a4.800 4.800 0 1 1 0 9.600 4.800 4.800 0 0 1 0-9.600zm0 1.900a2.900 2.900 0 1 0 0 5.800 2.900 2.900 0 0 0 0-5.800z"/><circle cx="17" cy="7" r="1.200"/></svg></a>
+    <a href="https://www.facebook.com/pucciocollodoro/" aria-label="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.700 22v-9.100h3.050l.46-3.550H13.700V7.080c0-1.030.29-1.730 1.760-1.730h1.880V2.170A25 25 0 0 0 14.600 2c-2.710 0-4.570 1.660-4.570 4.700v2.650H6.970v3.550h3.060V22z"/></svg></a>
+    <a href="https://www.pinterest.it/pucciocollodoroarch/" aria-label="Pinterest"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.020 2C6.500 2 3.700 5.800 3.700 9.200c0 2 .78 3.850 2.450 4.530.27.11.52 0 .6-.3l.24-.96c.08-.3.05-.4-.17-.67-.48-.57-.79-1.300-.79-2.350 0-3.030 2.270-5.740 5.900-5.740 3.220 0 4.990 1.970 4.990 4.600 0 3.460-1.530 6.380-3.800 6.380-1.260 0-2.200-1.040-1.900-2.310.36-1.520 1.060-3.160 1.060-4.250 0-.98-.53-1.800-1.620-1.800-1.280 0-2.310 1.330-2.310 3.110 0 1.130.38 1.900.38 1.900l-1.540 6.530c-.46 1.940-.07 4.310-.04 4.550.02.14.2.18.28.07.12-.16 1.620-2.010 2.130-3.860l.84-3.250c.41.79 1.610 1.480 2.880 1.480 3.800 0 6.370-3.460 6.370-8.090C19.650 5.250 16.680 2 12.020 2z"/></svg></a>
+    <a class="nome-social" href="https://www.archilovers.com/teams/723946/pucciocollodoro-architetti.html">Archilovers</a></span></div>
 </section>
 
 <script src="progetti.js"></script>
