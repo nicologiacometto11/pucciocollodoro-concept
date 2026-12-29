@@ -48,12 +48,12 @@ img{display:block;max-width:100%}
 .tre{display:none}
 
 /* apertura: entra la frase, poi si passa alla prima schermata (stesso fondo, nessuno stacco) */
-.apertura{position:fixed;inset:0;z-index:100;display:grid;place-items:center;background:var(--salvia);color:var(--mattone);font-family:var(--disp);font-size:min(9.6vw,190px);line-height:.98;letter-spacing:-.022em;text-align:center;text-transform:uppercase;animation:via .45s ease var(--via) forwards}
-.apertura span{display:block;white-space:nowrap;font-weight:400;opacity:0;animation:rise .6s cubic-bezier(.2,.7,.2,1) .15s forwards}
-.apertura span+span{font-weight:800;animation-delay:.6s}
-.apertura b{display:inline-block;font-weight:800;transform-origin:50% 80%;transform:scale(0);animation:pop-parola .6s cubic-bezier(.3,1.9,.5,1) 1.05s forwards}
+.apertura{position:fixed;inset:0;z-index:100;display:flex;align-items:center;padding:0 clamp(20px,5vw,72px);background:var(--salvia);color:var(--mattone);font-family:var(--disp);font-size:min(11.7vw,42vh);letter-spacing:-.03em;text-transform:uppercase;animation:via .45s ease var(--via) forwards}
+/* due righe a sinistra, quasi attaccate, che si scoprono da sinistra a destra */
+.apertura span{display:block;width:max-content;margin-left:-.04em;white-space:nowrap;font-weight:400;font-size:.77em;line-height:.86;clip-path:inset(-10% 100% -10% 0);animation:scopri .75s cubic-bezier(.6,0,.2,1) .15s forwards}
+.apertura span+span{font-weight:800;font-size:1em;animation-delay:.65s}
 .apertura.salta{display:none}
-@keyframes pop-parola{from{transform:scale(0) rotate(-14deg)}to{transform:none}}
+@keyframes scopri{to{clip-path:inset(-10% -5% -10% 0)}}
 @keyframes via{to{opacity:0;visibility:hidden}}
 
 /* hero con apertura a listelli (come la porta in rovere di Casa Matì) */
@@ -345,7 +345,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:#fff;box-shado
 <script src="logo.js"></script>
 
 <div class="apertura" id="apertura">
-  <p lang="en"><span>we think minimal,</span><span>we behave <b>pop</b></span></p>
+  <p lang="en"><span>we think minimal.</span><span>we behave pop</span></p>
 </div>
 <script>
 // chi clicca, scorre o preme un tasto salta l'apertura
