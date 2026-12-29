@@ -2,231 +2,231 @@
    g = foto grande, p = versione piccola per miniature e card, v = 1 se verticale. La prima è la copertina. */
 const FOTO={
  mati:[
-  {g:'2025/07/23-I-Casa-Matti-I-Palermo-I-2025-I-%C2%A9CarloOriente2025-scaled.jpg',p:'2025/07/23-I-Casa-Matti-I-Palermo-I-2025-I-%C2%A9CarloOriente2025-1-768x512.jpg',v:0},
-  {g:'2025/07/5-I-Casa-Matti-I-Palermo-I-2025-I-%C2%A9CarloOriente2025.jpg',p:'2025/07/5-I-Casa-Matti-I-Palermo-I-2025-I-%C2%A9CarloOriente2025-480x720.jpg',v:1},
-  {g:'2025/07/13-I-Casa-Matti-I-Palermo-I-2025-I-%C2%A9CarloOriente2025.jpg',p:'2025/07/13-I-Casa-Matti-I-Palermo-I-2025-I-%C2%A9CarloOriente2025-768x512.jpg',v:0},
-  {g:'2025/07/25-I-Casa-Matti-I-Palermo-I-2025-I-%C2%A9CarloOriente2025.jpg',p:'2025/07/25-I-Casa-Matti-I-Palermo-I-2025-I-%C2%A9CarloOriente2025-480x720.jpg',v:1},
-  {g:'2025/07/1-I-Casa-Matti-I-Palermo-I-2025-I-%C2%A9CarloOriente2025.jpg',p:'2025/07/1-I-Casa-Matti-I-Palermo-I-2025-I-%C2%A9CarloOriente2025-480x720.jpg',v:1},
-  {g:'2025/07/28-I-Casa-Matti-I-Palermo-I-2025-I-%C2%A9CarloOriente2025.jpg',p:'2025/07/28-I-Casa-Matti-I-Palermo-I-2025-I-%C2%A9CarloOriente2025-480x720.jpg',v:1},
-  {g:'2025/07/8-I-Casa-Matti-I-Palermo-I-2025-I-%C2%A9CarloOriente2025.jpg',p:'2025/07/8-I-Casa-Matti-I-Palermo-I-2025-I-%C2%A9CarloOriente2025-768x512.jpg',v:0}
+  {g:'mati/1.webp',p:'mati/1-p.webp',v:0},
+  {g:'mati/2.webp',p:'mati/2-p.webp',v:1},
+  {g:'mati/3.webp',p:'mati/3-p.webp',v:0},
+  {g:'mati/4.webp',p:'mati/4-p.webp',v:1},
+  {g:'mati/5.webp',p:'mati/5-p.webp',v:1},
+  {g:'mati/6.webp',p:'mati/6-p.webp',v:1},
+  {g:'mati/7.webp',p:'mati/7-p.webp',v:0}
  ],
  archi:[
-  {g:'2026/06/TC_2508_%C2%A9-Benedetto-Tarantino.jpg',p:'2026/06/TC_2508_%C2%A9-Benedetto-Tarantino-768x512.jpg',v:0},
-  {g:'2026/06/TC_2461_%C2%A9-Benedetto-Tarantino.jpg',p:'2026/06/TC_2461_%C2%A9-Benedetto-Tarantino-768x512.jpg',v:0},
-  {g:'2026/06/TC_2466-HDR_%C2%A9-Benedetto-Tarantino-1365x2048.jpg',p:'2026/06/TC_2466-HDR_%C2%A9-Benedetto-Tarantino-480x720.jpg',v:1},
-  {g:'2026/06/TC_2536_%C2%A9-Benedetto-Tarantino-1536x1024.jpg',p:'2026/06/TC_2536_%C2%A9-Benedetto-Tarantino-768x512.jpg',v:0},
-  {g:'2026/06/TC_2456_%C2%A9-Benedetto-Tarantino-1536x1024.jpg',p:'2026/06/TC_2456_%C2%A9-Benedetto-Tarantino-768x512.jpg',v:0},
-  {g:'2026/06/TC_2573_%C2%A9-Benedetto-Tarantino.jpg',p:'2026/06/TC_2573_%C2%A9-Benedetto-Tarantino-768x512.jpg',v:0}
+  {g:'archi/1.webp',p:'archi/1-p.webp',v:0},
+  {g:'archi/2.webp',p:'archi/2-p.webp',v:0},
+  {g:'archi/3.webp',p:'archi/3-p.webp',v:1},
+  {g:'archi/4.webp',p:'archi/4-p.webp',v:0},
+  {g:'archi/5.webp',p:'archi/5-p.webp',v:0},
+  {g:'archi/6.webp',p:'archi/6-p.webp',v:0}
  ],
  crocchia:[
-  {g:'2025/11/%40Alberto-Mineo-IMG_1278-48-1.jpg',p:'2025/11/%40Alberto-Mineo-IMG_1278-48-1-768x512.jpg',v:0},
-  {g:'2025/11/%40Alberto-Mineo-IMG_1278-42-3.jpg',p:'2025/11/%40Alberto-Mineo-IMG_1278-42-3-480x720.jpg',v:1},
-  {g:'2025/11/%40Alberto-Mineo-IMG_1278-38-2.jpg',p:'2025/11/%40Alberto-Mineo-IMG_1278-38-2-768x512.jpg',v:0},
-  {g:'2025/11/%40Alberto-Mineo-IMG_1278-39-1.jpg',p:'2025/11/%40Alberto-Mineo-IMG_1278-39-1-768x512.jpg',v:0},
-  {g:'2025/11/%40Alberto-Mineo-IMG_1278-34-2.jpg',p:'2025/11/%40Alberto-Mineo-IMG_1278-34-2-768x512.jpg',v:0},
-  {g:'2025/11/%40Alberto-Mineo-IMG_1278-35-1.jpg',p:'2025/11/%40Alberto-Mineo-IMG_1278-35-1-480x720.jpg',v:1}
+  {g:'crocchia/1.webp',p:'crocchia/1-p.webp',v:0},
+  {g:'crocchia/2.webp',p:'crocchia/2-p.webp',v:1},
+  {g:'crocchia/3.webp',p:'crocchia/3-p.webp',v:0},
+  {g:'crocchia/4.webp',p:'crocchia/4-p.webp',v:0},
+  {g:'crocchia/5.webp',p:'crocchia/5-p.webp',v:0},
+  {g:'crocchia/6.webp',p:'crocchia/6-p.webp',v:1}
  ],
  m5:[
-  {g:'2025/03/%40Alberto-Mineo_IMG_1343-3.jpg',p:'2025/03/%40Alberto-Mineo_IMG_1343-3-768x512.jpg',v:0},
-  {g:'2025/03/%40Alberto-Mineo_IMG_1340-1.jpg',p:'2025/03/%40Alberto-Mineo_IMG_1340-1-768x512.jpg',v:0},
-  {g:'2025/03/%40Alberto-Mineo_IMG_1335-3-1.jpg',p:'2025/03/%40Alberto-Mineo_IMG_1335-3-1-768x512.jpg',v:0},
-  {g:'2025/03/%40Alberto-Mineo_IMG_1286-3.jpg',p:'2025/03/%40Alberto-Mineo_IMG_1286-3-480x720.jpg',v:1},
-  {g:'2025/03/%40Alberto-Mineo_IMG_1300-3.jpg',p:'2025/03/%40Alberto-Mineo_IMG_1300-3-480x720.jpg',v:1},
-  {g:'2025/03/%40Alberto-Mineo_IMG_1143-2.jpg',p:'2025/03/%40Alberto-Mineo_IMG_1143-2-480x720.jpg',v:1}
+  {g:'m5/1.webp',p:'m5/1-p.webp',v:0},
+  {g:'m5/2.webp',p:'m5/2-p.webp',v:0},
+  {g:'m5/3.webp',p:'m5/3-p.webp',v:0},
+  {g:'m5/4.webp',p:'m5/4-p.webp',v:1},
+  {g:'m5/5.webp',p:'m5/5-p.webp',v:1},
+  {g:'m5/6.webp',p:'m5/6-p.webp',v:1}
  ],
  demetra:[
-  {g:'2025/04/TCN6682_%C2%A9-Benedetto-Tarantino-1.jpg',p:'2025/04/TCN6682_%C2%A9-Benedetto-Tarantino-1-768x512.jpg',v:0},
-  {g:'2025/04/TCN6694-HDR_%C2%A9-Benedetto-Tarantino-1.jpg',p:'2025/04/TCN6694-HDR_%C2%A9-Benedetto-Tarantino-1-768x512.jpg',v:0},
-  {g:'2025/04/TCN6726_%C2%A9-Benedetto-Tarantino-1.jpg',p:'2025/04/TCN6726_%C2%A9-Benedetto-Tarantino-1-768x512.jpg',v:0},
-  {g:'2025/04/BTFJ7264_%C2%A9-Benedetto-Tarantino.jpg',p:'2025/04/BTFJ7264_%C2%A9-Benedetto-Tarantino-480x720.jpg',v:1},
-  {g:'2025/04/BTFJ7242_%C2%A9-Benedetto-Tarantino.jpg',p:'2025/04/BTFJ7242_%C2%A9-Benedetto-Tarantino-768x512.jpg',v:0},
-  {g:'2025/04/TCN6713-HDR_%C2%A9-Benedetto-Tarantino-1.jpg',p:'2025/04/TCN6713-HDR_%C2%A9-Benedetto-Tarantino-1-768x512.jpg',v:0}
+  {g:'demetra/1.webp',p:'demetra/1-p.webp',v:0},
+  {g:'demetra/2.webp',p:'demetra/2-p.webp',v:0},
+  {g:'demetra/3.webp',p:'demetra/3-p.webp',v:0},
+  {g:'demetra/4.webp',p:'demetra/4-p.webp',v:1},
+  {g:'demetra/5.webp',p:'demetra/5-p.webp',v:0},
+  {g:'demetra/6.webp',p:'demetra/6-p.webp',v:0}
  ],
  cortile:[
-  {g:'2025/03/TCN8376_%C2%A9-Benedetto-Tarantino-1.jpg',p:'2025/03/TCN8376_%C2%A9-Benedetto-Tarantino-768x512.jpg',v:0},
-  {g:'2025/03/TCN8361_%C2%A9-Benedetto-Tarantino.jpg',p:'2025/03/TCN8361_%C2%A9-Benedetto-Tarantino-480x720.jpg',v:1},
-  {g:'2025/03/TCN8349_%C2%A9-Benedetto-Tarantino.jpg',p:'2025/03/TCN8349_%C2%A9-Benedetto-Tarantino-768x512.jpg',v:0},
-  {g:'2025/03/TCN8388_%C2%A9-Benedetto-Tarantino.jpg',p:'2025/03/TCN8388_%C2%A9-Benedetto-Tarantino-768x512.jpg',v:0},
-  {g:'2025/03/TCN8354_%C2%A9-Benedetto-Tarantino.jpg',p:'2025/03/TCN8354_%C2%A9-Benedetto-Tarantino-768x512.jpg',v:0},
-  {g:'2025/03/TCN8378_%C2%A9-Benedetto-Tarantino.jpg',p:'2025/03/TCN8378_%C2%A9-Benedetto-Tarantino-768x512.jpg',v:0}
+  {g:'cortile/1.webp',p:'cortile/1-p.webp',v:0},
+  {g:'cortile/2.webp',p:'cortile/2-p.webp',v:1},
+  {g:'cortile/3.webp',p:'cortile/3-p.webp',v:0},
+  {g:'cortile/4.webp',p:'cortile/4-p.webp',v:0},
+  {g:'cortile/5.webp',p:'cortile/5-p.webp',v:0},
+  {g:'cortile/6.webp',p:'cortile/6-p.webp',v:0}
  ],
  seta:[
-  {g:'2024/11/01_TCN7605_%C2%A9-Benedetto-Tarantino.jpg',p:'2024/11/01_TCN7605_%C2%A9-Benedetto-Tarantino-768x512.jpg',v:0},
-  {g:'2024/11/09_TCN7540_%C2%A9-Benedetto-Tarantino.jpg',p:'2024/11/09_TCN7540_%C2%A9-Benedetto-Tarantino-768x512.jpg',v:0},
-  {g:'2024/11/TCN7529_%C2%A9-Benedetto-Tarantino.jpg',p:'2024/11/TCN7529_%C2%A9-Benedetto-Tarantino-768x512.jpg',v:0},
-  {g:'2024/11/TCN7601_%C2%A9-Benedetto-Tarantino.jpg',p:'2024/11/TCN7601_%C2%A9-Benedetto-Tarantino-768x512.jpg',v:0},
-  {g:'2024/11/TCN7594_%C2%A9-Benedetto-Tarantino.jpg',p:'2024/11/TCN7594_%C2%A9-Benedetto-Tarantino-768x512.jpg',v:0},
-  {g:'2024/11/TCN7666_%C2%A9-Benedetto-Tarantino.jpg',p:'2024/11/TCN7666_%C2%A9-Benedetto-Tarantino-480x720.jpg',v:1}
+  {g:'seta/1.webp',p:'seta/1-p.webp',v:0},
+  {g:'seta/2.webp',p:'seta/2-p.webp',v:0},
+  {g:'seta/3.webp',p:'seta/3-p.webp',v:0},
+  {g:'seta/4.webp',p:'seta/4-p.webp',v:0},
+  {g:'seta/5.webp',p:'seta/5-p.webp',v:0},
+  {g:'seta/6.webp',p:'seta/6-p.webp',v:1}
  ],
  toh:[
-  {g:'2025/06/TCN6867_%C2%A9-Benedetto-Tarantino.jpg',p:'2025/06/TCN6867_%C2%A9-Benedetto-Tarantino-768x512.jpg',v:0},
-  {g:'2025/06/TCN6851_%C2%A9-Benedetto-Tarantino.jpg',p:'2025/06/TCN6851_%C2%A9-Benedetto-Tarantino-768x512.jpg',v:0},
-  {g:'2025/06/TCN6884_%C2%A9-Benedetto-Tarantino.jpg',p:'2025/06/TCN6884_%C2%A9-Benedetto-Tarantino-480x720.jpg',v:1},
-  {g:'2025/06/TCN6862_%C2%A9-Benedetto-Tarantino-1.jpg',p:'2025/06/TCN6862_%C2%A9-Benedetto-Tarantino-1-768x512.jpg',v:0},
-  {g:'2025/06/TCN6859_%C2%A9-Benedetto-Tarantino.jpg',p:'2025/06/TCN6859_%C2%A9-Benedetto-Tarantino-768x512.jpg',v:0},
-  {g:'2025/06/TCN6887_%C2%A9-Benedetto-Tarantino.jpg',p:'2025/06/TCN6887_%C2%A9-Benedetto-Tarantino-768x512.jpg',v:0}
+  {g:'toh/1.webp',p:'toh/1-p.webp',v:0},
+  {g:'toh/2.webp',p:'toh/2-p.webp',v:0},
+  {g:'toh/3.webp',p:'toh/3-p.webp',v:1},
+  {g:'toh/4.webp',p:'toh/4-p.webp',v:0},
+  {g:'toh/5.webp',p:'toh/5-p.webp',v:0},
+  {g:'toh/6.webp',p:'toh/6-p.webp',v:0}
  ],
  unf:[
-  {g:'2024/07/D4_2369_%C2%A9-Benedetto-Tarantino.jpg',p:'2024/07/D4_2369_%C2%A9-Benedetto-Tarantino-768x512.jpg',v:0},
-  {g:'2024/07/D4_2404_%C2%A9-Benedetto-Tarantino.jpg',p:'2024/07/D4_2404_%C2%A9-Benedetto-Tarantino-768x512.jpg',v:0},
-  {g:'2024/07/D4_2483_%C2%A9-Benedetto-Tarantino.jpg',p:'2024/07/D4_2483_%C2%A9-Benedetto-Tarantino-768x512.jpg',v:0},
-  {g:'2024/07/DSCF3987_%C2%A9-Benedetto-Tarantino.jpg',p:'2024/07/DSCF3987_%C2%A9-Benedetto-Tarantino-768x512.jpg',v:0},
-  {g:'2024/07/D4_2410_%C2%A9-Benedetto-Tarantino.jpg',p:'2024/07/D4_2410_%C2%A9-Benedetto-Tarantino-480x720.jpg',v:1},
-  {g:'2024/07/D4_2406_%C2%A9-Benedetto-Tarantino.jpg',p:'2024/07/D4_2406_%C2%A9-Benedetto-Tarantino-768x512.jpg',v:0}
+  {g:'unf/1.webp',p:'unf/1-p.webp',v:0},
+  {g:'unf/2.webp',p:'unf/2-p.webp',v:0},
+  {g:'unf/3.webp',p:'unf/3-p.webp',v:0},
+  {g:'unf/4.webp',p:'unf/4-p.webp',v:0},
+  {g:'unf/5.webp',p:'unf/5-p.webp',v:1},
+  {g:'unf/6.webp',p:'unf/6-p.webp',v:0}
  ],
  floro:[
-  {g:'2024/01/D4_3256_%C2%A9-Benedetto-Tarantino.jpg',p:'2024/01/D4_3256_%C2%A9-Benedetto-Tarantino-768x512.jpg',v:0},
-  {g:'2024/01/D4_3271_%C2%A9-Benedetto-Tarantino.jpg',p:'2024/01/D4_3271_%C2%A9-Benedetto-Tarantino-768x512.jpg',v:0},
-  {g:'2024/01/D4_3333_%C2%A9-Benedetto-Tarantino.jpg',p:'2024/01/D4_3333_%C2%A9-Benedetto-Tarantino-768x512.jpg',v:0},
-  {g:'2024/01/DSCF4954_%C2%A9-Benedetto-Tarantino-1.jpg',p:'2024/01/DSCF4954_%C2%A9-Benedetto-Tarantino-1-768x512.jpg',v:0},
-  {g:'2024/01/D4_3372_%C2%A9-Benedetto-Tarantino.jpg',p:'2024/01/D4_3372_%C2%A9-Benedetto-Tarantino-768x512.jpg',v:0},
-  {g:'2024/01/D4_3474_%C2%A9-Benedetto-Tarantino.jpg',p:'2024/01/D4_3474_%C2%A9-Benedetto-Tarantino-768x512.jpg',v:0}
+  {g:'floro/1.webp',p:'floro/1-p.webp',v:0},
+  {g:'floro/2.webp',p:'floro/2-p.webp',v:0},
+  {g:'floro/3.webp',p:'floro/3-p.webp',v:0},
+  {g:'floro/4.webp',p:'floro/4-p.webp',v:0},
+  {g:'floro/5.webp',p:'floro/5-p.webp',v:0},
+  {g:'floro/6.webp',p:'floro/6-p.webp',v:0}
  ],
  patio:[
-  {g:'2025/01/IMG_0213_%C2%A9Alberto-Mineo.jpg',p:'2025/01/IMG_0213_%C2%A9Alberto-Mineo-480x320.jpg',v:0},
-  {g:'2025/01/IMG_8227_%40-Alberto-Mineo-2-1.jpg',p:'2025/01/IMG_8227_%40-Alberto-Mineo-2-1-480x720.jpg',v:1},
-  {g:'2025/01/TCN7458-HDR_%C2%A9-Benedetto-Tarantino.jpg',p:'2025/01/TCN7458-HDR_%C2%A9-Benedetto-Tarantino-480x320.jpg',v:0},
-  {g:'2025/03/IMG_8253_%C2%A9-Alberto-Mineo-2.jpg',p:'2025/03/IMG_8253_%C2%A9-Alberto-Mineo-2-480x720.jpg',v:1},
-  {g:'2025/01/IMG_0219_%C2%A9Alberto-Mineo.jpg',p:'2025/01/IMG_0219_%C2%A9Alberto-Mineo-480x720.jpg',v:1},
-  {g:'2025/01/BTFJ7035_%C2%A9-Benedetto-Tarantino.jpg',p:'2025/01/BTFJ7035_%C2%A9-Benedetto-Tarantino-480x720.jpg',v:1},
-  {g:'2025/01/TCN7450_%C2%A9-Benedetto-Tarantino.jpg',p:'2025/01/TCN7450_%C2%A9-Benedetto-Tarantino-480x320.jpg',v:0}
+  {g:'patio/1.webp',p:'patio/1-p.webp',v:0},
+  {g:'patio/2.webp',p:'patio/2-p.webp',v:1},
+  {g:'patio/3.webp',p:'patio/3-p.webp',v:0},
+  {g:'patio/4.webp',p:'patio/4-p.webp',v:1},
+  {g:'patio/5.webp',p:'patio/5-p.webp',v:1},
+  {g:'patio/6.webp',p:'patio/6-p.webp',v:1},
+  {g:'patio/7.webp',p:'patio/7-p.webp',v:0}
  ],
  zummo:[
-  {g:'2024/12/D4_6381_%C2%A9-Benedetto-Tarantino.jpg',p:'2024/12/D4_6381_%C2%A9-Benedetto-Tarantino-480x320.jpg',v:0},
-  {g:'2024/11/D4_6310_%C2%A9-Benedetto-Tarantino.jpg',p:'2024/11/D4_6310_%C2%A9-Benedetto-Tarantino-480x720.jpg',v:1},
-  {g:'2024/12/D4_6343_%C2%A9-Benedetto-Tarantino.jpg',p:'2024/12/D4_6343_%C2%A9-Benedetto-Tarantino-480x320.jpg',v:0},
-  {g:'2024/11/DSCF6192_%C2%A9-Benedetto-Tarantino.jpg',p:'2024/11/DSCF6192_%C2%A9-Benedetto-Tarantino-480x720.jpg',v:1},
-  {g:'2024/11/D4_6367_%C2%A9-Benedetto-Tarantino.jpg',p:'2024/11/D4_6367_%C2%A9-Benedetto-Tarantino-480x320.jpg',v:0},
-  {g:'2024/12/DSCF6172_%C2%A9-Benedetto-Tarantino.jpg',p:'2024/12/DSCF6172_%C2%A9-Benedetto-Tarantino-480x320.jpg',v:0}
+  {g:'zummo/1.webp',p:'zummo/1-p.webp',v:0},
+  {g:'zummo/2.webp',p:'zummo/2-p.webp',v:1},
+  {g:'zummo/3.webp',p:'zummo/3-p.webp',v:0},
+  {g:'zummo/4.webp',p:'zummo/4-p.webp',v:1},
+  {g:'zummo/5.webp',p:'zummo/5-p.webp',v:0},
+  {g:'zummo/6.webp',p:'zummo/6-p.webp',v:0}
  ],
  ciccio:[
-  {g:'2024/04/01.jpg',p:'2024/04/01-480x320.jpg',v:0},
-  {g:'2024/04/13.jpg',p:'2024/04/13-480x320.jpg',v:0},
-  {g:'2024/04/20.jpg',p:'2024/04/20-480x720.jpg',v:1},
-  {g:'2024/04/D4_5902_%C2%A9-Benedetto-Tarantino-scaled.jpg',p:'2024/04/D4_5902_%C2%A9-Benedetto-Tarantino-480x320.jpg',v:0},
-  {g:'2024/04/05.jpg',p:'2024/04/05-480x320.jpg',v:0},
-  {g:'2024/04/12.jpg',p:'2024/04/12-480x320.jpg',v:0}
+  {g:'ciccio/1.webp',p:'ciccio/1-p.webp',v:0},
+  {g:'ciccio/2.webp',p:'ciccio/2-p.webp',v:0},
+  {g:'ciccio/3.webp',p:'ciccio/3-p.webp',v:1},
+  {g:'ciccio/4.webp',p:'ciccio/4-p.webp',v:0},
+  {g:'ciccio/5.webp',p:'ciccio/5-p.webp',v:0},
+  {g:'ciccio/6.webp',p:'ciccio/6-p.webp',v:0}
  ],
  smorta:[
-  {g:'2024/05/01.2-1-scaled.jpg',p:'2024/05/01.2-1-480x320.jpg',v:0},
-  {g:'2024/05/04.1.jpg',p:'2024/05/04.1-480x720.jpg',v:1},
-  {g:'2024/05/11.jpg',p:'2024/05/11-480x720.jpg',v:1},
-  {g:'2024/05/01.1.jpg',p:'2024/05/01.1-480x320.jpg',v:0},
-  {g:'2024/05/08.1.jpg',p:'2024/05/08.1-480x320.jpg',v:0},
-  {g:'2024/05/03.jpg',p:'2024/05/03-480x320.jpg',v:0},
-  {g:'2024/05/12.jpg',p:'2024/05/12-480x320.jpg',v:0}
+  {g:'smorta/1.webp',p:'smorta/1-p.webp',v:0},
+  {g:'smorta/2.webp',p:'smorta/2-p.webp',v:1},
+  {g:'smorta/3.webp',p:'smorta/3-p.webp',v:1},
+  {g:'smorta/4.webp',p:'smorta/4-p.webp',v:0},
+  {g:'smorta/5.webp',p:'smorta/5-p.webp',v:0},
+  {g:'smorta/6.webp',p:'smorta/6-p.webp',v:0},
+  {g:'smorta/7.webp',p:'smorta/7-p.webp',v:0}
  ],
  ferro:[
-  {g:'2023/06/05.1-1.jpg',p:'2023/06/05.1-1-768x512.jpg',v:0},
-  {g:'2023/06/01-1.jpg',p:'2023/06/01-1-768x512.jpg',v:0},
-  {g:'2023/06/03-1.jpg',p:'2023/06/03-1-480x720.jpg',v:1},
-  {g:'2023/06/04.4-1.jpg',p:'2023/06/04.4-1-768x512.jpg',v:0},
-  {g:'2023/06/06-1.jpg',p:'2023/06/06-1-768x512.jpg',v:0},
-  {g:'2023/06/11-1.jpg',p:'2023/06/11-1-768x512.jpg',v:0}
+  {g:'ferro/1.webp',p:'ferro/1-p.webp',v:0},
+  {g:'ferro/2.webp',p:'ferro/2-p.webp',v:0},
+  {g:'ferro/3.webp',p:'ferro/3-p.webp',v:1},
+  {g:'ferro/4.webp',p:'ferro/4-p.webp',v:0},
+  {g:'ferro/5.webp',p:'ferro/5-p.webp',v:0},
+  {g:'ferro/6.webp',p:'ferro/6-p.webp',v:0}
  ],
  capo:[
-  {g:'2023/08/1-scaled.jpg',p:'2023/08/1-1-768x512.jpg',v:0},
-  {g:'2023/08/10.jpg',p:'2023/08/10-768x512.jpg',v:0},
-  {g:'2023/08/6.jpg',p:'2023/08/6-768x512.jpg',v:0},
-  {g:'2023/08/5.jpg',p:'2023/08/5-768x512.jpg',v:0},
-  {g:'2023/08/13.jpg',p:'2023/08/13-768x512.jpg',v:0},
-  {g:'2023/08/16.jpg',p:'2023/08/16-768x512.jpg',v:0}
+  {g:'capo/1.webp',p:'capo/1-p.webp',v:0},
+  {g:'capo/2.webp',p:'capo/2-p.webp',v:0},
+  {g:'capo/3.webp',p:'capo/3-p.webp',v:0},
+  {g:'capo/4.webp',p:'capo/4-p.webp',v:0},
+  {g:'capo/5.webp',p:'capo/5-p.webp',v:0},
+  {g:'capo/6.webp',p:'capo/6-p.webp',v:0}
  ],
  levante:[
-  {g:'2023/05/1.jpg',p:'2023/05/1-768x512.jpg',v:0},
-  {g:'2023/05/3.jpg',p:'2023/05/3-768x512.jpg',v:0},
-  {g:'2023/05/4.jpg',p:'2023/05/4-768x512.jpg',v:0},
-  {g:'2023/04/26.jpg',p:'2023/04/26-768x512.jpg',v:0},
-  {g:'2023/05/5.jpg',p:'2023/05/5-768x512.jpg',v:0},
-  {g:'2023/05/25-1.jpg',p:'2023/05/25-1-768x512.jpg',v:0}
+  {g:'levante/1.webp',p:'levante/1-p.webp',v:0},
+  {g:'levante/2.webp',p:'levante/2-p.webp',v:0},
+  {g:'levante/3.webp',p:'levante/3-p.webp',v:0},
+  {g:'levante/4.webp',p:'levante/4-p.webp',v:0},
+  {g:'levante/5.webp',p:'levante/5-p.webp',v:0},
+  {g:'levante/6.webp',p:'levante/6-p.webp',v:0}
  ],
  vitina:[
-  {g:'2022/10/04.jpg',p:'2022/10/04-768x520.jpg',v:0},
-  {g:'2022/10/06.jpg',p:'2022/10/06-768x512.jpg',v:0},
-  {g:'2022/10/05.jpg',p:'2022/10/05-768x512.jpg',v:0},
-  {g:'2022/10/01.jpg',p:'2022/10/01-768x521.jpg',v:0},
-  {g:'2022/10/24.jpg',p:'2022/10/24-768x512.jpg',v:0},
-  {g:'2022/10/19.jpg',p:'2022/10/19-768x512.jpg',v:0}
+  {g:'vitina/1.webp',p:'vitina/1-p.webp',v:0},
+  {g:'vitina/2.webp',p:'vitina/2-p.webp',v:0},
+  {g:'vitina/3.webp',p:'vitina/3-p.webp',v:0},
+  {g:'vitina/4.webp',p:'vitina/4-p.webp',v:0},
+  {g:'vitina/5.webp',p:'vitina/5-p.webp',v:0},
+  {g:'vitina/6.webp',p:'vitina/6-p.webp',v:0}
  ],
  mura:[
-  {g:'2022/04/02.jpg',p:'2022/04/02-768x513.jpg',v:0},
-  {g:'2022/04/05.jpg',p:'2022/04/05-768x513.jpg',v:0},
-  {g:'2022/04/08.jpg',p:'2022/04/08-768x576.jpg',v:0},
-  {g:'2022/04/04.jpg',p:'2022/04/04-768x576.jpg',v:0},
-  {g:'2022/04/12.jpg',p:'2022/04/12-768x576.jpg',v:0},
-  {g:'2022/04/09.jpg',p:'2022/04/09-768x513.jpg',v:0}
+  {g:'mura/1.webp',p:'mura/1-p.webp',v:0},
+  {g:'mura/2.webp',p:'mura/2-p.webp',v:0},
+  {g:'mura/3.webp',p:'mura/3-p.webp',v:0},
+  {g:'mura/4.webp',p:'mura/4-p.webp',v:0},
+  {g:'mura/5.webp',p:'mura/5-p.webp',v:0},
+  {g:'mura/6.webp',p:'mura/6-p.webp',v:0}
  ],
  arcipelago:[
-  {g:'2022/06/5D4_2744_%C2%A9-Benedetto-Tarantino.jpg',p:'2022/06/5D4_2744_%C2%A9-Benedetto-Tarantino-768x512.jpg',v:0},
-  {g:'2022/06/5D4_2638_%C2%A9-Benedetto-Tarantino.jpg',p:'2022/06/5D4_2638_%C2%A9-Benedetto-Tarantino-768x512.jpg',v:0},
-  {g:'2022/06/5D4_2676_%C2%A9-Benedetto-Tarantino.jpg',p:'2022/06/5D4_2676_%C2%A9-Benedetto-Tarantino-768x515.jpg',v:0},
-  {g:'2022/06/5D4_2701_%C2%A9-Benedetto-Tarantino.jpg',p:'2022/06/5D4_2701_%C2%A9-Benedetto-Tarantino-768x512.jpg',v:0},
-  {g:'2022/06/5D4_5889_%C2%A9-Benedetto-Tarantino.jpg',p:'2022/06/5D4_5889_%C2%A9-Benedetto-Tarantino-768x512.jpg',v:0},
-  {g:'2022/06/5D4_5900_%C2%A9-Benedetto-Tarantino.jpg',p:'2022/06/5D4_5900_%C2%A9-Benedetto-Tarantino-768x512.jpg',v:0}
+  {g:'arcipelago/1.webp',p:'arcipelago/1-p.webp',v:0},
+  {g:'arcipelago/2.webp',p:'arcipelago/2-p.webp',v:0},
+  {g:'arcipelago/3.webp',p:'arcipelago/3-p.webp',v:0},
+  {g:'arcipelago/4.webp',p:'arcipelago/4-p.webp',v:0},
+  {g:'arcipelago/5.webp',p:'arcipelago/5-p.webp',v:0},
+  {g:'arcipelago/6.webp',p:'arcipelago/6-p.webp',v:0}
  ],
  another:[
-  {g:'2022/07/01.jpg',p:'2022/07/01.jpg',v:1},
-  {g:'2022/07/03.jpg',p:'2022/07/03.jpg',v:1},
-  {g:'2022/07/07.jpg',p:'2022/07/07-768x512.jpg',v:0},
-  {g:'2022/07/04.jpg',p:'2022/07/04.jpg',v:1},
-  {g:'2022/07/05.jpg',p:'2022/07/05-768x512.jpg',v:0},
-  {g:'2022/07/06.jpg',p:'2022/07/06-768x512.jpg',v:0}
+  {g:'another/1.webp',p:'another/1.webp',v:1},
+  {g:'another/2.webp',p:'another/2.webp',v:1},
+  {g:'another/3.webp',p:'another/3-p.webp',v:0},
+  {g:'another/4.webp',p:'another/4.webp',v:1},
+  {g:'another/5.webp',p:'another/5-p.webp',v:0},
+  {g:'another/6.webp',p:'another/6-p.webp',v:0}
  ],
  guaca:[
-  {g:'2022/03/01-2.jpg',p:'2022/03/01-2-768x512.jpg',v:0},
-  {g:'2022/03/07-scaled.jpg',p:'2022/03/07-683x1024.jpg',v:1},
-  {g:'2022/03/02-scaled.jpg',p:'2022/03/02-683x1024.jpg',v:1},
-  {g:'2022/03/05-scaled.jpg',p:'2022/03/05-683x1024.jpg',v:1},
-  {g:'2022/03/04-bis-scaled.jpg',p:'2022/03/04-bis-683x1024.jpg',v:1},
-  {g:'2022/03/08-scaled.jpg',p:'2022/03/08-768x512.jpg',v:0}
+  {g:'guaca/1.webp',p:'guaca/1-p.webp',v:0},
+  {g:'guaca/2.webp',p:'guaca/2-p.webp',v:1},
+  {g:'guaca/3.webp',p:'guaca/3-p.webp',v:1},
+  {g:'guaca/4.webp',p:'guaca/4-p.webp',v:1},
+  {g:'guaca/5.webp',p:'guaca/5-p.webp',v:1},
+  {g:'guaca/6.webp',p:'guaca/6-p.webp',v:0}
  ],
  medici:[
-  {g:'2021/10/03_%C2%A9-Benedetto-Tarantino-1.jpg',p:'2021/10/03_%C2%A9-Benedetto-Tarantino-1-768x512.jpg',v:0},
-  {g:'2021/10/01_%C2%A9-Benedetto-Tarantino-1.jpg',p:'2021/10/01_%C2%A9-Benedetto-Tarantino-1-768x512.jpg',v:0},
-  {g:'2021/10/02_%C2%A9-Benedetto-Tarantino-1.jpg',p:'2021/10/02_%C2%A9-Benedetto-Tarantino-1-768x512.jpg',v:0},
-  {g:'2021/10/04_%C2%A9-Benedetto-Tarantino.jpg',p:'2021/10/04_%C2%A9-Benedetto-Tarantino-768x512.jpg',v:0},
-  {g:'2021/10/13_%C2%A9-Benedetto-Tarantino-1.jpg',p:'2021/10/13_%C2%A9-Benedetto-Tarantino-1-768x512.jpg',v:0},
-  {g:'2021/10/20_%C2%A9-Benedetto-Tarantino.jpg',p:'2021/10/20_%C2%A9-Benedetto-Tarantino-768x512.jpg',v:0}
+  {g:'medici/1.webp',p:'medici/1-p.webp',v:0},
+  {g:'medici/2.webp',p:'medici/2-p.webp',v:0},
+  {g:'medici/3.webp',p:'medici/3-p.webp',v:0},
+  {g:'medici/4.webp',p:'medici/4-p.webp',v:0},
+  {g:'medici/5.webp',p:'medici/5-p.webp',v:0},
+  {g:'medici/6.webp',p:'medici/6-p.webp',v:0}
  ],
  panto:[
-  {g:'2021/03/02-1.jpg',p:'2021/03/02-1-768x512.jpg',v:0},
-  {g:'2021/03/02.1.jpg',p:'2021/03/02.1-768x512.jpg',v:0},
-  {g:'2021/03/08-1.jpg',p:'2021/03/08-1-768x512.jpg',v:0},
-  {g:'2021/03/13-1.jpg',p:'2021/03/13-1-768x512.jpg',v:0},
-  {g:'2021/03/19-1536x1085.jpg',p:'2021/03/19-768x542.jpg',v:0},
-  {g:'2021/03/16-1.jpg',p:'2021/03/16-1-768x512.jpg',v:0}
+  {g:'panto/1.webp',p:'panto/1-p.webp',v:0},
+  {g:'panto/2.webp',p:'panto/2-p.webp',v:0},
+  {g:'panto/3.webp',p:'panto/3-p.webp',v:0},
+  {g:'panto/4.webp',p:'panto/4-p.webp',v:0},
+  {g:'panto/5.webp',p:'panto/5-p.webp',v:0},
+  {g:'panto/6.webp',p:'panto/6-p.webp',v:0}
  ],
  melania:[
-  {g:'2020/08/01-Copertina--scaled.jpg',p:'2020/08/01-Copertina--scaled.jpg',v:0},
-  {g:'2020/08/08-Primo-piano-frontale-archi-1536x1024.jpg',p:'2020/08/08-Primo-piano-frontale-archi-768x512.jpg',v:0},
-  {g:'2020/08/11-Primo-piano-ravvicinata-wallpaper-1536x1024.jpg',p:'2020/08/11-Primo-piano-ravvicinata-wallpaper-768x512.jpg',v:0},
-  {g:'2020/08/13-Primo-piano-salottino-1536x1024.jpg',p:'2020/08/13-Primo-piano-salottino-768x512.jpg',v:0},
-  {g:'2020/08/15-Dettaglio-bancone-1-1536x1024.jpg',p:'2020/08/15-Dettaglio-bancone-1-768x512.jpg',v:0},
-  {g:'2020/08/02-Vista-scala-laterale-1365x2048.jpg',p:'2020/08/02-Vista-scala-laterale-683x1024.jpg',v:1}
+  {g:'melania/1.webp',p:'melania/1.webp',v:0},
+  {g:'melania/2.webp',p:'melania/2-p.webp',v:0},
+  {g:'melania/3.webp',p:'melania/3-p.webp',v:0},
+  {g:'melania/4.webp',p:'melania/4-p.webp',v:0},
+  {g:'melania/5.webp',p:'melania/5-p.webp',v:0},
+  {g:'melania/6.webp',p:'melania/6-p.webp',v:1}
  ],
  torino:[
-  {g:'2020/06/01-SALA_%C2%A9-Benedetto-Tarantino.jpg',p:'2020/06/01-SALA_%C2%A9-Benedetto-Tarantino-768x512.jpg',v:0},
-  {g:'2020/06/04_%C2%A9-Benedetto-Tarantino.jpg',p:'2020/06/04_%C2%A9-Benedetto-Tarantino-768x512.jpg',v:0},
-  {g:'2020/06/10_%C2%A9-Benedetto-Tarantino.jpg',p:'2020/06/10_%C2%A9-Benedetto-Tarantino-768x512.jpg',v:0},
-  {g:'2020/06/12_%C2%A9-Benedetto-Tarantino.jpg',p:'2020/06/12_%C2%A9-Benedetto-Tarantino-768x512.jpg',v:0},
-  {g:'2020/06/09_%C2%A9-Benedetto-Tarantino.jpg',p:'2020/06/09_%C2%A9-Benedetto-Tarantino-768x512.jpg',v:0},
-  {g:'2020/06/15_%C2%A9-Benedetto-Tarantino.jpg',p:'2020/06/15_%C2%A9-Benedetto-Tarantino-768x512.jpg',v:0}
+  {g:'torino/1.webp',p:'torino/1-p.webp',v:0},
+  {g:'torino/2.webp',p:'torino/2-p.webp',v:0},
+  {g:'torino/3.webp',p:'torino/3-p.webp',v:0},
+  {g:'torino/4.webp',p:'torino/4-p.webp',v:0},
+  {g:'torino/5.webp',p:'torino/5-p.webp',v:0},
+  {g:'torino/6.webp',p:'torino/6-p.webp',v:0}
  ],
  seaview:[
-  {g:'2018/11/03.jpg',p:'2018/11/03-768x512.jpg',v:0},
-  {g:'2018/11/11-Cucina-verde.jpg',p:'2018/11/11-Cucina-verde.jpg',v:1},
-  {g:'2018/11/07.jpg',p:'2018/11/07-768x512.jpg',v:0},
-  {g:'2018/11/02.jpg',p:'2018/11/02.jpg',v:1},
-  {g:'2018/11/13-Camera-gialla.jpg',p:'2018/11/13-Camera-gialla.jpg',v:1},
-  {g:'2018/11/04.jpg',p:'2018/11/04-768x512.jpg',v:0},
-  {g:'2018/11/06.jpg',p:'2018/11/06.jpg',v:1}
+  {g:'seaview/1.webp',p:'seaview/1-p.webp',v:0},
+  {g:'seaview/2.webp',p:'seaview/2.webp',v:1},
+  {g:'seaview/3.webp',p:'seaview/3-p.webp',v:0},
+  {g:'seaview/4.webp',p:'seaview/4.webp',v:1},
+  {g:'seaview/5.webp',p:'seaview/5.webp',v:1},
+  {g:'seaview/6.webp',p:'seaview/6-p.webp',v:0},
+  {g:'seaview/7.webp',p:'seaview/7.webp',v:1}
  ],
  erasmus:[
-  {g:'2018/10/01_0295-scaled.jpg',p:'2018/10/01_0295-768x510.jpg',v:0},
-  {g:'2018/10/03_0519-scaled.jpg',p:'2018/10/03_0519-768x517.jpg',v:0},
-  {g:'2018/10/02_0346-1-scaled.jpg',p:'2018/10/02_0346-1-768x497.jpg',v:0},
-  {g:'2018/10/04_0478-scaled.jpg',p:'2018/10/04_0478-768x510.jpg',v:0},
-  {g:'2018/10/05_0597-scaled.jpg',p:'2018/10/05_0597-768x510.jpg',v:0},
-  {g:'2018/10/05_0535-scaled.jpg',p:'2018/10/05_0535-768x578.jpg',v:0}
+  {g:'erasmus/1.webp',p:'erasmus/1-p.webp',v:0},
+  {g:'erasmus/2.webp',p:'erasmus/2-p.webp',v:0},
+  {g:'erasmus/3.webp',p:'erasmus/3-p.webp',v:0},
+  {g:'erasmus/4.webp',p:'erasmus/4-p.webp',v:0},
+  {g:'erasmus/5.webp',p:'erasmus/5-p.webp',v:0},
+  {g:'erasmus/6.webp',p:'erasmus/6-p.webp',v:0}
  ]
 };

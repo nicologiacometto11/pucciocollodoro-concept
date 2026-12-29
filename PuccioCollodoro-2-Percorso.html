@@ -245,7 +245,9 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:#fff;box-shado
 .consent input:focus-visible{outline:2px solid #fff;outline-offset:3px}
 .send{justify-self:start;font:inherit;font-weight:600;color:var(--ruggine);background:var(--salvia);border:0;border-radius:99px;padding:15px 32px;cursor:pointer;transition:background .2s}
 .send:hover{background:#fff}
-.ok{min-height:1.55em;font-size:15px}
+.send:disabled{opacity:.6;cursor:default}
+.ok{min-height:1.55em;font-size:17px}
+.ok a{color:inherit;text-decoration:underline;text-underline-offset:4px}
 .legal{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:48px;align-items:center;font-size:13px;border-top:1px solid rgba(255,255,255,.4);padding-top:20px}
 
 /* social: solo le icone; il margine negativo le allinea al bordo del testo, l'area di tocco resta larga */
@@ -450,10 +452,10 @@ a.addEventListener('animationend',e=>{if(e.animationName==='via'){ev.forEach(x=>
 <section class="disc wrap">
   <h2>Dalla piccola alla&nbsp;grande&nbsp;scala.</h2>
   <ul class="voci" id="voci">
-    <li class="voce on"><h3><button type="button" aria-pressed="true">Architettura</button></h3><figure><img loading="lazy" src="https://www.pucciocollodoro.it/wp-content/uploads/2025/01/IMG_8227_%40-Alberto-Mineo-2-1.jpg" style="background-image:url('https://www.pucciocollodoro.it/wp-content/uploads/2025/01/IMG_8227_%40-Alberto-Mineo-2-1-480x720.jpg')" alt="Casa Patio, Palermo: scala in legno e vetro che sale lungo una parete in gres"><figcaption>Progettazione architettonica in larga e piccola scala.<small>Casa Patio, Palermo</small></figcaption></figure></li>
-    <li class="voce"><h3><button type="button" aria-pressed="false">Interni</button></h3><figure><img loading="lazy" src="https://www.pucciocollodoro.it/wp-content/uploads/2025/07/5-I-Casa-Matti-I-Palermo-I-2025-I-%C2%A9CarloOriente2025.jpg" style="background-image:url('https://www.pucciocollodoro.it/wp-content/uploads/2025/07/5-I-Casa-Matti-I-Palermo-I-2025-I-%C2%A9CarloOriente2025-480x720.jpg')" alt="Casa Matì, Palermo: zona pranzo con boiserie in rovere e cementine"><figcaption>Case, locali, negozi e strutture ricettive, con arredi su misura.<small>Casa Matì, Palermo</small></figcaption></figure></li>
-    <li class="voce"><h3><button type="button" aria-pressed="false">Paesaggio</button></h3><figure><img loading="lazy" src="https://www.pucciocollodoro.it/wp-content/uploads/2021/03/16-1.jpg" style="background-image:url('https://www.pucciocollodoro.it/wp-content/uploads/2021/03/16-1-768x512.jpg');object-position:62% 50%;background-position:62% 50%" alt="Pànto, Palermo: terrazza con piante affacciata sui tetti della città"><figcaption>Lo studio del paesaggio come parte del progetto.<small>Pànto, Palermo</small></figcaption></figure></li>
-    <li class="voce"><h3><button type="button" aria-pressed="false">Comunicazione</button></h3><figure><img loading="lazy" src="https://www.pucciocollodoro.it/wp-content/uploads/2025/11/%40Alberto-Mineo-IMG_1278-42-3.jpg" style="background-image:url('https://www.pucciocollodoro.it/wp-content/uploads/2025/11/%40Alberto-Mineo-IMG_1278-42-3-480x720.jpg')" alt="Crocchia, Palermo: insegna al neon e bancone con il marchio"><figcaption>La comunicazione visiva, accanto al progetto.<small>Crocchia, Palermo</small></figcaption></figure></li>
+    <li class="voce on"><h3><button type="button" aria-pressed="true">Architettura</button></h3><figure><img loading="lazy" src="foto/patio/2.webp" style="background-image:url('foto/patio/2-p.webp')" alt="Casa Patio, Palermo: scala in legno e vetro che sale lungo una parete in gres"><figcaption>Progettazione architettonica in larga e piccola scala.<small>Casa Patio, Palermo</small></figcaption></figure></li>
+    <li class="voce"><h3><button type="button" aria-pressed="false">Interni</button></h3><figure><img loading="lazy" src="foto/mati/2.webp" style="background-image:url('foto/mati/2-p.webp')" alt="Casa Matì, Palermo: zona pranzo con boiserie in rovere e cementine"><figcaption>Case, locali, negozi e strutture ricettive, con arredi su misura.<small>Casa Matì, Palermo</small></figcaption></figure></li>
+    <li class="voce"><h3><button type="button" aria-pressed="false">Paesaggio</button></h3><figure><img loading="lazy" src="foto/panto/6.webp" style="background-image:url('foto/panto/6-p.webp');object-position:62% 50%;background-position:62% 50%" alt="Pànto, Palermo: terrazza con piante affacciata sui tetti della città"><figcaption>Lo studio del paesaggio come parte del progetto.<small>Pànto, Palermo</small></figcaption></figure></li>
+    <li class="voce"><h3><button type="button" aria-pressed="false">Comunicazione</button></h3><figure><img loading="lazy" src="foto/crocchia/2.webp" style="background-image:url('foto/crocchia/2-p.webp')" alt="Crocchia, Palermo: insegna al neon e bancone con il marchio"><figcaption>La comunicazione visiva, accanto al progetto.<small>Crocchia, Palermo</small></figcaption></figure></li>
   </ul>
 </section>
 
@@ -509,6 +511,7 @@ a.addEventListener('animationend',e=>{if(e.animationName==='via'){ev.forEach(x=>
       </label>
       <label>Raccontaci qualcosa<textarea name="msg" placeholder="Dove si trova, quanti metri quadri, cosa vorresti cambiare"></textarea></label>
       <label class="consent"><input type="checkbox" required> Accetto il trattamento dei dati secondo la privacy policy.</label>
+      <input name="_honey" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" hidden>
       <button class="send" type="submit">Invia richiesta</button>
       <p class="ok" id="ok" aria-live="polite"></p>
     </form>
@@ -521,8 +524,8 @@ a.addEventListener('animationend',e=>{if(e.animationName==='via'){ev.forEach(x=>
     <a href="https://www.archilovers.com/teams/723946/pucciocollodoro-architetti.html" aria-label="Archilovers"><svg viewBox="0 0 600 572" aria-hidden="true"><path fill-rule="evenodd" d="M31 16H570a15 15 0 0 1 15 15V404L327 556V451H72Q37 451 16 408V31a15 15 0 0 1 15-15zM191 115Q235 102 290 102C360 102 394 130 394 192V368H331L326 350Q285 372 248 372C205 372 183 345 183 297C183 245 208 220 257 220H317V195C317 172 306 165 280 165Q240 165 201 173zM317 274H275Q256 274 256 293T276 313Q297 313 317 303z"/></svg></a></span></div>
 </section>
 
-<script src="progetti.js"></script>
-<script src="foto.js"></script>
+<script src="progetti.js?v=2"></script>
+<script src="foto.js?v=2"></script>
 <script src="materiali.js?v=2"></script>
 <script>
 // menu del telefono
@@ -690,7 +693,27 @@ voci.forEach(v=>centro.observe(v));
 // il titolo a gradini sale quando ci si arriva
 
 // modulo dimostrativo, come in Lente: controlla i campi ma non invia nulla
-document.getElementById('form').onsubmit=e=>{e.preventDefault();document.getElementById('ok').textContent=e.target.checkValidity()?'Richiesta registrata. È una versione dimostrativa: il modulo non invia nulla.':'Compila nome, email e consenso privacy per inviare.'};
+// modulo: FormSubmit inoltra la richiesta all'email dello studio (la prima volta va attivato dal link che arriva lì).
+// Se l'invio non è confermato, resta un link che apre l'email con la richiesta già scritta
+const POSTA='info@pucciocollodoro.it',modulo=document.getElementById('form'),esito=document.getElementById('ok');
+modulo.onsubmit=async e=>{
+  e.preventDefault();
+  if(!modulo.checkValidity()){esito.textContent='Compila nome, email e consenso privacy per inviare.';modulo.querySelector(':invalid').focus();return}
+  const d=Object.fromEntries(new FormData(modulo)),tasto=modulo.querySelector('.send'),oggetto=`Richiesta dal sito: ${d.nome}`;
+  if(d._honey)return; // campo nascosto: lo riempiono solo i robot
+  tasto.disabled=true;esito.textContent='Invio in corso…';
+  try{
+    const r=await fetch(`https://formsubmit.co/ajax/${POSTA}`,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},signal:AbortSignal.timeout(15000),
+      body:JSON.stringify({Nome:d.nome,email:d.email,Tipo:d.tipo,Messaggio:d.msg,_subject:oggetto,_template:'table'})});
+    if(!r.ok||String((await r.json()).success)!=='true')throw 0;
+    modulo.reset();esito.textContent='Grazie, la richiesta è partita. Ti rispondiamo per email.';
+  }catch{
+    const a=document.createElement('a');a.textContent='Mandala per email';
+    a.href=`mailto:${POSTA}?subject=${encodeURIComponent(oggetto)}&body=${encodeURIComponent(`${d.msg}\n\nTipo di progetto: ${d.tipo}\n${d.nome}\n${d.email}`)}`;
+    esito.replaceChildren('L\'invio non è riuscito. ',a,': il testo è già pronto.');
+  }
+  tasto.disabled=false;
+};
 </script>
 </body>
 </html>
