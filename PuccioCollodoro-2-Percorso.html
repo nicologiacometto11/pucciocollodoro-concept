@@ -150,13 +150,12 @@ dialog[open]{animation:pop .45s cubic-bezier(.2,.7,.2,1)}
 .cgrid a:hover{text-decoration:underline}
 .legal{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:80px;align-items:center;font-size:13px;color:#5C544B;border-top:1px solid #CFC6B8;padding-top:20px}
 
-/* social: stessi cerchi delle frecce del percorso */
-.legal .social{display:flex;flex-wrap:wrap;gap:10px}
-.legal .social a{display:grid;place-items:center;width:52px;height:52px;padding:0;border:1px solid var(--lava);border-radius:99px;color:var(--lava);text-decoration:none;transition:background .2s,color .2s,border-color .2s}
-.legal .social a:hover{background:var(--petrol);border-color:var(--petrol);color:var(--bone)}
+/* social: solo le icone; il margine negativo le allinea al bordo del testo, l'area di tocco resta larga */
+.legal .social{display:flex;gap:4px;margin:0 -10px}
+.legal .social a{display:grid;place-items:center;width:48px;height:48px;padding:0;color:var(--lava);transition:color .2s}
+.legal .social a:hover{color:var(--petrol)}
 .legal .social a:focus-visible{outline-color:var(--lava)}
-.legal .social svg{width:22px;height:22px;fill:currentColor}
-.legal .social .nome-social{width:auto;padding:0 20px;font-size:14px;font-weight:600}
+.legal .social svg{width:28px;height:28px;fill:currentColor}
 
 @media (max-width:900px){
   .intro,.studio,.dlg{grid-template-columns:1fr}
@@ -303,7 +302,7 @@ dialog[open]{animation:pop .45s cubic-bezier(.2,.7,.2,1)}
     <a href="https://www.instagram.com/pucciocollodoro/" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M7.500 2.500h9a5 5 0 0 1 5 5v9a5 5 0 0 1-5 5h-9a5 5 0 0 1-5-5v-9a5 5 0 0 1 5-5zm0 1.900a3.100 3.100 0 0 0-3.100 3.100v9a3.100 3.100 0 0 0 3.100 3.100h9a3.100 3.100 0 0 0 3.100-3.100v-9a3.100 3.100 0 0 0-3.100-3.100zM12 7.200a4.800 4.800 0 1 1 0 9.600 4.800 4.800 0 0 1 0-9.600zm0 1.900a2.900 2.900 0 1 0 0 5.800 2.900 2.900 0 0 0 0-5.800z"/><circle cx="17" cy="7" r="1.200"/></svg></a>
     <a href="https://www.facebook.com/pucciocollodoro/" aria-label="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.700 22v-9.100h3.050l.46-3.550H13.700V7.080c0-1.030.29-1.730 1.760-1.730h1.880V2.170A25 25 0 0 0 14.600 2c-2.710 0-4.570 1.660-4.570 4.700v2.650H6.970v3.550h3.060V22z"/></svg></a>
     <a href="https://www.pinterest.it/pucciocollodoroarch/" aria-label="Pinterest"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.020 2C6.500 2 3.700 5.800 3.700 9.200c0 2 .78 3.850 2.450 4.530.27.11.52 0 .6-.3l.24-.96c.08-.3.05-.4-.17-.67-.48-.57-.79-1.300-.79-2.350 0-3.030 2.270-5.740 5.900-5.740 3.220 0 4.990 1.970 4.990 4.600 0 3.460-1.530 6.380-3.800 6.380-1.260 0-2.200-1.040-1.900-2.310.36-1.520 1.060-3.160 1.060-4.250 0-.98-.53-1.800-1.620-1.800-1.280 0-2.310 1.330-2.310 3.110 0 1.130.38 1.900.38 1.900l-1.540 6.530c-.46 1.940-.07 4.310-.04 4.550.02.14.2.18.28.07.12-.16 1.620-2.010 2.130-3.860l.84-3.250c.41.79 1.610 1.480 2.880 1.480 3.800 0 6.370-3.460 6.370-8.090C19.650 5.250 16.680 2 12.020 2z"/></svg></a>
-    <a class="nome-social" href="https://www.archilovers.com/teams/723946/pucciocollodoro-architetti.html">Archilovers</a></span></div>
+    <a href="https://www.archilovers.com/teams/723946/pucciocollodoro-architetti.html" aria-label="Archilovers"><svg viewBox="0 0 600 572" aria-hidden="true"><path fill-rule="evenodd" d="M31 16H570a15 15 0 0 1 15 15V404L327 556V451H72Q37 451 16 408V31a15 15 0 0 1 15-15zM191 115Q235 102 290 102C360 102 394 130 394 192V368H331L326 350Q285 372 248 372C205 372 183 345 183 297C183 245 208 220 257 220H317V195C317 172 306 165 280 165Q240 165 201 173zM317 274H275Q256 274 256 293T276 313Q297 313 317 303z"/></svg></a></span></div>
 </section>
 
 <script src="progetti.js"></script>
