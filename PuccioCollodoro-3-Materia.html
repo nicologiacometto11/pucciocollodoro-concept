@@ -33,7 +33,7 @@ header nav a{text-decoration:none}
 header nav a:hover{text-decoration:underline;text-underline-offset:5px}
 
 /* hero */
-.hero{padding-top:clamp(28px,5vh,64px)}
+.hero{padding-top:clamp(20px,3.4vh,64px);padding-bottom:1.6vh}
 .hero h1{font-size:clamp(44px,min(6.7vw,13vh),140px);max-width:21ch;text-wrap:balance}
 .hero-row{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:clamp(24px,4vh,48px);align-items:end}
 .hero-row p{max-width:52ch;font-size:clamp(18px,1.5vw,21px)}
@@ -227,32 +227,34 @@ dialog:focus{outline:none}
   header nav{gap:14px;font-size:14px}
   .nome{display:none}
 }
-/* metallo: i testi stanno su lastre di vetro, dietro la lamiera si scioglie e i fori spariscono.
+/* metallo e legno: i testi stanno su lastre di vetro, così fori e venature non passano dietro alle lettere.
    --v = quanto la lastra sporge dal testo, --r = raggio */
-[data-m=metallo] :where(header nav,header .logo,.testo,.sw span,.result-head,.txt,.studio,.proj.more){position:relative;isolation:isolate;--v:-22px -28px;--r:30px}
-[data-m=metallo] :where(header nav,header .logo,.testo,.sw span,.result-head,.txt,.studio,.proj.more)::before{content:"";position:absolute;inset:var(--v);z-index:-1;border-radius:var(--r);pointer-events:none;animation:vetro .5s ease;
-  background:linear-gradient(155deg,rgba(226,239,232,.97),rgba(203,221,212,.95) 45%,rgba(198,217,208,.95) 70%,rgba(220,236,228,.97));
+[data-m=metallo]{--ombra:12 38 28;--lastra:linear-gradient(155deg,rgba(226,239,232,.97),rgba(203,221,212,.95) 45%,rgba(198,217,208,.95) 70%,rgba(220,236,228,.97))}
+[data-m=rovere]{--ombra:62 38 14;--lastra:linear-gradient(155deg,rgba(243,229,209,.97),rgba(230,210,182,.95) 45%,rgba(225,204,174,.95) 70%,rgba(240,225,204,.97))}
+:is([data-m=metallo],[data-m=rovere]) :where(header nav,header .logo,.testo,.sw span,.result-head,.txt,.studio,.proj.more){position:relative;isolation:isolate;--v:-22px -28px;--r:30px}
+:is([data-m=metallo],[data-m=rovere]) :where(header nav,header .logo,.testo,.sw span,.result-head,.txt,.studio,.proj.more)::before{content:"";position:absolute;inset:var(--v);z-index:-1;border-radius:var(--r);pointer-events:none;animation:vetro .5s ease;
+  background:var(--lastra);
   -webkit-backdrop-filter:blur(22px) saturate(1.4);backdrop-filter:blur(22px) saturate(1.4);
   box-shadow:inset 0 1.5px 1px #fff,inset 1.5px 0 1px rgba(255,255,255,.65),inset -1.5px 0 1px rgba(255,255,255,.55),inset 0 -1.5px 1px rgba(255,255,255,.85),
-    inset 0 0 16px 3px rgba(255,255,255,.45),inset 0 -16px 22px -18px rgba(20,56,42,.35),0 22px 40px -22px rgba(12,38,28,.50),0 3px 9px rgba(12,38,28,.14)}
+    inset 0 0 16px 3px rgba(255,255,255,.45),inset 0 -16px 22px -18px rgb(var(--ombra)/.35),0 22px 40px -22px rgb(var(--ombra)/.5),0 3px 9px rgb(var(--ombra)/.14)}
 @keyframes vetro{from{opacity:0}}
-[data-m=metallo] header nav{--v:-9px -20px;--r:99px}
-[data-m=metallo] header .logo{--v:-7px -18px;--r:99px}
-[data-m=metallo] .sw span{align-self:flex-start;margin:2px 0 0 12px;--v:-2px -12px;--r:99px}
-[data-m=metallo] .result-head{--v:-16px -28px -13px;border-color:transparent;scroll-margin-top:98px}
-[data-m=metallo] .txt{margin-top:10px;padding:16px 20px 18px;--v:0;--r:22px}
-[data-m=metallo] .txt h3{margin-top:0}
-[data-m=metallo] .proj.more{--v:0;--r:22px;border-color:transparent;border-radius:22px}
-[data-m=metallo] .studio{border-color:transparent}
-[data-m=metallo] .studio::before{inset:clamp(36px,3.4vw,56px) clamp(10px,2.2vw,32px)}
+:is([data-m=metallo],[data-m=rovere]) header nav{--v:-9px -20px;--r:99px}
+:is([data-m=metallo],[data-m=rovere]) header .logo{--v:-7px -18px;--r:99px}
+:is([data-m=metallo],[data-m=rovere]) .sw span{align-self:flex-start;margin:2px 0 0 12px;--v:-2px -12px;--r:99px}
+:is([data-m=metallo],[data-m=rovere]) .result-head{--v:-16px -28px -13px;border-color:transparent;scroll-margin-top:98px}
+:is([data-m=metallo],[data-m=rovere]) .txt{margin-top:10px;padding:16px 20px 18px;--v:0;--r:22px}
+:is([data-m=metallo],[data-m=rovere]) .txt h3{margin-top:0}
+:is([data-m=metallo],[data-m=rovere]) .proj.more{--v:0;--r:22px;border-color:transparent;border-radius:22px}
+:is([data-m=metallo],[data-m=rovere]) .studio{border-color:transparent}
+:is([data-m=metallo],[data-m=rovere]) .studio::before{inset:clamp(36px,3.4vw,56px) clamp(10px,2.2vw,32px)}
 @media (max-width:900px){
-  [data-m=metallo] .testo{--v:-13px -12px -8px;--r:22px}
-  [data-m=metallo] header nav{--v:0 -12px}
-  [data-m=metallo] header .logo{--v:-5px -10px}
-  [data-m=metallo] .result-head{--v:-12px -12px -9px;--r:22px}
-  [data-m=metallo] .txt{padding:14px 16px 16px}
-  [data-m=metallo] .studio{--r:22px}
-  [data-m=metallo] .studio::before{inset:44px 8px}
+  :is([data-m=metallo],[data-m=rovere]) .testo{--v:-13px -12px -8px;--r:22px}
+  :is([data-m=metallo],[data-m=rovere]) header nav{--v:0 -12px}
+  :is([data-m=metallo],[data-m=rovere]) header .logo{--v:-5px -10px}
+  :is([data-m=metallo],[data-m=rovere]) .result-head{--v:-12px -12px -9px;--r:22px}
+  :is([data-m=metallo],[data-m=rovere]) .txt{padding:14px 16px 16px}
+  :is([data-m=metallo],[data-m=rovere]) .studio{--r:22px}
+  :is([data-m=metallo],[data-m=rovere]) .studio::before{inset:44px 8px}
 }
 /* telefono: aree di tocco comode e schermo reale sotto la barra del browser */
 @media (max-width:900px){
