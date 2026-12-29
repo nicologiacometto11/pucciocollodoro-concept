@@ -102,6 +102,9 @@ img{display:block;max-width:100%}
 .mat-apri .chips{min-width:0;overflow:hidden}
 #matTasto[aria-expanded="true"]+.mat-apri{grid-template-columns:1fr;visibility:visible;opacity:1;transition:grid-template-columns .5s cubic-bezier(.2,.7,.2,1),opacity .3s .1s}
 #matTasto.scelto{background:var(--ruggine);color:#fff}
+/* freccetta: a destra si apre, a sinistra si richiude */
+#matTasto::after{content:"";display:inline-block;width:7px;height:7px;margin:0 2px 1px 9px;border:solid currentColor;border-width:1.6px 1.6px 0 0;transform:rotate(45deg);transition:transform .4s cubic-bezier(.2,.7,.2,1),margin .4s}
+#matTasto[aria-expanded="true"]::after{transform:rotate(225deg);margin:0 -1px 1px 12px}
 .track{display:flex;gap:clamp(18px,2.4vw,36px);padding-left:clamp(20px,5vw,72px);padding-right:clamp(20px,5vw,72px);position:relative;overflow:auto hidden;overscroll-behavior-x:contain;scrollbar-width:none;cursor:grab}
 .track::-webkit-scrollbar{display:none}
 .track.drag{cursor:grabbing;user-select:none}
