@@ -3,84 +3,75 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Puccio Collodoro Architetti — Concept per il nuovo sito</title>
-<meta name="description" content="Quattro proposte di design per il sito di Puccio Collodoro Architetti.">
+<title>Puccio Collodoro Architetti — Il nuovo sito</title>
+<meta name="description" content="Percorso, il nuovo sito di Puccio Collodoro Architetti, e gli altri tre concept.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400..800&display=swap" rel="stylesheet">
 <style>
-:root{--paper:#ECECE8;--ink:#1B1D1C;--muted:#5F625E;--line:#C9CAC4}
+/* stessi colori e font di Percorso, il concept scelto */
+:root{--salvia:#CFD3CB;--mattone:#BA4935;--ruggine:#903525;--testo:#30362F;--linea:#B9C1B5;--lato:clamp(20px,5vw,72px)}
 *{box-sizing:border-box;margin:0;padding:0}
-body{background:var(--paper);color:var(--ink);font-family:system-ui,-apple-system,"Helvetica Neue",sans-serif;font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased}
-main{min-height:100vh;display:grid;grid-template-columns:minmax(320px,4fr) 9fr;grid-template-rows:auto 1fr auto;gap:clamp(20px,3.4vh,40px) clamp(28px,4vw,72px);padding:clamp(24px,4.5vh,56px) clamp(20px,4vw,64px)}
-header{grid-column:1/-1;display:flex;justify-content:space-between;align-items:end;gap:16px 40px;flex-wrap:wrap}
-h1{font-family:Georgia,"Times New Roman",serif;font-weight:400;font-size:clamp(34px,4.2vw,64px);line-height:1.04;letter-spacing:-.02em}
-header p{color:var(--muted)}
-ul{list-style:none;align-self:center;border-top:1px solid var(--line)}
-li{border-bottom:1px solid var(--line)}
-li a{display:grid;grid-template-columns:clamp(96px,9vw,136px) 1fr;gap:18px;align-items:center;padding:clamp(8px,1.4vh,14px) 0;color:inherit;text-decoration:none}
-.mini{aspect-ratio:16/10;overflow:hidden;background:#d8d8d2}
-.mini img,.mini video{display:block;width:100%;height:100%;object-fit:cover}
-.mini video{display:none}
-b{display:block;font-family:Georgia,serif;font-weight:400;font-size:clamp(24px,2.1vw,34px);line-height:1.1;transition:transform .35s ease}
-small{display:block;color:var(--muted);font-size:14px;line-height:1.4;margin-top:3px}
-li.on b{transform:translateX(8px);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:6px}
-a:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
-.big{align-self:center;position:relative;display:block;aspect-ratio:16/10;max-height:72vh;overflow:hidden;background:#d8d8d2;box-shadow:0 40px 70px -40px rgba(27,29,28,.55)}
-.big video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .5s ease}
-.big video.on{opacity:1}
-footer{grid-column:1/-1;color:var(--muted);font-size:13px}
-/* telefono e tablet: ogni concept ha la sua anteprima grande, una sotto l'altra */
+body{background:var(--salvia);color:var(--testo);font-family:"Inter Tight","Helvetica Neue",Arial,sans-serif;font-size:17px;line-height:1.45;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+a:focus-visible{outline:2px solid var(--ruggine);outline-offset:5px}
+main{min-height:100vh;display:flex;flex-direction:column;justify-content:space-between;gap:clamp(22px,3.6vh,44px);padding:clamp(24px,4.2vh,52px) var(--lato) clamp(20px,3vh,32px)}
+/* il concept scelto */
+.scelto{display:grid;grid-template-columns:minmax(300px,1fr) minmax(0,auto);gap:clamp(28px,4vw,72px);align-items:stretch}
+.scelto div{display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
+.scelto p{font-size:clamp(18px,1.5vw,24px);line-height:1.35;max-width:28ch}
+h1{color:var(--mattone);font-weight:800;font-size:clamp(64px,6.6vw,128px);line-height:.95;letter-spacing:-.045em;margin:0 0 .22em -.05em}
+.apri{display:inline-block;margin-top:clamp(20px,3vh,34px);padding:15px 28px;border-radius:999px;background:var(--ruggine);color:#fff;font-weight:600;font-size:18px;transition:background .25s}
+.apri i{display:inline-block;font-style:normal;margin-left:8px;transition:transform .3s}
+.scelto:hover .apri i{transform:translateX(5px)}
+.scelto video{display:block;width:min(62vw,calc(90vw - 345px),calc(66vh*1.6));aspect-ratio:16/10;object-fit:cover;background:var(--linea);box-shadow:0 34px 60px -36px rgba(48,54,47,.55)}
+/* gli altri tre, in piccolo */
+.altri{border-top:1px solid var(--linea);padding-top:clamp(14px,2vh,22px);display:grid;grid-template-columns:auto repeat(3,auto);justify-content:space-between;align-items:center;gap:14px 28px}
+.altri h2{font-weight:500;font-size:17px}
+.altri a{display:flex;align-items:center;gap:14px;color:var(--ruggine);font-weight:500;font-size:18px}
+.altri img{display:block;width:92px;aspect-ratio:16/10;object-fit:cover}
+.altri a:hover span{text-decoration:underline;text-underline-offset:5px}
+footer{font-size:14px}
 @media (max-width:900px){
-  main{display:block}
-  header{margin-bottom:28px}
-  .big{display:none}
-  li a{grid-template-columns:1fr;gap:12px;padding:20px 0 24px}
-  .mini video{display:block}
-  .mini img{display:none}
-  b{font-size:32px}
-  small{font-size:15px}
-  li.on b{transform:none;text-decoration:none}
-  footer{margin-top:28px}
+  main{display:block;padding-top:28px}
+  .scelto{display:flex;flex-direction:column;align-items:stretch;gap:24px}
+  .scelto video{order:-1;width:100vw;margin:-28px calc(var(--lato)*-1) 0;box-shadow:none}
+  h1{font-size:min(21.5vw,150px)}
+  .scelto p{font-size:20px;max-width:28ch}
+  .scelto div{display:block}
+  .apri{display:block;text-align:center;padding:17px 28px}
+  .altri{margin-top:44px;padding-top:22px;grid-template-columns:repeat(3,1fr);gap:14px 12px}
+  .altri h2{grid-column:1/-1}
+  footer{margin-top:36px}
+}
+@media (max-width:600px){
+  .altri a{flex-direction:column;align-items:stretch;gap:8px;font-size:17px}
+  .altri img{width:100%}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
 <main>
-  <header>
-    <h1>Quattro idee per il sito dello studio</h1>
-    <p>Proposte di design per Puccio Collodoro Architetti.</p>
-  </header>
-  <ul id="lista"></ul>
-  <a class="big" id="big" tabindex="-1" aria-hidden="true"></a>
+  <a class="scelto" href="PuccioCollodoro-2-Percorso.html">
+    <div>
+      <h1>Percorso</h1>
+      <p>Il nuovo sito di Puccio&nbsp;Collodoro&nbsp;Architetti.</p>
+      <span class="apri">Apri il sito<i aria-hidden="true">→</i></span>
+    </div>
+    <video id="film" muted loop playsinline preload="auto" poster="anteprime/percorso.jpg" src="anteprime/percorso.mp4" aria-hidden="true" tabindex="-1"></video>
+  </a>
+  <nav class="altri" aria-labelledby="altri">
+    <h2 id="altri">Gli altri concept</h2>
+    <a href="PuccioCollodoro-1-Lente.html"><img src="anteprime/lente.jpg" alt=""><span>Lente</span></a>
+    <a href="PuccioCollodoro-3-Materia.html"><img src="anteprime/materia.jpg" alt=""><span>Materia</span></a>
+    <a href="PuccioCollodoro-6-Maisonpt2.html"><img src="anteprime/maison.jpg" alt=""><span>Maison</span></a>
+  </nav>
   <footer>Foto e testi dei progetti da www.pucciocollodoro.it. I moduli di contatto non inviano nulla.</footer>
 </main>
 <script>
-const C=[
- ['lente','PuccioCollodoro-1-Lente.html','Lente','Il cerchio del logo si apre sulla foto; i progetti sono un indice da sfogliare.'],
- ['percorso','PuccioCollodoro-2-Percorso.html','Percorso','I lavori scorrono in orizzontale, dal più recente.'],
- ['materia','PuccioCollodoro-3-Materia.html','Materia','Scegli un materiale e vedi dove è stato usato.'],
- ['maison','PuccioCollodoro-6-Maisonpt2.html','Maison','Atmosfera più elegante, con le opere in schede a tutto schermo.']
-];
-const calmo=matchMedia('(prefers-reduced-motion: reduce)').matches,stretto=matchMedia('(max-width:900px)');
-const lista=document.getElementById('lista'),big=document.getElementById('big');
-const video=(id,pre)=>`<video muted loop playsinline preload="${pre}" poster="anteprime/${id}.jpg" src="anteprime/${id}.mp4" aria-hidden="true" tabindex="-1"></video>`;
-lista.innerHTML=C.map(([id,f,n,d])=>`<li><a href="${f}"><span class="mini"><img src="anteprime/${id}.jpg" alt="">${video(id,'none')}</span><span><b>${n}</b><small>${d}</small></span></a></li>`).join('');
-big.innerHTML=C.map(c=>video(c[0],'metadata')).join('');
-const li=[...lista.children],bv=[...big.children],mv=[...lista.querySelectorAll('video')];
-let cur=-1;
-const avvia=v=>{if(!calmo)v.play().catch(()=>{})};
-function mostra(i){
-  if(i===cur)return;cur=i;
-  li.forEach((l,n)=>l.classList.toggle('on',n===i));
-  bv.forEach((v,n)=>{v.classList.toggle('on',n===i);if(n===i&&!stretto.matches){v.currentTime=0;avvia(v)}else v.pause()});
-  big.href=C[i][1];
-}
-// l'anteprima cambia solo passando sull'elenco
-li.forEach((l,i)=>{l.addEventListener('mouseenter',()=>mostra(i));l.addEventListener('focusin',()=>mostra(i))});
-mostra(0);
-// su telefono parte solo il video che si sta guardando
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&stretto.matches)avvia(e.target);else e.target.pause()}),{threshold:.6});
-mv.forEach(v=>io.observe(v));
-stretto.addEventListener('change',()=>{const i=cur;cur=-1;mostra(i)});
+// con le animazioni ridotte resta la foto
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.getElementById('film').play().catch(()=>{});
 </script>
 </body>
 </html>
