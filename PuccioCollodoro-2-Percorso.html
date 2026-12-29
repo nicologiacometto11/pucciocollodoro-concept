@@ -58,6 +58,8 @@ img{display:block;max-width:100%}
 .avvia svg{width:26px;height:26px;fill:currentColor}
 .slats{position:absolute;inset:0;display:flex}
 .slats i{flex:1;background:var(--salvia);transform-origin:left;animation:open .9s cubic-bezier(.7,0,.2,1) forwards}
+/* i listelli si aprono solo su telefono: su pc il video appare in dissolvenza */
+@media (min-width:601px){.slats{display:none}}
 .hero .foto::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;opacity:.10;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E")}
 .hero-txt{padding-top:clamp(20px,3.2vh,34px);padding-bottom:78px}
 .hero h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
