@@ -7,6 +7,14 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400..800&display=swap" rel="stylesheet">
+<script>
+// ricaricando si riparte sempre dall'inizio; i link diretti a una sezione e il tasto indietro restano normali
+if(performance.getEntriesByType('navigation')[0]?.type==='reload'){
+  history.scrollRestoration='manual';
+  if(location.hash)history.replaceState(null,'',location.pathname+location.search);
+  addEventListener('pagehide',()=>{history.scrollRestoration='auto'});
+}
+</script>
 <style>
 :root{
   --salvia:#CFD3CB;    /* sfondo */
