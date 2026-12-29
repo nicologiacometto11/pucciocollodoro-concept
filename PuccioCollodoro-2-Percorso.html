@@ -64,7 +64,7 @@ img{display:block;max-width:100%}
 .avvia[hidden]{display:none}
 .avvia svg{width:26px;height:26px;fill:currentColor}
 .hero .foto::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;opacity:.10;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E")}
-.hero-txt{padding-top:clamp(20px,3.2vh,34px);padding-bottom:78px}
+.hero-txt{padding-top:clamp(20px,3.2vh,34px);padding-bottom:clamp(20px,3.2vh,34px)}
 .hero h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .hero p{text-align:center;text-wrap:balance;font-size:18px;opacity:0;animation:rise .9s cubic-bezier(.2,.7,.2,1) calc(var(--via) + .9s) forwards}
 @keyframes settle{to{transform:scale(1)}}
@@ -317,7 +317,6 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:#fff;box-shado
   .cgrid a,.legal a{display:inline-block;padding:8px 0}
   .boring a{padding:10px 0}
   .hero{height:100svh;padding-top:64px}
-  .hero-txt{padding-bottom:84px}
   /* stessa altezza per tutte le foto, cambia solo la larghezza */
   .track-stick{--h:88vw;padding-top:80px}
   .card{width:78vw}
@@ -525,7 +524,6 @@ a.addEventListener('animationend',e=>{if(e.animationName==='via'){ev.forEach(x=>
 <script src="progetti.js"></script>
 <script src="foto.js"></script>
 <script src="materiali.js?v=2"></script>
-<script src="barra.js"></script>
 <script>
 // menu del telefono
 const tre=document.getElementById('tre'),menu=v=>{tre.setAttribute('aria-expanded',v);tre.setAttribute('aria-label',v?'Chiudi il menu':'Apri il menu');document.documentElement.style.overflow=v?'hidden':''};
