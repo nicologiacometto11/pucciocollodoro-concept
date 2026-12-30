@@ -47,7 +47,8 @@ const TESTI_EN={
  "Città":"City","Nome del progetto":"Project name","Didascalia della prima immagine":"Caption of the first image","Didascalia della seconda immagine":"Caption of the second image",
  "I progetti a cui lo studio Puccio Collodoro Architetti sta lavorando.":"The projects Puccio Collodoro Architetti is working on.",
  // pagina non trovata
- "Pagina non trovata — Puccio Collodoro Architetti":"Page not found — Puccio Collodoro Architetti","Pagina non trovata":"Page not found","Vai al sito":"Go to the site",
+ "Pagina non trovata — Puccio Collodoro Architetti":"Page not found — Puccio Collodoro Architetti","Questa stanza non c'è.":"This room doesn't exist.",
+ "La pagina che cerchi è stata spostata, oppure l'indirizzo è sbagliato.":"The page you are looking for has moved, or the address is wrong.","Torna all'ingresso":"Back home",
  // privacy
  "Come lo studio Puccio Collodoro Architetti tratta i dati di chi visita il sito o scrive allo studio.":"How Puccio Collodoro Architetti handles the data of people who visit the site or write to the studio.",
  "← Torna":"← Back","al sito":"to the site",
