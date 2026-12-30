@@ -311,11 +311,11 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:#fff;box-shado
 /* telefono: aree di tocco comode e schermo reale sotto la barra del browser */
 @media (max-width:900px){
   .top{padding-top:12px;padding-bottom:12px;box-shadow:0 1px 0 var(--linea)}
-  /* motto e frase riempiono tutta la riga, come le linee: le misure dipendono dalla lunghezza dei testi */
-  .hero-txt{grid-template-columns:1fr;container-type:inline-size}
-  .hero .payoff{font-size:9.8cqw}
-  .hero .payoff+p{font-size:4.82cqw;line-height:1.36;letter-spacing:0}
-  :lang(en) .hero .payoff+p{font-size:4.43cqw}
+  .hero-txt{grid-template-columns:1fr}
+  .hero .payoff{font-size:min(8.6vw,72px)}
+  /* la frase sta su due righe larghe quanto il motto: la proporzione dipende dalla lunghezza del testo */
+  .hero .payoff+p{font-size:calc(min(8.6vw,72px)*.491);line-height:1.36;letter-spacing:0}
+  :lang(en) .hero .payoff+p{font-size:calc(min(8.6vw,72px)*.452)}
   .cgrid a,.legal a{display:inline-block;padding:8px 0}
   .boring a{padding:10px 0}
   .hero{height:100svh;padding-top:64px}
