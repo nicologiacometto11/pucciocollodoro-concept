@@ -394,12 +394,12 @@ a.addEventListener('animationend',e=>{if(e.animationName==='via'){ev.forEach(x=>
     <div class="stacco" id="stacco" aria-hidden="true"><svg class="simbolo"><use href="#logo-simbolo"/></svg><svg class="nome"><use href="#logo-nome"/></svg></div>
     <button class="avvia" id="avvia" type="button" aria-label="Avvia il video" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></button>
     <script>
-    // parte quando finisce l'apertura e si ferma quando non si vede. Se il telefono lo blocca (risparmio energetico)
+    // parte quando finisce l'apertura e va sempre avanti, anche scorrendo la pagina. Se il telefono lo blocca (risparmio energetico)
     // riparte al primo tocco; il tasto compare lì e con "riduci movimento", dove il video non parte da solo
     (()=>{const film=document.getElementById('film'),tasto=document.getElementById('avvia');film.muted=true;
-    let attivo=false,inVista=false;
-    const prova=()=>{if(attivo&&inVista&&film.paused)film.play().then(()=>tasto.hidden=true).catch(e=>{if(e.name==='NotAllowedError')tasto.hidden=false})};
-    const inizia=()=>{if(attivo)return;attivo=true;inVista=true;prova();new IntersectionObserver(l=>{inVista=l[l.length-1].isIntersecting;inVista?prova():film.pause()}).observe(film)};
+    let attivo=false;
+    const prova=()=>{if(attivo&&film.paused)film.play().then(()=>tasto.hidden=true).catch(e=>{if(e.name==='NotAllowedError')tasto.hidden=false})};
+    const inizia=()=>{if(attivo)return;attivo=true;prova();new IntersectionObserver(prova).observe(film)};
     if(matchMedia('(prefers-reduced-motion:reduce)').matches)tasto.hidden=false;else film.addEventListener('animationstart',inizia,{once:true});
     tasto.onclick=()=>{inizia();prova()};
     ['touchend','click'].forEach(t=>document.addEventListener(t,prova,{passive:true}));
