@@ -40,7 +40,7 @@ img{display:block;max-width:100%}
 .logo{color:var(--mattone);display:flex;align-items:center;gap:12px}
 .simbolo{width:26px;height:40px;flex:none}
 .nome{width:168px;height:22px;flex:none}
-.top nav{display:flex;gap:26px;font-size:15px}
+.top nav{display:flex;gap:clamp(18px,2.2vw,34px);font-size:16px;text-transform:uppercase;letter-spacing:.01em}
 .top nav a{color:var(--ruggine);font-weight:500;text-decoration:none}
 .top nav a:hover{text-decoration:underline;text-underline-offset:5px}
 
@@ -65,7 +65,9 @@ img{display:block;max-width:100%}
 .hero .foto::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;opacity:.10;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E")}
 .hero-txt{padding-top:clamp(20px,3.2vh,34px);padding-bottom:clamp(20px,3.2vh,34px)}
 .hero h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-.hero p{text-align:center;text-wrap:balance;font-size:18px;opacity:0;animation:rise .9s cubic-bezier(.2,.7,.2,1) calc(var(--via) + .9s) forwards}
+.hero-txt{display:grid;grid-template-columns:auto minmax(0,24em);justify-content:space-between;align-items:center;gap:10px clamp(28px,4vw,64px)}
+.hero .payoff{color:var(--mattone);font-family:var(--disp);font-weight:800;font-size:clamp(34px,4.6vw,84px);line-height:1;letter-spacing:-.035em;text-transform:uppercase;white-space:nowrap}
+.hero p{text-wrap:balance;font-size:18px;opacity:0;animation:rise .9s cubic-bezier(.2,.7,.2,1) calc(var(--via) + .9s) forwards}
 @keyframes settle{to{transform:scale(1)}}
 @keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
 
@@ -262,7 +264,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:#fff;box-shado
   .thumbs button{height:54px}
   .scrivi{grid-template-columns:minmax(0,1fr);gap:56px}
   .people{grid-template-columns:1fr 1fr}
-  .top nav{gap:14px;font-size:14px}
+  .top nav{gap:clamp(10px,2vw,18px);font-size:clamp(13px,2vw,15px)}
   /* su mobile il percorso scorre col dito */
   .track-stick{padding:40px 0;--h:58vw}
   .arrows{display:none}
@@ -280,7 +282,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:#fff;box-shado
 @media (max-width:600px){
   .top{gap:12px}
   /* menu: tre lineette che diventano una X e aprono le voci a tutto schermo */
-  .tre{all:unset;box-sizing:border-box;display:grid;place-content:center;gap:6px;width:48px;height:48px;margin:-4px -11px -4px 0;color:var(--ruggine);cursor:pointer;-webkit-tap-highlight-color:transparent}
+  .tre{all:unset;box-sizing:border-box;display:grid;place-content:center;gap:6px;width:48px;height:48px;margin:-4px 0 -4px -11px;color:var(--ruggine);cursor:pointer;-webkit-tap-highlight-color:transparent}
   .tre i{width:26px;height:2px;background:currentColor;transition:transform .3s,opacity .2s}
   .tre[aria-expanded="true"] i:nth-child(1){transform:translateY(8px) rotate(45deg)}
   .tre[aria-expanded="true"] i:nth-child(2){opacity:0}
@@ -316,6 +318,8 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:#fff;box-shado
 /* telefono: aree di tocco comode e schermo reale sotto la barra del browser */
 @media (max-width:900px){
   .top{padding-top:12px;padding-bottom:12px;box-shadow:0 1px 0 var(--linea)}
+  .hero-txt{grid-template-columns:1fr}
+  .hero .payoff{font-size:min(8.6vw,72px)}
   .cgrid a,.legal a{display:inline-block;padding:8px 0}
   .boring a{padding:10px 0}
   .hero{height:100svh;padding-top:64px}
@@ -383,9 +387,9 @@ a.addEventListener('animationend',e=>{if(e.animationName==='via'){ev.forEach(x=>
 </script>
 
 <header class="top wrap" id="top">
-  <a class="logo" href="#" aria-label="Pucciocollodoro Architetti"><svg class="simbolo" aria-hidden="true"><use href="#logo-simbolo"/></svg><svg class="nome" aria-hidden="true"><use href="#logo-nome"/></svg></a>
   <button class="tre" id="tre" type="button" aria-label="Apri il menu" aria-expanded="false" aria-controls="menu"><i></i><i></i><i></i></button>
-  <nav id="menu"><a href="#lavori">Lavori</a><a href="#studio">Studio</a><a href="#press">Press</a><a href="#contatti">Contatti</a></nav>
+  <nav id="menu"><a href="#">Home</a><a href="#lavori">Progetti</a><a href="#studio">Studio</a><a href="#press">Press</a><a href="#contatti">Contatti</a></nav>
+  <a class="logo" href="#" aria-label="Pucciocollodoro Architetti"><svg class="simbolo" aria-hidden="true"><use href="#logo-simbolo"/></svg><svg class="nome" aria-hidden="true"><use href="#logo-nome"/></svg></a>
 </header>
 
 <section class="hero">
@@ -410,6 +414,7 @@ a.addEventListener('animationend',e=>{if(e.animationName==='via'){ev.forEach(x=>
   </div>
   <div class="hero-txt wrap">
     <h1>Puccio Collodoro Architetti</h1>
+    <p class="payoff">No ordinary spaces</p>
     <p>Architetti a Palermo e Gela. Progettiamo case, locali e negozi che hanno un carattere tutto loro.</p>
   </div>
 </section>
