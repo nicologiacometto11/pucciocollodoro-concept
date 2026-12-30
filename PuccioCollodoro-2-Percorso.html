@@ -59,6 +59,10 @@ img{display:block;max-width:100%}
 .hero{display:flex;flex-direction:column;height:100vh;min-height:560px;padding-top:80px}
 .hero .foto{position:relative;flex:1;min-height:0;overflow:hidden}
 .hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.08);animation:settle 2.4s cubic-bezier(.2,.7,.2,1) calc(var(--via) + .2s) forwards}
+/* tra un video e l'altro: verde salvia con il logo, che poi si dissolve sul video nuovo */
+.stacco{position:absolute;inset:0;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(14px,1.8vw,26px);background:var(--salvia);color:var(--mattone);opacity:0;pointer-events:none}
+.stacco .simbolo{width:auto;height:clamp(84px,11vw,170px);aspect-ratio:404/633}
+.stacco .nome{width:clamp(190px,21vw,330px);height:auto;aspect-ratio:1018/133}
 .avvia{position:absolute;right:clamp(20px,5vw,72px);bottom:20px;z-index:2;display:grid;place-items:center;width:60px;height:60px;padding:0;border:0;border-radius:50%;background:var(--salvia);color:var(--ruggine);cursor:pointer}
 .avvia[hidden]{display:none}
 .avvia svg{width:26px;height:26px;fill:currentColor}
@@ -387,6 +391,7 @@ a.addEventListener('animationend',e=>{if(e.animationName==='via'){ev.forEach(x=>
       <source src="video/apertura-telefono.mp4" type="video/mp4" media="(max-width:600px)">
       <source src="video/apertura.mp4" type="video/mp4">
     </video>
+    <div class="stacco" id="stacco" aria-hidden="true"><svg class="simbolo"><use href="#logo-simbolo"/></svg><svg class="nome"><use href="#logo-nome"/></svg></div>
     <button class="avvia" id="avvia" type="button" aria-label="Avvia il video" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></button>
     <script>
     // parte quando finisce l'apertura e si ferma quando non si vede. Se il telefono lo blocca (risparmio energetico)
@@ -398,7 +403,13 @@ a.addEventListener('animationend',e=>{if(e.animationName==='via'){ev.forEach(x=>
     if(matchMedia('(prefers-reduced-motion:reduce)').matches)tasto.hidden=false;else film.addEventListener('animationstart',inizia,{once:true});
     tasto.onclick=()=>{inizia();prova()};
     ['touchend','click'].forEach(t=>document.addEventListener(t,prova,{passive:true}));
-    document.addEventListener('visibilitychange',()=>{if(!document.hidden)prova()})})();
+    document.addEventListener('visibilitychange',()=>{if(!document.hidden)prova()});
+    // il logo entra e si dissolve intorno ai secondi in cui cambia video (0 solo dal secondo giro). Se cambia il video vanno aggiornati
+    const CAMBI=[56.36,96.28,104,108.68,113.4],stacco=document.getElementById('stacco');let giro=false,prima=0,rif;
+    const sfuma=()=>{const t=film.currentTime;if(t<prima-1)giro=true;prima=t;
+      const v=Math.max(0,...(giro?[0,...CAMBI]:CAMBI).map(c=>Math.min(1,t<c?(t-c+.6)/.55:(c+1.2-t)/.7)));
+      stacco.style.opacity=v*v*(3-2*v);cancelAnimationFrame(rif);if(!film.paused)rif=requestAnimationFrame(sfuma)};
+    ['play','seeked'].forEach(e=>film.addEventListener(e,sfuma))})();
     </script>
   </div>
   <div class="hero-txt wrap">
