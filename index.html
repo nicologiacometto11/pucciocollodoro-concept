@@ -35,6 +35,7 @@ if(performance.getEntriesByType('navigation')[0]?.type==='reload'){
   --ruggine:#903525;   /* titoli piccoli, menu, link, pulsanti */
   --testo:#30362F;
   --linea:#B9C1B5;
+  --aria:clamp(56px,5.4vw,88px); /* spazio sopra e sotto ogni linea che divide le sezioni */
   --via:2.2s;          /* durata dell'apertura: la prima schermata parte dopo */
   /* alternativa libera a Suisse Int'l, che è a pagamento: con la licenza basta cambiare qui */
   --disp:"Inter Tight","Helvetica Neue",Arial,sans-serif;
@@ -90,9 +91,21 @@ img{display:block;max-width:100%}
 @keyframes settle{to{transform:scale(1)}}
 @keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
 
+/* linee tra le sezioni: larghe quanto i contenuti, con --aria sopra e sotto.
+   I pixel tolti qua e là sono il vuoto che ogni testo ha già attorno alle lettere: così lo spazio che si vede è uguale */
+#lavori,#studio,.disc,#press{position:relative;padding-top:var(--aria)}
+#lavori::before,#studio::before,.disc::before,#press::before{content:"";position:absolute;top:0;left:clamp(20px,5vw,72px);right:clamp(20px,5vw,72px);border-top:1px solid var(--linea)}
+#lavori h2,#studio h2,.disc h2,#press h2{margin-top:-.115em}
+#lavori,#studio,#press{scroll-margin-top:calc(104px - var(--aria))}
+#lavori{margin-top:calc(var(--aria) - clamp(20px,3.2vh,34px) - .55vw)}
+#studio,#press{padding-bottom:calc(var(--aria) - 6px)}
+.disc{padding-bottom:calc(var(--aria) - 1.35vw)}
+@media (max-width:1286px){.disc{padding-bottom:calc(var(--aria) - 6px)}}
+@media (max-width:900px){#lavori,#studio,#press{scroll-margin-top:calc(88px - var(--aria))}#lavori{margin-top:calc(var(--aria) - clamp(20px,3.2vh,34px) - 5px)}}
+@media (max-width:600px){.disc{padding-bottom:calc(var(--aria) - 1px)}}
+
 /* progetti in orizzontale */
-.track-sec{position:relative}
-.track-stick{display:flex;flex-direction:column;justify-content:center;padding:84px 0 60px;--h:clamp(280px,calc(100vh - 376px),820px)}
+.track-stick{display:flex;flex-direction:column;justify-content:center;padding:0 0 calc(var(--aria) - 5px);--h:clamp(280px,calc(100vh - 376px),820px)}
 .track-bar{display:flex;justify-content:space-between;align-items:center;gap:clamp(10px,1.2vw,18px) 20px;flex-wrap:wrap;margin-bottom:24px}
 .track-bar h2{color:var(--mattone);font-family:var(--disp);font-weight:500;font-size:clamp(34px,4.6vw,72px);letter-spacing:-.022em;line-height:1.02}
 /* filtri: solo testo, tutti su una riga; se lo spazio non basta vanno a capo Materiale e Lavori in corso insieme */
@@ -159,7 +172,6 @@ dialog[open]{animation:pop .45s cubic-bezier(.2,.7,.2,1)}
 .close{position:absolute;top:14px;right:14px;width:42px;height:42px;border-radius:50%;border:0;background:var(--ruggine);color:#fff;font-size:20px;cursor:pointer}
 
 /* discipline: quattro parole enormi; quella attiva da leggera diventa "pop" e mostra un progetto */
-.disc{padding-top:clamp(64px,8vw,116px);padding-bottom:clamp(64px,8vw,116px);border-top:1px solid var(--linea);border-bottom:1px solid var(--linea)}
 /* il titolo sale a gradini: ogni parola è più grande della precedente */
 .disc h2{color:var(--mattone);font-family:var(--disp);font-weight:500;font-size:clamp(34px,4.6vw,72px);letter-spacing:-.022em;line-height:1.02;text-wrap:balance}
 .voci{position:relative;list-style:none;margin:clamp(20px,2.4vw,34px) 0 0;padding:0}
@@ -174,15 +186,13 @@ dialog[open]{animation:pop .45s cubic-bezier(.2,.7,.2,1)}
 .voce small{font-size:14px;color:var(--ruggine)}
 
 /* studio */
-/* le stesse linee di .disc dividono anche le prime sezioni */
-#lavori,#studio{border-top:1px solid var(--linea)}
-.studio,.contact{scroll-margin-top:16px}
-.studio{padding-top:clamp(72px,8vw,116px);padding-bottom:clamp(90px,12vw,160px);display:grid;gap:clamp(36px,4.4vw,64px)}
+.contact{scroll-margin-top:16px}
+.studio{display:grid;gap:clamp(36px,4.4vw,64px)}
 .studio h2{color:var(--mattone);font-family:var(--disp);font-weight:500;font-size:clamp(34px,4.6vw,72px);letter-spacing:-.022em;line-height:1.02}
 /* testo a sinistra, i due partner a destra: il testo finisce in basso insieme alla foto */
 .studio .txt{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);grid-template-rows:auto 1fr auto;gap:clamp(20px,2.2vw,32px) clamp(36px,6vw,110px)}
 /* il margine porta il bordo della foto all'altezza delle lettere del titolo */
-.studio .txt figure{grid-column:2;grid-row:1/4;margin-top:calc(clamp(34px,4.6vw,72px)*.15)}
+.studio .txt figure{grid-column:2;grid-row:1/4;margin-top:calc(clamp(34px,4.6vw,72px)*.035)}
 .studio .txt img{display:block;width:100%;height:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 62%;background:var(--linea)}
 .studio .primo{font-size:clamp(20px,2.05vw,42px);line-height:1.35;letter-spacing:-.01em;text-wrap:pretty}
 .primo b{display:block;margin-bottom:.7em;font-size:clamp(16px,1.2vw,22px);font-weight:700;letter-spacing:.08em;text-transform:uppercase}
@@ -195,8 +205,8 @@ dialog[open]{animation:pop .45s cubic-bezier(.2,.7,.2,1)}
 .people b{display:block;font-family:var(--disp);font-weight:600;font-size:clamp(18px,1.6vw,24px);letter-spacing:-.01em;margin-top:14px;line-height:1.15}
 .people span{font-size:15px}
 /* press: due gallerie sulla stessa griglia, immagini tutte in verticale come copertine */
-.press h3{color:var(--mattone);font-family:var(--disp);font-weight:500;font-size:clamp(26px,2.5vw,44px);line-height:1.1;letter-spacing:-.02em;margin:clamp(24px,2.6vw,42px) 0 clamp(16px,1.6vw,26px);scroll-margin-top:100px}
-.galleria+h3{border-top:1px solid var(--linea);margin-top:clamp(40px,4.4vw,72px);padding-top:clamp(28px,3vw,48px)}
+.press h3{color:var(--mattone);font-family:var(--disp);font-weight:500;font-size:clamp(26px,2.5vw,44px);line-height:1.1;letter-spacing:-.02em;margin:clamp(24px,2.6vw,42px) 0 clamp(16px,1.6vw,26px);scroll-margin-top:calc(100px - var(--aria))}
+.galleria+h3{border-top:1px solid var(--linea);margin-top:calc(var(--aria) - 2px);padding-top:calc(var(--aria) - .15em)}
 .galleria{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(28px,3.2vw,52px) var(--vuoto);--vuoto:clamp(12px,2vw,32px)}
 .galleria a,.galleria div{display:block;color:var(--testo);text-decoration:none}
 .galleria figure{position:relative;overflow:hidden;aspect-ratio:4/5;background:var(--linea)}
@@ -214,7 +224,7 @@ dialog[open]{animation:pop .45s cubic-bezier(.2,.7,.2,1)}
 #premi li:only-child :is(b,span){grid-column:1/-1}
 .tutte{display:block;margin:clamp(28px,3vw,44px) auto 0;padding:12px 0;border:0;background:none;font:inherit;font-size:16px;text-transform:uppercase;letter-spacing:.01em;color:var(--testo);cursor:pointer;text-decoration:underline;text-decoration-color:var(--mattone);text-decoration-thickness:2px;text-underline-offset:6px}
 @media(hover:hover){.tutte:hover{color:var(--ruggine)}}
-.boring{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;border-top:1px solid var(--linea);padding-top:40px;margin-top:20px}
+.boring{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;border-top:1px solid var(--linea);padding-top:calc(var(--aria) - clamp(4px,.6vw,12px));margin-top:calc(var(--aria) - clamp(36px,4.4vw,64px) - 10px)}
 .boring strong{font-family:var(--disp);font-weight:500;font-size:clamp(40px,6.4vw,104px);letter-spacing:-.03em;line-height:1;color:var(--mattone)}
 .boring p{max-width:40ch}
 .boring a{color:var(--ruggine)}
@@ -264,7 +274,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:#fff;box-shado
   .people{grid-template-columns:1fr 1fr}
   .top nav{gap:clamp(10px,2vw,18px);font-size:clamp(13px,2vw,15px)}
   /* su mobile i progetti scorrono col dito */
-  .track-stick{padding:40px 0;--h:58vw}
+  .track-stick{--h:58vw}
   .arrows{display:none}
   .card{width:80vw}
   .card.tall{width:58vw}
@@ -287,7 +297,6 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:#fff;box-shado
   .tre[aria-expanded="true"]+nav{visibility:visible;opacity:1}
   .contact h2{font-size:12.4vw}
   .mail{font-size:7.4vw}
-  .disc{padding-top:56px;padding-bottom:56px}
   .studio h2{font-size:42px}
   /* discipline: ogni foto sta sotto la sua parola, sempre visibile */
   .disc h2{font-size:min(42px,12vw)}
@@ -308,7 +317,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:#fff;box-shado
   .boring a{padding:10px 0}
   .hero{height:100svh;padding-top:64px}
   /* stessa altezza per tutte le foto, cambia solo la larghezza */
-  .track-stick{--h:88vw;padding-top:80px}
+  .track-stick{--h:88vw}
   .card{width:78vw}
   .card.tall{width:64vw}
   .card.tall figure{height:var(--h)}
@@ -352,7 +361,6 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:#fff;box-shado
   #pubblicazioni li:last-child:nth-child(odd) figure{aspect-ratio:8/5}
 }
 @media (max-width:600px){
-  .track-stick{padding-top:72px;padding-bottom:48px}
   .track-bar{gap:8px 18px;margin-bottom:16px}
   .track-bar h2{font-size:42px}
   .filtri,.chips,.extra{column-gap:20px}
@@ -360,7 +368,6 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:#fff;box-shado
   .studio .txt{display:block}
   .studio .txt figure{margin:24px 0}
   .studio .primo{margin-top:18px}
-  .studio{padding-top:64px;padding-bottom:64px;scroll-margin-top:30px}
   .contact{padding-top:64px;scroll-margin-top:30px}
   .consent{text-wrap:balance}
   /* la X resta visibile anche scorrendo la scheda */
