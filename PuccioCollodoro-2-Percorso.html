@@ -155,10 +155,15 @@ dialog[open]{animation:pop .45s cubic-bezier(.2,.7,.2,1)}
 .voce small{font-size:14px;color:var(--ruggine)}
 
 /* studio */
+.studio,.contact{scroll-margin-top:16px}
 .studio{padding-top:clamp(72px,8vw,116px);padding-bottom:clamp(90px,12vw,160px);display:grid;gap:clamp(36px,4.4vw,64px)}
 .studio h2{color:var(--mattone);font-family:var(--disp);font-weight:500;font-size:clamp(34px,4.6vw,72px);letter-spacing:-.022em;line-height:1.02}
-.studio .txt{display:grid;grid-template-columns:1fr 1fr 1fr;gap:20px clamp(28px,4vw,64px);align-items:start}
-.studio .txt p{max-width:46ch}
+/* testo a sinistra, i due partner a destra: il testo finisce in basso insieme alla foto */
+.studio .txt{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);grid-template-rows:auto 1fr auto;gap:clamp(20px,2.2vw,32px) clamp(36px,6vw,110px)}
+.studio .txt figure{grid-column:2;grid-row:1/4}
+.studio .txt img{display:block;width:100%;height:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 62%;background:var(--linea)}
+.studio .primo{font-size:clamp(20px,2.05vw,42px);line-height:1.35;letter-spacing:-.01em;text-wrap:pretty}
+.resto{display:grid;gap:14px;font-size:clamp(17px,1.3vw,26px);max-width:62ch;text-wrap:pretty}
 .people{display:grid;grid-template-columns:repeat(4,1fr);gap:28px clamp(10px,1.4vw,20px)}
 /* ritratti scontornati: il colore è quello della cornice, uguale per tutti */
 .people figure{overflow:hidden;aspect-ratio:4/5;background:var(--linea)}
@@ -166,7 +171,6 @@ dialog[open]{animation:pop .45s cubic-bezier(.2,.7,.2,1)}
 .people div:hover img{scale:1.04}
 .people b{display:block;font-family:var(--disp);font-weight:600;font-size:clamp(18px,1.6vw,24px);letter-spacing:-.01em;margin-top:14px;line-height:1.15}
 .people span{font-size:15px}
-.press{scroll-margin-top:64px;border-top:1px solid var(--linea);padding-top:clamp(36px,4.4vw,64px);margin-top:20px}
 .press ul{list-style:none;margin:clamp(20px,2.6vw,38px) 0 0;padding:0}
 .press li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:8px clamp(24px,4vw,64px);align-items:baseline;padding:clamp(14px,1.35vw,20px) 0;border-top:1px solid var(--linea)}
 .press li:last-child{padding-bottom:0}
@@ -220,7 +224,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:#fff;box-shado
 .legal .social svg{width:28px;height:28px;fill:currentColor}
 
 @media (max-width:900px){
-  .studio .txt,.dlg{grid-template-columns:1fr}
+  .dlg{grid-template-columns:1fr}
   .shots>img{height:42vh}
   .thumbs button{height:54px}
   .scrivi{grid-template-columns:minmax(0,1fr);gap:56px}
@@ -284,8 +288,13 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:#fff;box-shado
 /* telefono: titoli tutti della stessa misura, meno vuoti tra le sezioni */
 /* finestre a metà schermo e tablet: i testi usano tutta la larghezza */
 @media (min-width:601px) and (max-width:900px){
-  .studio .txt{grid-template-columns:1fr 1fr}
-  .studio .txt h2{grid-column:1/-1}
+  /* il primo paragrafo resta accanto alla foto, gli altri due si affiancano sotto */
+  .studio .txt{grid-template-columns:1fr 1fr;grid-template-rows:auto auto 1fr auto;gap:18px 28px}
+  .studio .txt figure{grid-row:1/4}
+  .studio .txt img{aspect-ratio:2/3;object-position:74% 62%}
+  .resto{display:contents}
+  .resto p{font-size:17px}
+  .resto p:first-child{grid-column:1}
   .studio h2,.disc h2,.track-bar h2{font-size:6.4vw}
   .boring{flex-wrap:nowrap}
   .boring strong{flex:none;font-size:6.4vw}
@@ -309,6 +318,9 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:#fff;box-shado
   .track-bar h2{font-size:42px}
   .filtri,.chips,.extra{column-gap:20px}
   .filtri button,.filtri a{font-size:15px}
+  .studio .txt{display:block}
+  .studio .txt figure{margin:24px 0}
+  .studio .primo{margin-top:18px}
   .studio{padding-top:64px;padding-bottom:64px;scroll-margin-top:30px}
   .contact{padding-top:64px;scroll-margin-top:30px}
   .consent{text-wrap:balance}
@@ -407,6 +419,25 @@ a.addEventListener('animationend',e=>{if(e.animationName==='via'){ev.forEach(x=>
   </div>
 </dialog>
 
+<section class="studio wrap" id="studio">
+  <div class="txt">
+    <h2>Studio</h2>
+    <p class="primo">Puccio Collodoro Architetti è uno studio di progettazione architettonica e comunicazione, con base a Palermo e Gela, che nasce dalla volontà dei due partner, Gianluca Puccio e Andrea Collodoro, di creare un luogo di ricerca e sperimentazione verso nuovi linguaggi espressivi applicati all'architettura e al design.</p>
+    <figure><img loading="lazy" src="persone/partner.webp" srcset="persone/partner-p.webp 800w, persone/partner.webp 1500w" sizes="(max-width:600px) 90vw, 44vw" width="1500" height="2250" alt="I due partner dello studio, Gianluca Puccio e Andrea Collodoro, accanto a una scala in metallo rosso"></figure>
+    <div class="resto">
+      <p>Il lavoro costante a contatto con diverse realtà consente uno sviluppo teorico, estetico e tecnologico capace di elaborare e realizzare prodotti a qualsiasi scala progettuale.</p>
+      <p>Il monitoraggio costante del processo produttivo, con particolare attenzione alla scelta dei materiali e alla cura dei dettagli, è uno dei principi fondanti dello Studio, che insieme al continuo dialogo con il cliente consente di ottenere un progetto identitario e sartoriale.</p>
+      <p>Lo Studio si occupa di progettazione architettonica in larga e piccola scala, dallo studio del paesaggio all'interior design, alla comunicazione visiva.</p>
+    </div>
+  </div>
+  <div class="people">
+    <div><figure><img loading="lazy" src="persone/gianluca-puccio.webp" alt="Gianluca Puccio"></figure><b>Gianluca Puccio</b><span>Socio fondatore</span></div>
+    <div><figure><img loading="lazy" src="persone/andrea-collodoro.webp" alt="Andrea Collodoro"></figure><b>Andrea Collodoro</b><span>Socio fondatore</span></div>
+    <div><figure><img loading="lazy" src="persone/giandomenico-cannistraro.webp" alt="Giandomenico Cannistraro"></figure><b>Giandomenico Cannistraro</b><span>Architetto</span></div>
+    <div><figure><img loading="lazy" src="persone/alessandra-licari.webp" alt="Alessandra Licari"></figure><b>Alessandra Licari</b><span>Architetto</span></div>
+  </div>
+</section>
+
 <section class="disc wrap">
   <h2>Dalla piccola alla&nbsp;grande&nbsp;scala.</h2>
   <ul class="voci" id="voci">
@@ -417,20 +448,9 @@ a.addEventListener('animationend',e=>{if(e.animationName==='via'){ev.forEach(x=>
   </ul>
 </section>
 
-<section class="studio wrap" id="studio">
-  <div class="txt">
-    <h2>Chi siamo</h2>
-    <p>Gianluca Puccio e Andrea Collodoro hanno fondato lo studio nel 2018, con sede a Palermo e Gela, come luogo di ricerca e sperimentazione verso nuovi linguaggi espressivi.</p>
-    <p>Monitoriamo con costanza il processo produttivo, con particolare attenzione alla scelta dei materiali e alla cura dei dettagli.</p>
-  </div>
-  <div class="people">
-    <div><figure><img loading="lazy" src="persone/gianluca-puccio.webp" alt="Gianluca Puccio"></figure><b>Gianluca Puccio</b><span>Socio fondatore</span></div>
-    <div><figure><img loading="lazy" src="persone/andrea-collodoro.webp" alt="Andrea Collodoro"></figure><b>Andrea Collodoro</b><span>Socio fondatore</span></div>
-    <div><figure><img loading="lazy" src="persone/giandomenico-cannistraro.webp" alt="Giandomenico Cannistraro"></figure><b>Giandomenico Cannistraro</b><span>Architetto</span></div>
-    <div><figure><img loading="lazy" src="persone/alessandra-licari.webp" alt="Alessandra Licari"></figure><b>Alessandra Licari</b><span>Architetto</span></div>
-  </div>
+<section class="studio wrap" id="press">
   <!-- articoli sui lavori dello studio: il nome è quello del progetto, il link porta all'articolo -->
-  <div class="press" id="press">
+  <div class="press">
     <h2>Press</h2>
     <ul>
       <li><h3>Ambiente Cucina</h3><p><a href="https://www.ambientecucinaweb.it/lanima-autentica-di-una-casa-palermitana/" target="_blank" rel="noopener">Casa Matì</a> <a href="https://www.ambientecucinaweb.it/le-funzioni-fluide-di-una-mini-casa/" target="_blank" rel="noopener">Dimora del Capo</a> <a href="https://www.ambientecucinaweb.it/un-bb-con-vista-nel-cuore-di-palermo/" target="_blank" rel="noopener">Pànto</a> <a href="https://www.ambientecucinaweb.it/superfici-soft-touch-in-un-open-space-a-palermo/" target="_blank" rel="noopener">Casa Medici</a> <a href="https://www.ambientecucinaweb.it/i-tre-colori-dellospitalita/" target="_blank" rel="noopener">Seaview Apartments</a></p></li>
