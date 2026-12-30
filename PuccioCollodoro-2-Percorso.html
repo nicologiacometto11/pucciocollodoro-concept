@@ -382,9 +382,10 @@ a.addEventListener('animationend',e=>{if(e.animationName==='via'){ev.forEach(x=>
 
 <section class="hero">
   <div class="foto">
-    <video id="film" muted loop playsinline preload="auto" poster="video/casa-mati.webp" aria-label="Video di Casa Matì, Palermo: soggiorno, cucina, bagni e camere">
-      <source src="video/casa-mati-telefono.mp4" type="video/mp4" media="(max-width:600px)">
-      <source src="video/casa-mati.mp4" type="video/mp4">
+    <!-- cinque video uniti in un file solo, così scorrono senza pause; il primo è Casa Matì -->
+    <video id="film" muted loop playsinline preload="auto" poster="video/casa-mati.webp" aria-label="Video degli interni progettati dallo studio: Casa Matì a Palermo e altri lavori">
+      <source src="video/apertura-telefono.mp4" type="video/mp4" media="(max-width:600px)">
+      <source src="video/apertura.mp4" type="video/mp4">
     </video>
     <button class="avvia" id="avvia" type="button" aria-label="Avvia il video" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></button>
     <script>
