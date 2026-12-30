@@ -59,7 +59,7 @@ img{display:block;max-width:100%}
 .hero{display:flex;flex-direction:column;height:100vh;min-height:560px;padding-top:80px}
 .hero .foto{position:relative;flex:1;min-height:0;overflow:hidden}
 .hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.08);animation:settle 2.4s cubic-bezier(.2,.7,.2,1) calc(var(--via) + .2s) forwards}
-/* tra un video e l'altro: verde salvia con il logo, che poi si dissolve sul video nuovo */
+/* tra un progetto e l'altro: verde salvia con il logo, che poi si dissolve sul video nuovo */
 .stacco{position:absolute;inset:0;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(14px,1.8vw,26px);background:var(--salvia);color:var(--mattone);opacity:0;pointer-events:none}
 .stacco .simbolo{width:auto;height:clamp(84px,11vw,170px);aspect-ratio:404/633}
 .stacco .nome{width:clamp(190px,21vw,330px);height:auto;aspect-ratio:1018/133}
@@ -404,8 +404,8 @@ a.addEventListener('animationend',e=>{if(e.animationName==='via'){ev.forEach(x=>
     tasto.onclick=()=>{inizia();prova()};
     ['touchend','click'].forEach(t=>document.addEventListener(t,prova,{passive:true}));
     document.addEventListener('visibilitychange',()=>{if(!document.hidden)prova()});
-    // il logo entra e si dissolve intorno ai secondi in cui cambia video (0 solo dal secondo giro). Se cambia il video vanno aggiornati
-    const CAMBI=[16.76,32.88,40.6,45.28,50],stacco=document.getElementById('stacco');let giro=false,prima=0,rif;
+    // il logo entra e si dissolve intorno ai secondi in cui cambia progetto (gli ultimi tre video sono uno solo) e quando si ricomincia (0 solo dal secondo giro). Se cambia il video vanno aggiornati
+    const CAMBI=[16.76,32.88,50],stacco=document.getElementById('stacco');let giro=false,prima=0,rif;
     const sfuma=()=>{const t=film.currentTime;if(t<prima-1)giro=true;prima=t;
       const v=Math.max(0,...(giro?[0,...CAMBI]:CAMBI).map(c=>Math.min(1,t<c?(t-c+.85)/.8:(c+1.95-t)/1.1)));
       stacco.style.opacity=v*v*(3-2*v);cancelAnimationFrame(rif);if(!film.paused)rif=requestAnimationFrame(sfuma)};
