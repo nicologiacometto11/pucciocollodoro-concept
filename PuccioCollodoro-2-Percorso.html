@@ -388,8 +388,8 @@ a.addEventListener('animationend',e=>{if(e.animationName==='via'){ev.forEach(x=>
   <div class="foto">
     <!-- cinque video uniti in un file solo, così scorrono senza pause; il primo è Casa Matì -->
     <video id="film" muted loop playsinline preload="auto" poster="video/casa-mati.webp" aria-label="Video degli interni progettati dallo studio: Casa Matì a Palermo e altri lavori">
-      <source src="video/apertura-telefono.mp4" type="video/mp4" media="(max-width:600px)">
-      <source src="video/apertura.mp4" type="video/mp4">
+      <source src="video/apertura-telefono.mp4?v=2" type="video/mp4" media="(max-width:600px)">
+      <source src="video/apertura.mp4?v=2" type="video/mp4">
     </video>
     <div class="stacco" id="stacco" aria-hidden="true"><svg class="simbolo"><use href="#logo-simbolo"/></svg><svg class="nome"><use href="#logo-nome"/></svg></div>
     <button class="avvia" id="avvia" type="button" aria-label="Avvia il video" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></button>
@@ -405,7 +405,7 @@ a.addEventListener('animationend',e=>{if(e.animationName==='via'){ev.forEach(x=>
     ['touchend','click'].forEach(t=>document.addEventListener(t,prova,{passive:true}));
     document.addEventListener('visibilitychange',()=>{if(!document.hidden)prova()});
     // il logo entra e si dissolve intorno ai secondi in cui cambia video (0 solo dal secondo giro). Se cambia il video vanno aggiornati
-    const CAMBI=[56.36,96.28,104,108.68,113.4],stacco=document.getElementById('stacco');let giro=false,prima=0,rif;
+    const CAMBI=[16.76,32.88,40.6,45.28,50],stacco=document.getElementById('stacco');let giro=false,prima=0,rif;
     const sfuma=()=>{const t=film.currentTime;if(t<prima-1)giro=true;prima=t;
       const v=Math.max(0,...(giro?[0,...CAMBI]:CAMBI).map(c=>Math.min(1,t<c?(t-c+.6)/.55:(c+1.2-t)/.7)));
       stacco.style.opacity=v*v*(3-2*v);cancelAnimationFrame(rif);if(!film.paused)rif=requestAnimationFrame(sfuma)};
