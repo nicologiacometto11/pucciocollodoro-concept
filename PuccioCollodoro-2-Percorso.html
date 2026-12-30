@@ -407,7 +407,7 @@ a.addEventListener('animationend',e=>{if(e.animationName==='via'){ev.forEach(x=>
     // il logo entra e si dissolve intorno ai secondi in cui cambia video (0 solo dal secondo giro). Se cambia il video vanno aggiornati
     const CAMBI=[16.76,32.88,40.6,45.28,50],stacco=document.getElementById('stacco');let giro=false,prima=0,rif;
     const sfuma=()=>{const t=film.currentTime;if(t<prima-1)giro=true;prima=t;
-      const v=Math.max(0,...(giro?[0,...CAMBI]:CAMBI).map(c=>Math.min(1,t<c?(t-c+.6)/.55:(c+1.2-t)/.7)));
+      const v=Math.max(0,...(giro?[0,...CAMBI]:CAMBI).map(c=>Math.min(1,t<c?(t-c+.85)/.8:(c+1.95-t)/1.1)));
       stacco.style.opacity=v*v*(3-2*v);cancelAnimationFrame(rif);if(!film.paused)rif=requestAnimationFrame(sfuma)};
     ['play','seeked'].forEach(e=>film.addEventListener(e,sfuma))})();
     </script>
