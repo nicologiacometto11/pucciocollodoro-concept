@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="inglese.js"></script>
 <title>Privacy policy — Puccio Collodoro Architetti</title>
 <meta name="description" content="Come lo studio Puccio Collodoro Architetti tratta i dati di chi visita il sito o scrive allo studio.">
 <link rel="preload" href="font/inter-tight.woff2" as="font" type="font/woff2" crossorigin>
@@ -19,8 +20,9 @@ a{color:var(--ruggine);text-underline-offset:4px}
 .logo{color:var(--mattone);display:flex;align-items:center;gap:12px}
 .simbolo{width:26px;height:40px;flex:none}
 .nome{width:168px;height:22px;flex:none}
-.torna{font-size:17px;font-weight:500;text-decoration:none;white-space:nowrap}
-.torna:hover{text-decoration:underline}
+.top nav{display:flex;gap:clamp(18px,2.2vw,34px)}
+.torna,.lingua{font-size:17px;font-weight:500;text-decoration:none;white-space:nowrap}
+.torna:hover,.lingua:hover{text-decoration:underline}
 h1{color:var(--mattone);font-weight:800;font-size:clamp(54px,9.6vw,190px);line-height:.95;letter-spacing:-.045em;margin:clamp(36px,5vw,80px) 0 .28em -.04em}
 .intro{font-size:clamp(22px,2.3vw,36px);line-height:1.3;letter-spacing:-.01em;max-width:34em;margin-bottom:clamp(36px,5vw,76px)}
 section{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:14px clamp(24px,4vw,64px);padding:clamp(24px,2.6vw,40px) 0;border-top:1px solid var(--linea)}
@@ -35,12 +37,14 @@ footer{padding-top:26px;padding-bottom:36px;border-top:1px solid var(--linea);ma
   section{grid-template-columns:1fr}
   .torna span{display:none}
 }
+/* sul telefono la lingua si cambia solo dal menu delle altre pagine */
+@media (max-width:600px){.lingua{display:none}}
 </style>
 </head>
 <body>
 <script src="logo.js"></script>
 <header class="top wrap">
-  <a class="torna" href="PuccioCollodoro-2-Percorso.html">← Torna <span>al sito</span></a>
+  <nav><a class="torna" href="PuccioCollodoro-2-Percorso.html">← Torna <span>al sito</span></a><a class="lingua" href="?lang=en" hreflang="en" lang="en" aria-label="English version">EN</a></nav>
   <a class="logo" href="PuccioCollodoro-2-Percorso.html" aria-label="Pucciocollodoro Architetti"><svg class="simbolo" aria-hidden="true"><use href="#logo-simbolo"/></svg><svg class="nome" aria-hidden="true"><use href="#logo-nome"/></svg></a>
 </header>
 <main class="wrap">

@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="inglese.js"></script>
 <title>Lavori in corso — Puccio Collodoro Architetti</title>
 <meta name="description" content="I progetti a cui lo studio Puccio Collodoro Architetti sta lavorando.">
 <link rel="preload" href="font/inter-tight.woff2" as="font" type="font/woff2" crossorigin>
@@ -67,19 +68,19 @@ footer span{padding:8px 0}
   .tre[aria-expanded="true"] i:nth-child(3){transform:translateY(-8px) rotate(-45deg)}
   .tre:focus-visible{outline:2px solid var(--ruggine)}
   .top nav{position:fixed;inset:0;z-index:-1;flex-direction:column;gap:0;padding:92px 20px 0;background:var(--salvia);visibility:hidden;opacity:0;transition:opacity .25s,visibility .25s}
-  .top nav a{padding:18px 0;border-bottom:1px solid var(--linea);color:var(--mattone);font-size:44px;line-height:1.1;letter-spacing:-.022em}
+  .top nav a{padding:min(18px,2.4svh) 0;border-bottom:1px solid var(--linea);color:var(--mattone);font-size:min(44px,7svh);line-height:1.1;letter-spacing:-.022em}
   .tre[aria-expanded="true"]+nav{visibility:visible;opacity:1}
   .elenco article{display:block}
   h2{margin-top:6px;font-size:28px}
 }
-PuccioCollodoro-2-Percorso.htmlmedia (prefers-reduced-motion:reduce){*{transition:none!important}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
 <script src="logo.js"></script>
 <header class="top wrap">
   <button class="tre" id="tre" type="button" aria-label="Apri il menu" aria-expanded="false" aria-controls="menu"><i></i><i></i><i></i></button>
-  <nav id="menu"><a href="PuccioCollodoro-2-Percorso.html">Home</a><a href="PuccioCollodoro-2-Percorso.html#lavori">Progetti</a><a href="PuccioCollodoro-2-Percorso.html#studio">Studio</a><a href="PuccioCollodoro-2-Percorso.html#press">Press</a><a href="PuccioCollodoro-2-Percorso.html#contatti">Contatti</a></nav>
+  <nav id="menu"><a href="PuccioCollodoro-2-Percorso.html">Home</a><a href="PuccioCollodoro-2-Percorso.html#lavori">Progetti</a><a href="PuccioCollodoro-2-Percorso.html#studio">Studio</a><a href="PuccioCollodoro-2-Percorso.html#press">Press</a><a href="PuccioCollodoro-2-Percorso.html#contatti">Contatti</a><a class="lingua" href="?lang=en" hreflang="en" lang="en" aria-label="English version">EN</a></nav>
   <a class="logo" href="PuccioCollodoro-2-Percorso.html" aria-label="Pucciocollodoro Architetti"><svg class="simbolo" aria-hidden="true"><use href="#logo-simbolo"/></svg><svg class="nome" aria-hidden="true"><use href="#logo-nome"/></svg></a>
 </header>
 <main class="wrap">

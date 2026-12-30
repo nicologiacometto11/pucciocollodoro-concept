@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="inglese.js"></script>
 <title>Puccio Collodoro Architetti — Concept 2 · Percorso</title>
 <link rel="preload" href="font/inter-tight.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="font/inter-tight.css">
@@ -266,7 +267,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:#fff;box-shado
   .tre[aria-expanded="true"] i:nth-child(3){transform:translateY(-8px) rotate(-45deg)}
   .tre:focus-visible{outline:2px solid var(--ruggine)}
   .top nav{position:fixed;inset:0;z-index:-1;flex-direction:column;gap:0;padding:92px 20px 0;background:var(--salvia);visibility:hidden;opacity:0;transition:opacity .25s,visibility .25s}
-  .top nav a{padding:18px 0;border-bottom:1px solid var(--linea);color:var(--mattone);font-size:44px;line-height:1.1;letter-spacing:-.022em}
+  .top nav a{padding:min(18px,2.4svh) 0;border-bottom:1px solid var(--linea);color:var(--mattone);font-size:min(44px,7svh);line-height:1.1;letter-spacing:-.022em}
   .tre[aria-expanded="true"]+nav{visibility:visible;opacity:1}
   .contact h2{font-size:12.4vw}
   .mail{font-size:7.4vw}
@@ -373,14 +374,14 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:#fff;box-shado
 (()=>{const a=document.getElementById('apertura'),ev=['pointerdown','wheel','touchmove','keydown'];
 const salta=()=>{a.classList.add('salta');document.documentElement.style.setProperty('--via','0s');ev.forEach(e=>removeEventListener(e,salta))};
 ev.forEach(e=>addEventListener(e,salta,{passive:true}));
-// chi arriva da un link a una sezione, o torna da un'altra pagina del sito, non la rivede
-if(location.hash||/\/(in-corso|privacy)\.html/.test(document.referrer)){document.documentElement.style.setProperty('--via','0s');a.remove();ev.forEach(e=>removeEventListener(e,salta))}
+// chi arriva da un link a una sezione, torna da un'altra pagina del sito o cambia lingua, non la rivede
+if(location.hash||/\/(in-corso|privacy|PuccioCollodoro-2-Percorso)\.html/.test(document.referrer)){document.documentElement.style.setProperty('--via','0s');a.remove();ev.forEach(e=>removeEventListener(e,salta))}
 a.addEventListener('animationend',e=>{if(e.animationName==='via'){ev.forEach(x=>removeEventListener(x,salta));a.remove()}})})();
 </script>
 
 <header class="top wrap" id="top">
   <button class="tre" id="tre" type="button" aria-label="Apri il menu" aria-expanded="false" aria-controls="menu"><i></i><i></i><i></i></button>
-  <nav id="menu"><a href="#">Home</a><a href="#lavori">Progetti</a><a href="#studio">Studio</a><a href="#press">Press</a><a href="#contatti">Contatti</a></nav>
+  <nav id="menu"><a href="#">Home</a><a href="#lavori">Progetti</a><a href="#studio">Studio</a><a href="#press">Press</a><a href="#contatti">Contatti</a><a class="lingua" href="?lang=en" hreflang="en" lang="en" aria-label="English version">EN</a></nav>
   <a class="logo" href="#" aria-label="Pucciocollodoro Architetti"><svg class="simbolo" aria-hidden="true"><use href="#logo-simbolo"/></svg><svg class="nome" aria-hidden="true"><use href="#logo-nome"/></svg></a>
 </header>
 
@@ -686,7 +687,7 @@ const POSTA='info@pucciocollodoro.it',modulo=document.getElementById('form'),esi
 modulo.onsubmit=async e=>{
   e.preventDefault();
   if(!modulo.checkValidity()){esito.textContent='Compila nome, email e la casella della privacy per inviare.';modulo.querySelector(':invalid').focus();return}
-  const d=Object.fromEntries(new FormData(modulo)),tasto=modulo.querySelector('.send'),oggetto=`Richiesta dal sito: ${d.nome}`;
+  const d=Object.fromEntries(new FormData(modulo)),tasto=modulo.querySelector('.send'),oggetto=`${EN?'Website enquiry':'Richiesta dal sito'}: ${d.nome}`;
   if(d._honey)return; // campo nascosto: lo riempiono solo i robot
   tasto.disabled=true;esito.textContent='Invio in corso…';
   try{
@@ -696,7 +697,7 @@ modulo.onsubmit=async e=>{
     modulo.reset();esito.textContent='Grazie, la richiesta è partita. Ti rispondiamo per email.';
   }catch{
     const a=document.createElement('a');a.textContent='Mandala per email';
-    a.href=`mailto:${POSTA}?subject=${encodeURIComponent(oggetto)}&body=${encodeURIComponent(`${d.msg}\n\nTipo di progetto: ${d.tipo}\n${d.nome}\n${d.email}`)}`;
+    a.href=`mailto:${POSTA}?subject=${encodeURIComponent(oggetto)}&body=${encodeURIComponent(`${d.msg}\n\n${EN?'Type of project':'Tipo di progetto'}: ${d.tipo}\n${d.nome}\n${d.email}`)}`;
     esito.replaceChildren('L\'invio non è riuscito. ',a,': il testo è già pronto.');
   }
   tasto.disabled=false;
