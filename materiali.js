@@ -1,4 +1,4 @@
-/* Materiali usati in ogni progetto, condivisi da Materia e Percorso. */
+/* Materiali usati in ogni progetto. */
 const MATERIALI={rovere:'Legno',marmo:'Marmo',pietra:'Pietra',resina:'Resina',ceramica:'Ceramica',metallo:'Metallo'};
 // note sull'uso dei materiali, riprese dalle schede dei progetti sul sito
 const USO={

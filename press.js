@@ -1,4 +1,4 @@
-/* PRESS: premi e pubblicazioni della sezione Press di Percorso. Per aggiornarla basta cambiare questo file.
+/* PRESS: premi e pubblicazioni della sezione Press. Per aggiornarla basta cambiare questo file.
    Premi: n = denominazione, p = riga sotto, link = pagina ufficiale ('' se non c'è), logo = logo o grafica ufficiale,
           foto = foto del progetto premiato (si vede solo finché il premio è uno). */
 const PREMI=[

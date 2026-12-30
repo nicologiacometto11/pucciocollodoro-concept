@@ -1,4 +1,4 @@
-/* INGLESE: la versione inglese di Percorso, Lavori in corso e Privacy. Si apre con ?lang=en.
+/* INGLESE: la versione inglese di tutto il sito. Si apre con ?lang=en.
    Per aggiungere un testo si scrive qui: "frase italiana":"English sentence". Se una frase non c'è, resta in italiano.
    Progetto nuovo: la descrizione va in PROGETTI_EN e le note sui materiali in USO_EN, con lo stesso id di progetti.js. */
 const EN=new URLSearchParams(location.search).get('lang')==='en';
@@ -46,6 +46,8 @@ const TESTI_EN={
  "Lavori in corso — Puccio Collodoro Architetti":"In progress — Puccio Collodoro Architetti","← Tutti i progetti":"← All projects","Immagine precedente":"Previous image","Immagine successiva":"Next image",
  "Città":"City","Nome del progetto":"Project name","Didascalia della prima immagine":"Caption of the first image","Didascalia della seconda immagine":"Caption of the second image",
  "I progetti a cui lo studio Puccio Collodoro Architetti sta lavorando.":"The projects Puccio Collodoro Architetti is working on.",
+ // pagina non trovata
+ "Pagina non trovata — Puccio Collodoro Architetti":"Page not found — Puccio Collodoro Architetti","Pagina non trovata":"Page not found","Vai al sito":"Go to the site",
  // privacy
  "Come lo studio Puccio Collodoro Architetti tratta i dati di chi visita il sito o scrive allo studio.":"How Puccio Collodoro Architetti handles the data of people who visit the site or write to the studio.",
  "← Torna":"← Back","al sito":"to the site",
