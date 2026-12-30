@@ -71,23 +71,11 @@ img{display:block;max-width:100%}
 @keyframes settle{to{transform:scale(1)}}
 @keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
 
-/* intro */
-.intro{padding-top:clamp(90px,12vw,170px);padding-bottom:clamp(60px,8vw,110px);display:grid;grid-template-columns:1.4fr 1fr;gap:48px;align-items:end}
-.intro h2{color:var(--mattone);font-family:var(--disp);font-weight:500;font-size:clamp(36px,5vw,84px);line-height:1;letter-spacing:-.022em;max-width:16ch}
-.intro p{max-width:44ch}
-/* pc: titolo su due righe a tutta larghezza, testo sotto */
-@media (min-width:601px){
-  .intro{grid-template-columns:1fr;gap:clamp(26px,2.6vw,44px);padding-top:clamp(64px,7vw,116px);padding-bottom:clamp(20px,2.4vw,40px)}
-  .intro h2{max-width:none;font-size:min(7.4vw,148px)}
-  .intro h2 span{display:block;white-space:nowrap}
-  .intro p{max-width:none;font-size:clamp(19px,1.75vw,32px);line-height:1.4;text-wrap:balance}
-}
-
 /* percorso orizzontale */
 .track-sec{position:relative}
 .track-stick{display:flex;flex-direction:column;justify-content:center;padding:84px 0 60px;--h:clamp(280px,calc(100vh - 412px),760px)}
 .track-bar{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;margin-bottom:22px}
-.track-bar h3{color:var(--ruggine);font-family:var(--disp);font-weight:500;font-size:22px}
+.track-bar h2{color:var(--ruggine);font-family:var(--disp);font-weight:500;font-size:22px}
 .chips{display:flex;gap:6px;flex-wrap:wrap}
 .chips button{font:inherit;font-size:14px;color:var(--ruggine);background:transparent;border:1px solid var(--ruggine);padding:7px 14px;border-radius:4px;cursor:pointer}
 .chips button[aria-pressed="true"]{background:var(--ruggine);color:#fff}
@@ -111,7 +99,7 @@ img{display:block;max-width:100%}
 .track.drag{cursor:grabbing;user-select:none}
 .track.drag .card{pointer-events:none}
 .bar-r{display:flex;align-items:center;gap:20px;flex:1 0 100%;min-width:0}
-@media (min-width:1380px){.track-bar{flex-wrap:nowrap}.track-bar h3{flex:0 0 250px}.bar-r{flex:1}}
+@media (min-width:1380px){.track-bar{flex-wrap:nowrap}.track-bar h2{flex:0 0 250px}.bar-r{flex:1}}
 .arrows{display:flex;gap:8px}
 .arrows button{width:44px;height:44px;border-radius:50%;border:1px solid var(--ruggine);background:none;color:var(--ruggine);font-size:18px;line-height:1;cursor:pointer;transition:background .2s,color .2s}
 .arrows button:hover:not(:disabled){background:var(--ruggine);color:#fff}
@@ -333,20 +321,18 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:#fff;box-shado
 /* telefono: titoli tutti della stessa misura, meno vuoti tra le sezioni */
 /* finestre a metà schermo e tablet: i testi usano tutta la larghezza */
 @media (min-width:601px) and (max-width:900px){
-  .intro p{font-size:clamp(19px,2.8vw,24px)}
   .studio .txt{grid-template-columns:1fr 1fr}
   .studio .txt h2{grid-column:1/-1}
-  .studio h2,.corso h2,.disc h2{font-size:6.4vw}
+  .studio h2,.corso h2,.disc h2,.track-bar h2{font-size:6.4vw}
+  .track-bar h2{color:var(--mattone);line-height:1.05;letter-spacing:-.022em}
   .boring{flex-wrap:nowrap}
   .boring strong{flex:none;font-size:6.4vw}
   .contact h2{font-size:7.4vw}
 }
 @media (max-width:600px){
-  .intro{padding-top:56px;padding-bottom:0;gap:20px}
-  .intro h2{font-size:42px}
   .track-stick{padding-top:72px;padding-bottom:48px}
   .track-bar{gap:18px}
-  .track-bar h3{color:var(--mattone);font-size:10.4vw;line-height:1.05;letter-spacing:-.022em}
+  .track-bar h2{color:var(--mattone);font-size:min(42px,9.7vw);line-height:1.05;letter-spacing:-.022em}
   /* filtri su una riga sola, si scorrono col dito fino al bordo */
   .bar-r,.filtri{width:100%}
   .chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -20px;padding:0 20px}
@@ -419,18 +405,13 @@ a.addEventListener('animationend',e=>{if(e.animationName==='via'){ev.forEach(x=>
   </div>
 </section>
 
-<section class="intro wrap">
-  <h2><span>Dal 2018, tra Palermo e Gela,</span> <span>un cantiere alla volta.</span></h2>
-  <p>Riportiamo alla luce la pietra nascosta da interventi passati, disegniamo arredi su misura, curiamo la scelta dei materiali e i dettagli. Sfoglia i nostri lavori, dal più recente.</p>
-</section>
-
 <section class="track-sec" id="lavori">
   <div class="track-stick">
     <div class="track-bar wrap">
-      <h3 id="trackTitle">Lavori</h3>
+      <h2 id="trackTitle">Progetti</h2>
       <div class="bar-r"><div class="filtri"><div class="chips" id="chips" role="group" aria-label="Filtra per tipologia"></div><div class="chips mat-riga"><button type="button" id="matTasto" aria-expanded="false" aria-controls="matApri"></button><div class="mat-apri" id="matApri"><div class="chips" id="chipsMat" role="group" aria-label="Filtra per materiale"></div></div></div></div><div class="arrows"><button type="button" id="tPrev" aria-label="Lavori precedenti">←</button><button type="button" id="tNext" aria-label="Lavori successivi">→</button></div></div>
     </div>
-    <div class="track" id="track" role="group" aria-label="Lavori"></div>
+    <div class="track" id="track" role="group" aria-label="Progetti"></div>
     <div class="progress" aria-hidden="true"><i id="prog"></i></div>
     <div class="years wrap" id="years" role="group" aria-label="Vai all'anno"></div>
   </div>
@@ -616,7 +597,7 @@ function filtra(){
 stato();
 // il titolo segue gli anni dei lavori visibili
 function title(){const ys=vis().map(p=>p.y),a=Math.max(...ys),z=Math.min(...ys);
-  document.getElementById('trackTitle').textContent='Lavori '+(a===z?a:a+' – '+z)}
+  document.getElementById('trackTitle').textContent='Progetti '+(a===z?a:a+' – '+z)}
 title();
 
 // striscia orizzontale indipendente: la pagina continua a scorrere in verticale normalmente
