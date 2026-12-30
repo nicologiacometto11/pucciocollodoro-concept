@@ -163,6 +163,7 @@ dialog[open]{animation:pop .45s cubic-bezier(.2,.7,.2,1)}
 .studio .txt figure{grid-column:2;grid-row:1/4}
 .studio .txt img{display:block;width:100%;height:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 62%;background:var(--linea)}
 .studio .primo{font-size:clamp(20px,2.05vw,42px);line-height:1.35;letter-spacing:-.01em;text-wrap:pretty}
+.primo b{display:block;margin-bottom:.7em;font-size:clamp(16px,1.2vw,22px);font-weight:700;letter-spacing:.08em;text-transform:uppercase}
 .resto{display:grid;gap:14px;font-size:clamp(17px,1.3vw,26px);max-width:62ch;text-wrap:pretty}
 .people{display:grid;grid-template-columns:repeat(4,1fr);gap:28px clamp(10px,1.4vw,20px)}
 /* ritratti scontornati: il colore è quello della cornice, uguale per tutti */
@@ -422,7 +423,7 @@ a.addEventListener('animationend',e=>{if(e.animationName==='via'){ev.forEach(x=>
 <section class="studio wrap" id="studio">
   <div class="txt">
     <h2>Studio</h2>
-    <p class="primo">Puccio Collodoro Architetti è uno studio di progettazione architettonica e comunicazione, con base a Palermo e Gela, che nasce dalla volontà dei due partner, Gianluca Puccio e Andrea Collodoro, di creare un luogo di ricerca e sperimentazione verso nuovi linguaggi espressivi applicati all'architettura e al design.</p>
+    <p class="primo"><b>Puccio Collodoro Architetti</b> È uno studio di progettazione architettonica e comunicazione, con base a Palermo e Gela, che nasce dalla volontà dei due partner, Gianluca Puccio e Andrea Collodoro, di creare un luogo di ricerca e sperimentazione verso nuovi linguaggi espressivi applicati all'architettura e al design.</p>
     <figure><img loading="lazy" src="persone/partner.webp" srcset="persone/partner-p.webp 800w, persone/partner.webp 1500w" sizes="(max-width:600px) 90vw, 44vw" width="1500" height="2250" alt="I due partner dello studio, Gianluca Puccio e Andrea Collodoro, accanto a una scala in metallo rosso"></figure>
     <div class="resto">
       <p>Il lavoro costante a contatto con diverse realtà consente uno sviluppo teorico, estetico e tecnologico capace di elaborare e realizzare prodotti a qualsiasi scala progettuale.</p>
