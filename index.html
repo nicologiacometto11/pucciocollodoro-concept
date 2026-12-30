@@ -66,6 +66,7 @@ img{display:block;max-width:100%}
 .apertura span{display:block;width:max-content;margin-left:-.04em;white-space:nowrap;font-weight:400;font-size:.77em;line-height:.86;clip-path:inset(-10% 100% -10% 0);animation:scopri .75s cubic-bezier(.6,0,.2,1) .15s forwards}
 .apertura span+span{font-weight:800;font-size:1em;animation-delay:.65s}
 .apertura.salta{display:none}
+.nascosta *{animation-play-state:paused!important}
 @keyframes scopri{to{clip-path:inset(-10% -5% -10% 0)}}
 @keyframes via{to{opacity:0;visibility:hidden}}
 
@@ -388,8 +389,12 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:#fff;box-shado
 (()=>{const a=document.getElementById('apertura'),ev=['pointerdown','wheel','touchmove','keydown'];
 const salta=()=>{a.classList.add('salta');document.documentElement.style.setProperty('--via','0s');ev.forEach(e=>removeEventListener(e,salta))};
 ev.forEach(e=>addEventListener(e,salta,{passive:true}));
-// chi arriva da un link a una sezione, torna da un'altra pagina del sito o cambia lingua, non la rivede
-if(location.hash||document.referrer.startsWith(new URL('.',location.href).href)){document.documentElement.style.setProperty('--via','0s');a.remove();ev.forEach(e=>removeEventListener(e,salta))}
+// chi torna da un'altra pagina del sito, cambia lingua o usa il tasto indietro non la rivede; chi apre un link o ricarica sì
+const tipo=performance.getEntriesByType('navigation')[0]?.type;
+if(tipo==='back_forward'||tipo!=='reload'&&document.referrer.startsWith(new URL('.',location.href).href)){document.documentElement.style.setProperty('--via','0s');a.remove();ev.forEach(e=>removeEventListener(e,salta))}
+// aperta in una scheda in secondo piano: le animazioni aspettano che la si guardi
+const aspetta=()=>document.documentElement.classList.toggle('nascosta',document.hidden);
+if(document.hidden){aspetta();document.addEventListener('visibilitychange',aspetta,{once:true})}
 a.addEventListener('animationend',e=>{if(e.animationName==='via'){ev.forEach(x=>removeEventListener(x,salta));a.remove()}})})();
 </script>
 
