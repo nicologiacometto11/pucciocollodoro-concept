@@ -173,16 +173,26 @@ dialog[open]{animation:pop .45s cubic-bezier(.2,.7,.2,1)}
 .people div:hover img{scale:1.04}
 .people b{display:block;font-family:var(--disp);font-weight:600;font-size:clamp(18px,1.6vw,24px);letter-spacing:-.01em;margin-top:14px;line-height:1.15}
 .people span{font-size:15px}
-.press ul{list-style:none;margin:clamp(20px,2.6vw,38px) 0 0;padding:0}
-.press li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:8px clamp(24px,4vw,64px);align-items:baseline;padding:clamp(14px,1.35vw,20px) 0;border-top:1px solid var(--linea)}
-.press li:last-child{padding-bottom:0}
-.press h3{color:var(--mattone);font-family:var(--disp);font-weight:400;font-size:clamp(30px,3.3vw,56px);line-height:1.05;letter-spacing:-.03em;transition:font-weight .35s}
-@media(hover:hover){.press li:hover h3{font-weight:800}}
-.press p{display:flex;flex-wrap:wrap;gap:6px 22px}
-.press a{color:var(--ruggine);text-decoration:underline;text-decoration-color:transparent;text-underline-offset:4px;transition:text-decoration-color .2s}
-.press a::after{content:"↗\FE0E";margin-left:4px;font-size:.8em}
-.press a:focus-visible{text-decoration-color:currentColor}
-@media(hover:hover){.press a:hover{text-decoration-color:currentColor}}
+/* press: due gallerie sulla stessa griglia, immagini tutte in verticale come copertine */
+.press h3{color:var(--mattone);font-family:var(--disp);font-weight:500;font-size:clamp(26px,2.5vw,44px);line-height:1.1;letter-spacing:-.02em;margin:clamp(24px,2.6vw,42px) 0 clamp(16px,1.6vw,26px);scroll-margin-top:100px}
+.galleria+h3{border-top:1px solid var(--linea);margin-top:clamp(40px,4.4vw,72px);padding-top:clamp(28px,3vw,48px)}
+.galleria{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(28px,3.2vw,52px) var(--vuoto);--vuoto:clamp(12px,2vw,32px)}
+.galleria a,.galleria div{display:block;color:var(--testo);text-decoration:none}
+.galleria figure{position:relative;overflow:hidden;aspect-ratio:4/5;background:var(--linea)}
+.galleria img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:scale .9s cubic-bezier(.2,.7,.2,1)}
+.galleria .logo img{inset:24%;width:52%;height:52%;object-fit:contain}
+.galleria b{display:block;margin-top:14px;font-size:clamp(15px,1.15vw,20px);font-weight:700;line-height:1.25;letter-spacing:.05em;text-transform:uppercase;color:var(--ruggine);overflow-wrap:anywhere}
+.galleria span{display:block;margin-top:3px;font-size:clamp(15px,1.1vw,19px);line-height:1.35}
+.galleria a span::after{content:"\a0↗\FE0E";font-size:.8em;color:var(--ruggine)}
+@media(hover:hover){.galleria a:hover img{scale:1.04}.galleria a:hover b{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}}
+/* un premio solo: accanto al logo c'è il progetto premiato, così la riga è piena */
+.galleria .foto{display:none}
+#premi li:only-child{grid-column:1/-1}
+#premi li:only-child>*{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:var(--vuoto)}
+#premi li:only-child .foto{display:block;grid-column:2/-1;aspect-ratio:auto}
+#premi li:only-child :is(b,span){grid-column:1/-1}
+.tutte{display:block;margin:clamp(28px,3vw,44px) auto 0;padding:12px 0;border:0;background:none;font:inherit;font-size:16px;text-transform:uppercase;letter-spacing:.01em;color:var(--testo);cursor:pointer;text-decoration:underline;text-decoration-color:var(--mattone);text-decoration-thickness:2px;text-underline-offset:6px}
+@media(hover:hover){.tutte:hover{color:var(--ruggine)}}
 .boring{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;border-top:1px solid var(--linea);padding-top:40px;margin-top:20px}
 .boring strong{font-family:var(--disp);font-weight:500;font-size:clamp(40px,6.4vw,104px);letter-spacing:-.03em;line-height:1;color:var(--mattone)}
 .boring p{max-width:40ch}
@@ -256,10 +266,6 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:#fff;box-shado
   .tre[aria-expanded="true"]+nav{visibility:visible;opacity:1}
   .contact h2{font-size:12.4vw}
   .mail{font-size:7.4vw}
-  .press h3{font-size:34px}
-  .press li{grid-template-columns:1fr;padding:18px 0}
-  .press p{gap:0 20px}
-  .press a{padding:8px 0}
   .disc{padding-top:56px;padding-bottom:56px}
   .studio h2{font-size:42px}
   /* discipline: ogni foto sta sotto la sua parola, sempre visibile */
@@ -315,6 +321,14 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:#fff;box-shado
   #matTasto{letter-spacing:0}
   #matTasto.scelto span{display:none}
   #matTasto em{margin-left:0;text-decoration:underline;text-decoration-color:var(--mattone);text-decoration-thickness:2px}
+}
+/* finestre strette e telefono: due colonne; se l'ultima resta da sola occupa tutta la riga */
+@media (max-width:700px){
+  .galleria{grid-template-columns:1fr 1fr;--vuoto:12px}
+  #premi li:only-child>*{grid-template-columns:1fr 1fr}
+  .galleria b{letter-spacing:.02em}
+  #pubblicazioni li:last-child:nth-child(odd){grid-column:1/-1}
+  #pubblicazioni li:last-child:nth-child(odd) figure{aspect-ratio:8/5}
 }
 @media (max-width:600px){
   .track-stick{padding-top:72px;padding-bottom:48px}
@@ -453,19 +467,14 @@ a.addEventListener('animationend',e=>{if(e.animationName==='via'){ev.forEach(x=>
 </section>
 
 <section class="studio wrap" id="press">
-  <!-- articoli sui lavori dello studio: il nome è quello del progetto, il link porta all'articolo -->
+  <!-- premi e pubblicazioni stanno in press.js -->
   <div class="press">
     <h2>Press</h2>
-    <ul>
-      <li><h3>Ambiente Cucina</h3><p><a href="https://www.ambientecucinaweb.it/lanima-autentica-di-una-casa-palermitana/" target="_blank" rel="noopener">Casa Matì</a> <a href="https://www.ambientecucinaweb.it/le-funzioni-fluide-di-una-mini-casa/" target="_blank" rel="noopener">Dimora del Capo</a> <a href="https://www.ambientecucinaweb.it/un-bb-con-vista-nel-cuore-di-palermo/" target="_blank" rel="noopener">Pànto</a> <a href="https://www.ambientecucinaweb.it/superfici-soft-touch-in-un-open-space-a-palermo/" target="_blank" rel="noopener">Casa Medici</a> <a href="https://www.ambientecucinaweb.it/i-tre-colori-dellospitalita/" target="_blank" rel="noopener">Seaview Apartments</a></p></li>
-      <li><h3>Floornature</h3><p><a href="https://www.floornature.com/pucciocollodoro-architetti-designs-casa-mura-gela-sicily-pen-17081/" target="_blank" rel="noopener">Casa Mura</a> <a href="https://www.floornature.com/pucciocollodoro-architetti-panto-ndash-rooftop-boutique-room-16299/" target="_blank" rel="noopener">Pànto</a> <a href="https://www.floornature.com/puccio-collodoro-architetti-minimalist-pop-project-melania-c-15718/" target="_blank" rel="noopener">Melania Caruso</a> <a href="https://www.floornature.com/pucciocollodoro-architetti-interior-design-gran-cafe-torino-15534/" target="_blank" rel="noopener">Gran Cafè Torino</a> <a href="https://www.floornature.com/seaview-apartments-interior-design-project-palermo-pucciocol-15218/" target="_blank" rel="noopener">Seaview Apartments</a></p></li>
-      <li><h3>Area</h3><p><a href="https://www.area-arch.it/dimora-del-capo-by-puccio-collodoro-architetti/" target="_blank" rel="noopener">Dimora del Capo</a></p></li>
-      <li><h3>ARKT</h3><p><a href="https://arkt.space/en/unforgattable-a-new-conceptual-project-by-puccio-collodoro-architetti/" target="_blank" rel="noopener">Unforgettable</a> <a href="https://arkt.space/en/smorta-tatto-from-an-ordinary-cellar-to-an-extraordinary-creative-space/" target="_blank" rel="noopener">Smorta Tattoo</a> <a href="https://arkt.space/en/ciccios-burger/" target="_blank" rel="noopener">Ciccio's Burger</a> <a href="https://arkt.space/en/casa-floro-modernity-and-elegance-in-a-70s-residence/" target="_blank" rel="noopener">Casa Floro</a> <a href="https://arkt.space/en/dimora-del-capo-refined-holiday-space-in-the-heart-of-palermo/" target="_blank" rel="noopener">Dimora del Capo</a> <a href="https://arkt.space/en/a-hi-tech-medical-office-in-the-heart-of-palermo/" target="_blank" rel="noopener">Studio Medico Ferro</a> <a href="https://arkt.space/en/levante-house-between-sky-and-sea/" target="_blank" rel="noopener">Casa Levante</a> <a href="https://arkt.space/en/donna-vitina-cucina-mediterranea/" target="_blank" rel="noopener">Donna Vitina</a> <a href="https://arkt.space/en/renovating-an-old-workshop-in-minimal-pop-style/" target="_blank" rel="noopener">Another Burger</a></p></li>
-      <li><h3>HomeWorldDesign</h3><p><a href="https://homeworlddesign.com/panto-rooftop-boutique-rooms-by-puccio-collodoro-architetti/" target="_blank" rel="noopener">Pànto</a> <a href="https://homeworlddesign.com/sea-view-apartments-palermo-puccio-collodoro-architetti/" target="_blank" rel="noopener">Seaview Apartments</a></p></li>
-      <li><h3>FoodInSpace</h3><p><a href="https://www.foodinspace.net/project/gran-caffe-torino-palermo-italy/" target="_blank" rel="noopener">Gran Cafè Torino</a> <a href="https://www.foodinspace.net/project/guacamholy-palermo-italy/" target="_blank" rel="noopener">Guacamholy Mexi.Co</a></p></li>
-      <li><h3>ARQA</h3><p><a href="https://arqa.com/arqa-comunidad/gran-caffe-torino.html" target="_blank" rel="noopener">Gran Cafè Torino</a> <a href="https://arqa.com/arqa-comunidad/sea-view-appartaments.html" target="_blank" rel="noopener">Seaview Apartments</a></p></li>
-      <li><h3>e-architect</h3><p><a href="https://www.e-architect.com/italy/seaview-apartments-in-palermo-sicily" target="_blank" rel="noopener">Seaview Apartments</a></p></li>
-    </ul>
+    <h3>Premi e riconoscimenti</h3>
+    <ul class="galleria" id="premi"></ul>
+    <h3 id="pubTitolo">Pubblicazioni</h3>
+    <ul class="galleria" id="pubblicazioni"></ul>
+    <button type="button" class="tutte" id="tutte" aria-expanded="false" aria-controls="pubblicazioni"></button>
   </div>
   <div class="boring">
     <strong>No boring people.</strong>
@@ -509,6 +518,7 @@ a.addEventListener('animationend',e=>{if(e.animationName==='via'){ev.forEach(x=>
 <script src="progetti.js?v=2"></script>
 <script src="foto.js?v=2"></script>
 <script src="materiali.js?v=2"></script>
+<script src="press.js"></script>
 <script>
 // menu del telefono
 const tre=document.getElementById('tre'),menu=v=>{tre.setAttribute('aria-expanded',v);tre.setAttribute('aria-label',v?'Chiudi il menu':'Apri il menu');document.documentElement.style.overflow=v?'hidden':''};
@@ -638,6 +648,15 @@ addEventListener('keydown',e=>{if(!dlg.open)return;if(e.key==='ArrowRight')step(
 document.getElementById('close').onclick=()=>dlg.close();
 dlg.addEventListener('close',()=>{document.documentElement.style.overflow=''});
 dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+
+// press: premi e pubblicazioni da press.js; delle pubblicazioni all'inizio se ne vedono sei
+const voceP=(l,fig,n,p)=>{const t=l?'a':'div';return `<li><${t}${l?` href="${l}" target="_blank" rel="noopener"`:''}>${fig}<b>${n}</b><span>${p}</span></${t}></li>`};
+document.getElementById('premi').innerHTML=PREMI.map(x=>voceP(x.link,`<figure class="logo"><img loading="lazy" src="${x.logo}" alt=""></figure>${x.foto?`<figure class="foto"><img loading="lazy" src="${x.foto}" alt=""></figure>`:''}`,x.n,x.p)).join('');
+const pubb=document.getElementById('pubblicazioni'),tutte=document.getElementById('tutte');
+pubb.innerHTML=PUBBLICAZIONI.map(x=>voceP(x.link,`<figure><img loading="lazy" src="${x.img}" alt=""></figure>`,x.r,x.p)).join('');
+const mostraP=v=>{[...pubb.children].forEach((l,i)=>l.hidden=!v&&i>5);tutte.setAttribute('aria-expanded',v);tutte.textContent=v?'Mostra meno':`Tutte le pubblicazioni (${PUBBLICAZIONI.length})`};
+tutte.hidden=PUBBLICAZIONI.length<7;mostraP(false);
+tutte.onclick=()=>{const v=tutte.getAttribute('aria-expanded')!=='true';mostraP(v);if(!v)document.getElementById('pubTitolo').scrollIntoView()};
 
 // discipline: col mouse (o da tastiera) si accende la parola indicata, su telefono quella a metà schermo
 const voci=[...document.querySelectorAll('.voce')],stretto=matchMedia('(max-width:600px)');
