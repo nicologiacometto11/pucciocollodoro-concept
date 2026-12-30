@@ -73,38 +73,33 @@ img{display:block;max-width:100%}
 
 /* percorso orizzontale */
 .track-sec{position:relative}
-.track-stick{display:flex;flex-direction:column;justify-content:center;padding:84px 0 60px;--h:clamp(280px,calc(100vh - 412px),760px)}
-.track-bar{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;margin-bottom:22px}
-.track-bar h2{color:var(--ruggine);font-family:var(--disp);font-weight:500;font-size:22px}
-.chips{display:flex;gap:6px;flex-wrap:wrap}
-.chips button{font:inherit;font-size:14px;color:var(--ruggine);background:transparent;border:1px solid var(--ruggine);padding:7px 14px;border-radius:4px;cursor:pointer}
-.chips button[aria-pressed="true"]{background:var(--ruggine);color:#fff}
-.chips button:disabled{opacity:.35;cursor:default}
-.filtri{display:grid;gap:8px;min-width:0;flex:1}
-/* il filtro dei materiali si apre di fianco al suo bottone, senza spostare il resto */
-.mat-riga,.mat-apri .chips{flex-wrap:nowrap}
-.mat-riga{overflow-x:auto;scrollbar-width:none}
-.mat-riga::-webkit-scrollbar{display:none}
-.mat-riga button{flex:none;white-space:nowrap}
-.mat-riga button:focus-visible{outline:2px solid currentColor;outline-offset:-5px}
-.mat-apri{flex:none;display:grid;grid-template-columns:0fr;visibility:hidden;opacity:0;transition:grid-template-columns .5s cubic-bezier(.2,.7,.2,1),opacity .3s,visibility 0s .5s}
-.mat-apri .chips{min-width:0;overflow:hidden}
-#matTasto[aria-expanded="true"]+.mat-apri{grid-template-columns:1fr;visibility:visible;opacity:1;transition:grid-template-columns .5s cubic-bezier(.2,.7,.2,1),opacity .3s .1s}
-#matTasto.scelto{background:var(--ruggine);color:#fff}
-/* freccetta: a destra si apre, a sinistra si richiude */
-#matTasto::after{content:"";display:inline-block;width:7px;height:7px;margin:0 2px 1px 9px;border:solid currentColor;border-width:1.6px 1.6px 0 0;transform:rotate(45deg);transition:transform .4s cubic-bezier(.2,.7,.2,1),margin .4s}
-#matTasto[aria-expanded="true"]::after{transform:rotate(225deg);margin:0 -1px 1px 12px}
+.track-stick{display:flex;flex-direction:column;justify-content:center;padding:84px 0 60px;--h:clamp(280px,calc(100vh - 376px),820px)}
+.track-bar{display:flex;justify-content:space-between;align-items:center;gap:clamp(10px,1.2vw,18px) 20px;flex-wrap:wrap;margin-bottom:24px}
+.track-bar h2{color:var(--mattone);font-family:var(--disp);font-weight:500;font-size:clamp(34px,4.6vw,72px);letter-spacing:-.022em;line-height:1.02}
+/* filtri: solo testo, tutti su una riga; se lo spazio non basta vanno a capo Materiale e Lavori in corso insieme */
+.filtri{flex:1 0 100%;display:flex;flex-wrap:wrap;gap:0 clamp(16px,2.2vw,34px)}
+.chips,.extra{display:flex;flex-wrap:wrap;gap:0 clamp(16px,2.2vw,34px)}
+.filtri button,.filtri a{font:inherit;font-size:16px;line-height:1.3;text-transform:uppercase;letter-spacing:.01em;color:var(--testo);background:none;border:0;padding:7px 0;cursor:pointer;white-space:nowrap;text-decoration:underline;text-decoration-color:transparent;text-decoration-thickness:2px;text-underline-offset:6px;transition:text-decoration-color .2s,color .2s}
+.filtri button[aria-pressed="true"],.filtri #matTasto.scelto span{text-decoration:underline;text-decoration-color:var(--mattone);text-decoration-thickness:2px;text-underline-offset:6px}
+.filtri button:disabled{opacity:.35;cursor:default}
+@media (hover:hover){.filtri button:hover:not(:disabled),.filtri a:hover{color:var(--ruggine)}}
+/* tendina dei materiali: secondo livello, verde più chiaro su fondo chiaro (4,5:1) */
+.mat-voce{position:relative}
+#matTasto em{font-style:normal;color:#4C5E46;margin-left:8px}
+#matTasto::after{content:"";display:inline-block;width:7px;height:7px;margin:0 2px 3px 9px;border:solid currentColor;border-width:0 1.6px 1.6px 0;transform:rotate(45deg);transition:transform .3s}
+#matTasto[aria-expanded="true"]::after{transform:translateY(4px) rotate(225deg)}
+.tendina{position:absolute;z-index:5;top:calc(100% + 4px);left:-18px;padding:10px 18px;background:#EEF1EC;visibility:hidden;opacity:0;transform:translateY(-6px);transition:opacity .2s,transform .25s,visibility 0s .25s}
+#matTasto[aria-expanded="true"]+.tendina{visibility:visible;opacity:1;transform:none;transition:opacity .2s,transform .25s}
+.tendina .chips{flex-direction:column;align-items:flex-start}
+.filtri .tendina button{color:#587052;min-width:140px;text-align:left}
 .track{display:flex;gap:clamp(18px,2.4vw,36px);padding-left:clamp(20px,5vw,72px);padding-right:clamp(20px,5vw,72px);position:relative;overflow:auto hidden;overscroll-behavior-x:contain;scrollbar-width:none;cursor:grab}
 .track::-webkit-scrollbar{display:none}
 .track.drag{cursor:grabbing;user-select:none}
 .track.drag .card{pointer-events:none}
-.bar-r{display:flex;align-items:center;gap:20px;flex:1 0 100%;min-width:0}
-@media (min-width:1380px){.track-bar{flex-wrap:nowrap}.track-bar h2{flex:0 0 250px}.bar-r{flex:1}}
 .arrows{display:flex;gap:8px}
 .arrows button{width:44px;height:44px;border-radius:50%;border:1px solid var(--ruggine);background:none;color:var(--ruggine);font-size:18px;line-height:1;cursor:pointer;transition:background .2s,color .2s}
 .arrows button:hover:not(:disabled){background:var(--ruggine);color:#fff}
 .arrows button:disabled{opacity:.3;cursor:default}
-.year{flex:0 0 auto;align-self:stretch;display:flex;align-items:flex-start;font-family:var(--disp);font-weight:500;height:var(--h);font-size:clamp(72px,calc(var(--h)*.33),250px);line-height:.8;color:var(--linea);writing-mode:vertical-rl;transform:rotate(180deg)}
 .card{display:block;align-self:flex-start;flex:0 0 auto;width:calc(var(--h)*1.5);background:none;border:0;color:inherit;text-align:left;font:inherit;cursor:pointer}
 .card.tall{width:calc(var(--h)*.72)}
 .card figure{position:relative;overflow:hidden;height:var(--h);background:var(--linea)}
@@ -118,16 +113,8 @@ img{display:block;max-width:100%}
 .card p{font-size:14px}
 .card .nota{font-size:15px;line-height:1.4;margin-top:8px;max-width:46ch;text-wrap:pretty}
 /* con le note le foto si abbassano un po', così la sezione resta in una schermata */
-@media (min-width:901px){.mat .track-stick{--h:clamp(250px,calc(100vh - 480px),760px)}}
-.card[hidden],.year[hidden]{display:none}
-.yr{display:none}
-.progress{height:2px;background:var(--linea);margin:26px clamp(20px,5vw,72px) 0;flex:none}
-.years{display:flex;justify-content:space-between;margin-top:6px}
-.years button{font:inherit;font-size:14px;color:var(--testo);background:none;border:0;padding:6px 0;cursor:pointer}
-.years button:hover,.years button.on{color:var(--ruggine)}
-.years button.on{text-decoration:underline;text-decoration-color:var(--mattone);text-decoration-thickness:2px;text-underline-offset:6px}
-.years button:disabled{opacity:.3;cursor:default;text-decoration:none}
-.progress i{display:block;height:100%;width:0;background:var(--mattone)}
+@media (min-width:901px){.mat .track-stick{--h:clamp(250px,calc(100vh - 448px),820px)}}
+.card[hidden]{display:none}
 
 /* modale progetto */
 html{scrollbar-gutter:stable}
@@ -151,20 +138,6 @@ dialog[open]{animation:pop .45s cubic-bezier(.2,.7,.2,1)}
 .dlg-nav button{font:inherit;font-size:14px;color:var(--ruggine);background:transparent;border:1px solid var(--ruggine);padding:9px 14px;border-radius:4px;cursor:pointer}
 .dlg-nav button:hover{background:var(--ruggine);color:#fff}
 .close{position:absolute;top:14px;right:14px;width:42px;height:42px;border-radius:50%;border:0;background:var(--ruggine);color:#fff;font-size:20px;cursor:pointer}
-
-/* lavori in corso: finché non c'è una foto, un disegno tecnico che si traccia da solo */
-.corso{padding-top:clamp(64px,7vw,104px);padding-bottom:clamp(64px,7vw,104px);border-top:1px solid var(--linea)}
-.corso h2{color:var(--mattone);font-family:var(--disp);font-weight:500;font-size:clamp(34px,4.6vw,72px);letter-spacing:-.022em;line-height:1.02}
-.cantieri{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(18px,2.4vw,36px);margin-top:clamp(26px,3vw,44px)}
-.cantieri figure{aspect-ratio:4/3;overflow:hidden;background:var(--linea)}
-.cantieri img,.cantieri svg{display:block;width:100%;height:100%;object-fit:cover}
-.cantieri svg{fill:none;stroke:var(--ruggine);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
-.cantieri svg *{stroke-dasharray:1;stroke-dashoffset:1}
-.cantieri.su svg *{stroke-dashoffset:0;transition:stroke-dashoffset 1.6s cubic-bezier(.5,0,.2,1)}
-.cantieri.su svg :nth-child(2n){transition-delay:.35s}
-.cantieri.su svg :nth-child(3n){transition-delay:.7s}
-.cantieri h3{color:var(--ruggine);font-family:var(--disp);font-weight:500;font-size:clamp(20px,1.8vw,28px);letter-spacing:-.01em;margin-top:14px}
-.cantieri p{font-size:15px}
 
 /* discipline: quattro parole enormi; quella attiva da leggera diventa "pop" e mostra un progetto */
 .disc{padding-top:clamp(64px,8vw,116px);padding-bottom:clamp(64px,8vw,116px);border-top:1px solid var(--linea);border-bottom:1px solid var(--linea)}
@@ -259,13 +232,9 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:#fff;box-shado
   .card{width:80vw}
   .card.tall{width:58vw}
   .card.tall figure{height:78vw}
-  .years{display:none}
   .track{scroll-snap-type:x mandatory;padding-right:20px}
   .track{align-items:flex-start;scroll-padding-left:clamp(20px,5vw,72px)}
   .card{scroll-snap-align:start}
-  .year{display:none}
-  .yr{display:inline}
-  .progress{display:none}
 }
 @media (max-width:600px){
   .top{gap:12px}
@@ -281,12 +250,6 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:#fff;box-shado
   .tre[aria-expanded="true"]+nav{visibility:visible;opacity:1}
   .contact h2{font-size:12.4vw}
   .mail{font-size:7.4vw}
-  /* i cantieri si scorrono col dito come i lavori */
-  .corso{padding-top:56px;padding-bottom:56px}
-  .corso h2{font-size:42px}
-  .cantieri{display:flex;gap:18px;margin:26px -20px 0;padding:0 20px;overflow-x:auto;scrollbar-width:none}
-  .cantieri::-webkit-scrollbar{display:none}
-  .cantieri article{flex:0 0 78vw}
   .press h3{font-size:34px}
   .press li{grid-template-columns:1fr;padding:18px 0}
   .press p{gap:0 20px}
@@ -316,28 +279,36 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:#fff;box-shado
   .card{width:78vw}
   .card.tall{width:64vw}
   .card.tall figure{height:var(--h)}
-  .chips button{padding:10px 14px}
+  .filtri button,.filtri a{padding:11px 0}
 }
 /* telefono: titoli tutti della stessa misura, meno vuoti tra le sezioni */
 /* finestre a metà schermo e tablet: i testi usano tutta la larghezza */
 @media (min-width:601px) and (max-width:900px){
   .studio .txt{grid-template-columns:1fr 1fr}
   .studio .txt h2{grid-column:1/-1}
-  .studio h2,.corso h2,.disc h2,.track-bar h2{font-size:6.4vw}
-  .track-bar h2{color:var(--mattone);line-height:1.05;letter-spacing:-.022em}
+  .studio h2,.disc h2,.track-bar h2{font-size:6.4vw}
   .boring{flex-wrap:nowrap}
   .boring strong{flex:none;font-size:6.4vw}
   .contact h2{font-size:7.4vw}
+  .track-stick{--h:clamp(300px,calc(100vh - 330px),88vw)}
+  .mat .track-stick{--h:clamp(280px,calc(100vh - 402px),88vw)}
+}
+/* a metà schermo i filtri restano su una riga: del materiale scelto si vede solo il nome */
+@media (min-width:701px) and (max-width:900px){
+  .filtri{flex-wrap:nowrap}
+  .filtri,.chips,.extra{column-gap:clamp(12px,1.8vw,16px)}
+  .chips,.extra{flex-wrap:nowrap}
+  .filtri button,.filtri a{font-size:clamp(13.5px,1.88vw,16px)}
+  #matTasto{letter-spacing:0}
+  #matTasto.scelto span{display:none}
+  #matTasto em{margin-left:0;text-decoration:underline;text-decoration-color:var(--mattone);text-decoration-thickness:2px}
 }
 @media (max-width:600px){
   .track-stick{padding-top:72px;padding-bottom:48px}
-  .track-bar{gap:18px}
-  .track-bar h2{color:var(--mattone);font-size:min(42px,9.7vw);line-height:1.05;letter-spacing:-.022em}
-  /* filtri su una riga sola, si scorrono col dito fino al bordo */
-  .bar-r,.filtri{width:100%}
-  .chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -20px;padding:0 20px}
-  .chips::-webkit-scrollbar{display:none}
-  .chips button{flex:none}
+  .track-bar{gap:8px 18px;margin-bottom:16px}
+  .track-bar h2{font-size:42px}
+  .filtri,.chips,.extra{column-gap:20px}
+  .filtri button,.filtri a{font-size:15px}
   .studio{padding-top:64px;padding-bottom:64px;scroll-margin-top:30px}
   .contact{padding-top:64px;scroll-margin-top:30px}
   .consent{text-wrap:balance}
@@ -353,7 +324,6 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:#fff;box-shado
 @media (prefers-reduced-motion:reduce){
   .hero video,.hero p{animation:none;opacity:1;transform:none}
   .voce button,.voce figure,.voce.on figure{transition:none}
-  .cantieri svg *,.cantieri.su svg *{stroke-dashoffset:0;transition:none}
   .apertura{display:none}
 }
 </style>
@@ -369,6 +339,8 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:#fff;box-shado
 (()=>{const a=document.getElementById('apertura'),ev=['pointerdown','wheel','touchmove','keydown'];
 const salta=()=>{a.classList.add('salta');document.documentElement.style.setProperty('--via','0s');ev.forEach(e=>removeEventListener(e,salta))};
 ev.forEach(e=>addEventListener(e,salta,{passive:true}));
+// chi arriva da un link a una sezione, o torna da un'altra pagina del sito, non la rivede
+if(location.hash||/\/(in-corso|privacy)\.html/.test(document.referrer)){document.documentElement.style.setProperty('--via','0s');a.remove();ev.forEach(e=>removeEventListener(e,salta))}
 a.addEventListener('animationend',e=>{if(e.animationName==='via'){ev.forEach(x=>removeEventListener(x,salta));a.remove()}})})();
 </script>
 
@@ -408,12 +380,17 @@ a.addEventListener('animationend',e=>{if(e.animationName==='via'){ev.forEach(x=>
 <section class="track-sec" id="lavori">
   <div class="track-stick">
     <div class="track-bar wrap">
-      <h2 id="trackTitle">Progetti</h2>
-      <div class="bar-r"><div class="filtri"><div class="chips" id="chips" role="group" aria-label="Filtra per tipologia"></div><div class="chips mat-riga"><button type="button" id="matTasto" aria-expanded="false" aria-controls="matApri"></button><div class="mat-apri" id="matApri"><div class="chips" id="chipsMat" role="group" aria-label="Filtra per materiale"></div></div></div></div><div class="arrows"><button type="button" id="tPrev" aria-label="Lavori precedenti">←</button><button type="button" id="tNext" aria-label="Lavori successivi">→</button></div></div>
+      <h2>Progetti</h2>
+      <div class="arrows"><button type="button" id="tPrev" aria-label="Progetti precedenti">←</button><button type="button" id="tNext" aria-label="Progetti successivi">→</button></div>
+      <div class="filtri">
+        <div class="chips" id="chips" role="group" aria-label="Filtra per tipologia"></div>
+        <div class="extra">
+          <div class="mat-voce"><button type="button" id="matTasto" aria-expanded="false" aria-controls="matApri"></button><div class="tendina" id="matApri"><div class="chips" id="chipsMat" role="group" aria-label="Filtra per materiale"></div></div></div>
+          <a href="in-corso.html">Lavori in corso</a>
+        </div>
+      </div>
     </div>
     <div class="track" id="track" role="group" aria-label="Progetti"></div>
-    <div class="progress" aria-hidden="true"><i id="prog"></i></div>
-    <div class="years wrap" id="years" role="group" aria-label="Vai all'anno"></div>
   </div>
 </section>
 
@@ -429,11 +406,6 @@ a.addEventListener('animationend',e=>{if(e.animationName==='via'){ev.forEach(x=>
     </div>
   </div>
 </dialog>
-
-<section class="corso wrap" id="in-corso">
-  <h2>Lavori in corso</h2>
-  <div class="cantieri" id="cantieri"></div>
-</section>
 
 <section class="disc wrap">
   <h2>Dalla piccola alla&nbsp;grande&nbsp;scala.</h2>
@@ -545,14 +517,13 @@ function scorri(el,dopo){
 
 const P=PROGETTI;
 const track=document.getElementById('track');
-let lastY=null,curType='Tutti',curMat='',cur=null;
+let curType='Tutti',curMat='',cur=null;
 P.forEach((p,i)=>{
-  if(p.y!==lastY){const y=document.createElement('div');y.className='year';y.dataset.y=p.y;y.textContent=p.y;track.append(y);lastY=p.y}
   const b=document.createElement('button');
   // una card su tre è verticale, con una foto verticale del progetto
   const G=FOTO[p.id],tv=i%3===1&&G.find(f=>f.v),c=tv||G[0],alt=G.find(f=>f!==c&&!!f.v===!!tv)||G[1];
-  b.className='card'+(tv?' tall':'');b.dataset.id=p.id;b.dataset.y=p.y;Object.assign(b,{p,prima:c,altra:alt,alta:!!tv});
-  b.innerHTML=`<figure><i></i><img loading="lazy" src="${U+c.g}" alt="${p.n}, ${p.c}"><img loading="lazy" src="${U+alt.g}" alt=""></figure><h4>${p.n}</h4><p>${p.c} · ${p.t}<span class="yr"> · ${p.y}</span></p><p class="nota" hidden></p>`;
+  b.className='card'+(tv?' tall':'');b.dataset.id=p.id;Object.assign(b,{p,prima:c,altra:alt,alta:!!tv});
+  b.innerHTML=`<figure><i></i><img loading="lazy" src="${U+c.g}" alt="${p.n}, ${p.c}"><img loading="lazy" src="${U+alt.g}" alt=""></figure><h4>${p.n}</h4><p>${p.c} · ${p.t}</p><p class="nota" hidden></p>`;
   b.onclick=()=>openP(p);track.append(b);
 });
 
@@ -563,13 +534,17 @@ const chip=(dove,html,scegli,attivo,lavori)=>{const b=document.createElement('bu
 ['Tutti',...new Set(P.map(p=>p.t))].forEach(t=>chip('chips',t,()=>curType=t,()=>curType===t,()=>vis(t)));
 chip('chipsMat','Tutti',()=>curMat='',()=>!curMat,()=>vis(curType,''));
 Object.keys(MATERIALI).forEach(k=>chip('chipsMat',MATERIALI[k],()=>curMat=k,()=>curMat===k,()=>vis(curType,k)));
-// il bottone "Materiale" apre e chiude; dopo la scelta si richiude e la mostra
+// "Materiale" apre la tendina; si chiude dopo la scelta, con Esc o toccando fuori
 const matTasto=document.getElementById('matTasto');
-const apriMat=v=>{matTasto.setAttribute('aria-expanded',v);matTasto.parentNode.scrollTo({left:0,behavior:'smooth'})};
+const apriMat=v=>matTasto.setAttribute('aria-expanded',v);
+document.addEventListener('pointerdown',e=>{if(!e.target.closest('.mat-voce'))apriMat(false)});
+matTasto.parentNode.addEventListener('focusout',e=>{if(e.relatedTarget&&!e.currentTarget.contains(e.relatedTarget))apriMat(false)});
+// Esc si ascolta sulla pagina: Safari non dà il focus ai pulsanti cliccati
+addEventListener('keydown',e=>{if(e.key==='Escape'&&matTasto.getAttribute('aria-expanded')==='true'){apriMat(false);matTasto.focus()}});
 matTasto.onclick=()=>apriMat(matTasto.getAttribute('aria-expanded')!=='true');
 document.getElementById('chipsMat').addEventListener('click',e=>{if(e.target.closest('button')){matTasto.focus({preventScroll:true});apriMat(false)}});
 const stato=()=>{document.querySelectorAll('#chips button,#chipsMat button').forEach(b=>b.stato());
-  matTasto.textContent=curMat?MATERIALI[curMat]:'Materiale';
+  matTasto.innerHTML='<span>Materiale</span>'+(curMat?`<em>${MATERIALI[curMat]}</em>`:'');
   matTasto.classList.toggle('scelto',!!curMat);matTasto.setAttribute('aria-label',curMat?`Materiale: ${MATERIALI[curMat]}`:'Materiale')};
 // con un materiale scelto la card mostra la foto in cui si vede meglio e la sua nota; la copertina passa sotto il mouse
 const vista=(p,k=curMat)=>[(VISTA[p.id]||{})[k]||0].flat();
@@ -587,38 +562,25 @@ function vesti(c){
 new IntersectionObserver((e,o)=>{if(!e[0].isIntersecting)return;o.disconnect();
   Object.keys(MATERIALI).forEach(k=>vis('Tutti',k).slice(0,4).forEach(p=>{new Image().src=U+FOTO[p.id][vista(p,k)[0]].p}))},{rootMargin:'60%'}).observe(track);
 function filtra(){
-  const l=vis(),anni=new Set(l.map(p=>String(p.y)));
+  const l=vis();
   track.querySelectorAll('.card').forEach(c=>{c.hidden=!l.includes(c.p);if(!c.hidden)vesti(c)});
   document.getElementById('lavori').classList.toggle('mat',!!curMat);
-  track.querySelectorAll('.year').forEach(y=>y.hidden=!anni.has(y.dataset.y));
-  document.querySelectorAll('#years button').forEach(b=>b.disabled=!anni.has(b.textContent));
-  stato();title();track.scrollLeft=0;move();
+  stato();track.scrollLeft=0;move();
 }
 stato();
-// il titolo segue gli anni dei lavori visibili
-function title(){const ys=vis().map(p=>p.y),a=Math.max(...ys),z=Math.min(...ys);
-  document.getElementById('trackTitle').textContent='Progetti '+(a===z?a:a+' – '+z)}
-title();
 
 // striscia orizzontale indipendente: la pagina continua a scorrere in verticale normalmente
-const prog=document.getElementById('prog'),tPrev=document.getElementById('tPrev'),tNext=document.getElementById('tNext');
+const tPrev=document.getElementById('tPrev'),tNext=document.getElementById('tNext');
 const dolce=matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth';
 const cards=()=>[...track.querySelectorAll('.card:not([hidden])')];
 function move(){
   const extra=track.scrollWidth-track.clientWidth,x=track.scrollLeft,fine=x>=extra-2;
-  prog.style.width=(extra>0?x/extra*100:100)+'%';
   tPrev.disabled=x<2;tNext.disabled=fine;
-  let near=null,best=1e9;const l=cards();
-  l.forEach(c=>{const d=(c.offsetLeft+c.offsetWidth/2-x-innerWidth/2)/innerWidth;c.style.setProperty('--px',Math.max(-1,Math.min(1,d)).toFixed(3));if(Math.abs(d)<best){best=Math.abs(d);near=c}});
-  if(x<2)near=l[0];else if(fine)near=l[l.length-1];
-  document.querySelectorAll('#years button').forEach(b=>b.classList.toggle('on',!!near&&b.textContent===near.dataset.y));
+  cards().forEach(c=>{const d=(c.offsetLeft+c.offsetWidth/2-x-innerWidth/2)/innerWidth;c.style.setProperty('--px',Math.max(-1,Math.min(1,d)).toFixed(3))});
 }
 const vai=x=>track.scrollTo({left:x,behavior:dolce});
 tPrev.onclick=()=>vai(track.scrollLeft-innerWidth*.7);
 tNext.onclick=()=>vai(track.scrollLeft+innerWidth*.7);
-// anni cliccabili sotto la barra
-[...new Set(P.map(p=>p.y))].forEach(y=>{const b=document.createElement('button');b.type='button';b.textContent=y;
-  b.onclick=()=>{const c=cards().find(c=>c.dataset.y==y);if(c)vai(c.offsetLeft-innerWidth*.14)};document.getElementById('years').append(b)});
 // col mouse si può anche trascinare; un trascinamento non apre la scheda
 let da=null,mosso=false;
 track.addEventListener('dragstart',e=>e.preventDefault());
@@ -639,7 +601,7 @@ function openP(p){
   [...th.children].forEach((b,n)=>b.onclick=()=>show(n));show(curMat?vista(p)[0]:0);
   document.getElementById('dlgTitle').textContent=p.n;document.getElementById('dlgDesc').textContent=p.d;
   // le righe senza dato non vengono mostrate
-  document.getElementById('dlgFacts').innerHTML=[['Luogo',p.c],['Anno',p.y],['Tipologia',p.t],['Superficie',p.m]].filter(r=>r[1]).map(r=>`<dt>${r[0]}</dt><dd>${r[1]}</dd>`).join('');
+  document.getElementById('dlgFacts').innerHTML=[['Luogo',p.c],['Tipologia',p.t],['Superficie',p.m]].filter(r=>r[1]).map(r=>`<dt>${r[0]}</dt><dd>${r[1]}</dd>`).join('');
   const multi=vis().length>1;document.getElementById('prev').hidden=document.getElementById('next').hidden=!multi;
   dlg.scrollTop=0;
   if(!dlg.open){dlg.showModal();document.documentElement.style.overflow='hidden'}
@@ -652,22 +614,6 @@ addEventListener('keydown',e=>{if(!dlg.open)return;if(e.key==='ArrowRight')step(
 document.getElementById('close').onclick=()=>dlg.close();
 dlg.addEventListener('close',()=>{document.documentElement.style.overflow=''});
 dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
-
-// lavori in corso: DA COMPILARE con i dati dello studio. Con una foto (es. 'cantieri/nome.webp') il disegno sparisce
-const CANTIERI=[
-  {n:'Nome del progetto',c:'Città',t:'Tipologia',foto:''},
-  {n:'Nome del progetto',c:'Città',t:'Tipologia',foto:''},
-  {n:'Nome del progetto',c:'Città',t:'Tipologia',foto:''}
-];
-const linee=l=>l.split('|').map(d=>`<path pathLength="1" d="${d}"/>`).join('');
-const DISEGNI=[ // sezione di una casa, pianta, facciata con ponteggio
-  'M30 248H370|M96 248V128L200 66L304 128V248|M80 138L200 54L320 138|M96 172H232|M118 248H140V233H158V218H176V203H194V188H212V172H232|M304 172H270|M262 248V196H288V248|M126 160V138H160V160Z|M252 160V130H282V160Z|M200 66V98M190 98H210|M44 248V214M44 214C24 214 24 180 44 180S64 214 44 214|M344 248V206M344 206C320 206 322 164 344 164S368 206 344 206|M96 268H304M96 262V274M304 262V274',
-  'M70 60H330V240H70Z|M78 68H322V232H78Z|M190 68V130M190 166V232|M190 150H236M272 150H322|M190 130A36 36 0 0 1 226 166H190|M236 150A36 36 0 0 0 272 186V150|M94 84H150V112H94Z|M94 196H172V218H94Z|M118 158A17 17 0 1 0 152 158A17 17 0 1 0 118 158|M250 84H306V126H250ZM250 98H306|M206 206H250V232M264 206H308V222H264Z|M120 240V252H168V240M330 100H342V136H330|M70 40H330M70 34V46M330 34V46M190 36V44|M48 60V240M42 60H54M42 240H54',
-  'M30 252H370|M120 252V86H250V252|M112 86H258|M136 104H160V132H136ZM173 104H197V132H173ZM210 104H234V132H210Z|M136 152H160V180H136ZM173 152H197V180H173ZM210 152H234V180H210Z|M136 200H160V228H136ZM210 200H234V228H210Z|M173 252V200H197V252|M92 252V72M106 252V72M264 252V72M278 252V72|M92 100H278M92 148H278M92 196H278|M92 100L106 148M106 148L92 196M264 100L278 148M278 148L264 196|M326 252V44M336 252V44M326 74L336 94M336 94L326 114M326 114L336 134M336 134L326 154M326 154L336 174M336 174L326 194M326 194L336 214|M172 44H362L331 26L172 44|M200 41V62M194 62H206V70H194Z'
-];
-const cantieri=document.getElementById('cantieri');
-cantieri.innerHTML=CANTIERI.map((x,i)=>`<article><figure>${x.foto?`<img loading="lazy" src="${x.foto}" alt="${x.n}, ${x.c}">`:`<svg viewBox="20 0 360 290" aria-hidden="true">${linee(DISEGNI[i%DISEGNI.length])}</svg>`}</figure><h3>${x.n}</h3><p>${x.c} · ${x.t}</p></article>`).join('');
-new IntersectionObserver((l,o)=>{if(l[0].isIntersecting){cantieri.classList.add('su');o.disconnect()}},{rootMargin:'0px 0px -20%'}).observe(cantieri);
 
 // discipline: col mouse (o da tastiera) si accende la parola indicata, su telefono quella a metà schermo
 const voci=[...document.querySelectorAll('.voce')],stretto=matchMedia('(max-width:600px)');
