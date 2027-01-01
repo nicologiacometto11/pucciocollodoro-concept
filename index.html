@@ -130,9 +130,9 @@ img{display:block;max-width:100%}
 .track::-webkit-scrollbar{display:none}
 .track.drag{cursor:grabbing;user-select:none}
 .track.drag .card{pointer-events:none}
-.arrows{display:flex;gap:8px}
-.arrows button{width:44px;height:44px;border-radius:50%;border:1px solid var(--ruggine);background:none;color:var(--ruggine);font-size:18px;line-height:1;cursor:pointer;transition:background .2s,color .2s}
-.arrows button:hover:not(:disabled){background:var(--ruggine);color:#fff}
+.arrows{display:flex;margin-right:-12px}
+.arrows button{width:44px;height:44px;border:0;background:none;color:var(--ruggine);font-size:22px;line-height:1;cursor:pointer;transition:color .2s}
+.arrows button:hover:not(:disabled){color:var(--mattone)}
 .arrows button:disabled{opacity:.3;cursor:default}
 .card{display:block;align-self:flex-start;flex:0 0 auto;width:calc(var(--h)*1.5);background:none;border:0;color:inherit;text-align:left;font:inherit;cursor:pointer}
 .card.tall{width:calc(var(--h)*.72)}
@@ -154,6 +154,7 @@ img{display:block;max-width:100%}
 html{scrollbar-gutter:stable}
 dialog{border:0;padding:0;max-width:min(1320px,94vw);max-height:94vh;overflow:auto;width:100%;background:var(--salvia);color:var(--testo);margin:auto}
 dialog::backdrop{background:rgba(48,54,47,.8);backdrop-filter:blur(4px)}
+dialog:focus{outline:none}
 dialog[open]{animation:pop .45s cubic-bezier(.2,.7,.2,1)}
 @keyframes pop{from{opacity:0;transform:translateY(30px)}}
 .dlg{display:grid;grid-template-columns:1.75fr 1fr}
@@ -166,12 +167,15 @@ dialog[open]{animation:pop .45s cubic-bezier(.2,.7,.2,1)}
 .thumbs button[aria-pressed="true"]{box-shadow:0 0 0 2px var(--mattone)}
 .thumbs img{width:100%;height:100%;object-fit:cover}
 .dlg-txt{padding:clamp(24px,3.5vw,48px);display:flex;flex-direction:column;gap:18px}
-.dlg-txt h4{padding-right:36px;color:var(--mattone);font-family:var(--disp);font-weight:500;font-size:clamp(34px,3.8vw,56px);line-height:.98;letter-spacing:-.022em}
+.dlg-txt h4{padding-right:36px;color:var(--mattone);font-family:var(--disp);font-weight:500;font-size:clamp(24px,2vw,34px);line-height:1.1;letter-spacing:-.01em}
 .dlg-txt dl{display:grid;grid-template-columns:auto 1fr;gap:4px 20px;font-size:15px;margin-top:auto;padding-top:18px;border-top:1px solid var(--linea)}
-.dlg-nav{display:flex;gap:10px;flex-wrap:wrap}
-.dlg-nav button{font:inherit;font-size:14px;color:var(--ruggine);background:transparent;border:1px solid var(--ruggine);padding:9px 14px;border-radius:4px;cursor:pointer}
-.dlg-nav button:hover{background:var(--ruggine);color:#fff}
-.close{position:absolute;top:14px;right:14px;width:42px;height:42px;border-radius:50%;border:0;background:var(--ruggine);color:#fff;font-size:20px;cursor:pointer}
+.dlg-nav{display:flex;gap:0 clamp(20px,2vw,32px);flex-wrap:wrap;margin-bottom:-10px}
+.dlg-nav button{font:inherit;font-size:16px;text-transform:uppercase;letter-spacing:.01em;color:var(--ruggine);background:none;border:0;padding:10px 0;cursor:pointer;text-underline-offset:6px}
+.dlg-nav button:hover{text-decoration:underline}
+/* X sottile come quella del menu; il fondo salvia serve sul telefono, dove sta sopra la foto */
+.close{position:absolute;z-index:2;top:0;right:0;width:52px;height:52px;display:grid;place-items:center;border:0;background:var(--salvia);color:var(--ruggine);cursor:pointer}
+.close svg{width:20px;height:20px;stroke:currentColor;stroke-width:2}
+.close:focus-visible{outline-offset:-6px}
 
 /* discipline: quattro parole enormi; quella attiva da leggera diventa "pop" e mostra un progetto */
 /* il titolo sale a gradini: ogni parola è più grande della precedente */
@@ -226,8 +230,9 @@ dialog[open]{animation:pop .45s cubic-bezier(.2,.7,.2,1)}
 #premi li:only-child :is(b,span){grid-column:1/-1}
 .tutte{display:block;margin:clamp(28px,3vw,44px) auto 0;padding:12px 0;border:0;background:none;font:inherit;font-size:16px;text-transform:uppercase;letter-spacing:.01em;color:var(--testo);cursor:pointer;text-decoration:underline;text-decoration-color:var(--mattone);text-decoration-thickness:2px;text-underline-offset:6px}
 @media(hover:hover){.tutte:hover{color:var(--ruggine)}}
-.boring{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;border-top:1px solid var(--linea);padding-top:calc(var(--aria) - clamp(4px,.6vw,12px));margin-top:calc(var(--aria) - clamp(36px,4.4vw,64px) - 10px)}
-.boring strong{font-family:var(--disp);font-weight:500;font-size:clamp(40px,6.4vw,104px);letter-spacing:-.03em;line-height:1;color:var(--mattone)}
+.boring{grid-column:1/-1;display:flex;justify-content:space-between;align-items:baseline;gap:14px 24px;flex-wrap:wrap;border-top:1px solid var(--linea);padding-top:calc(var(--aria) - 5px);margin-top:calc(var(--aria) - clamp(36px,4.4vw,64px) - 10px)}
+/* uguale a «No ordinary spaces» */
+.boring strong{font-family:var(--disp);font-weight:800;font-size:clamp(24px,2.3vw,42px);letter-spacing:-.03em;line-height:1;text-transform:uppercase;color:var(--mattone)}
 .boring p{max-width:40ch}
 .boring a{color:var(--ruggine)}
 
@@ -240,6 +245,7 @@ dialog[open]{animation:pop .45s cubic-bezier(.2,.7,.2,1)}
 .scrivi>div{display:flex;flex-direction:column;align-items:flex-start}
 .scrivi .cgrid{width:100%;margin-top:auto;padding-top:clamp(36px,4vw,60px)}
 .mail{display:inline-block;margin-top:clamp(18px,1.7vw,30px);font-family:var(--disp);font-weight:500;font-size:clamp(20px,1.6vw,31px);letter-spacing:-.01em;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.7);padding-bottom:6px;transition:border-color .2s}
+.mail+.mail{margin-top:14px}
 .mail:hover{border-color:#fff}
 .cgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 24px;margin-top:clamp(36px,4vw,60px);font-size:15px}
 .cgrid h4{font-family:var(--disp);font-size:15px;margin-bottom:6px}
@@ -313,7 +319,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:#fff;box-shado
 /* telefono: aree di tocco comode e schermo reale sotto la barra del browser */
 @media (max-width:900px){
   .top{padding-top:12px;padding-bottom:12px;box-shadow:0 1px 0 var(--linea)}
-  .hero .payoff{font-size:clamp(24px,3.6vw,34px)}
+  .hero .payoff,.boring strong{font-size:clamp(24px,3.6vw,34px)}
   .cgrid a,.legal a{display:inline-block;padding:8px 0}
   .boring a{padding:10px 0}
   .hero{height:100svh;padding-top:64px}
@@ -338,7 +344,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:#fff;box-shado
   .resto p:first-child{grid-column:1;grid-row:3}
   .disc h2{font-size:6.4vw}
   .boring{flex-wrap:nowrap}
-  .boring strong{flex:none;font-size:6.4vw}
+  .boring strong{flex:none}
   .track-stick{--h:clamp(300px,calc(100vh - 306px),88vw)}
   .mat .track-stick{--h:clamp(280px,calc(100vh - 378px),88vw)}
 }
@@ -371,7 +377,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:#fff;box-shado
   .contact{padding-top:64px;scroll-margin-top:30px}
   .consent{text-wrap:balance}
   /* la X resta visibile anche scorrendo la scheda */
-  .close{position:sticky;top:12px;z-index:2;display:block;margin:0 12px -42px auto}
+  .close{position:sticky;margin:0 0 -52px auto}
 }
 @media (max-width:380px){
   .cgrid{gap:20px 12px;font-size:13.5px}
@@ -464,8 +470,8 @@ a.addEventListener('animationend',e=>{if(e.animationName==='via'){ev.forEach(x=>
   </div>
 </section>
 
-<dialog id="dlg" aria-labelledby="dlgTitle">
-  <button class="close" id="close" aria-label="Chiudi">×</button>
+<dialog id="dlg" tabindex="-1" aria-labelledby="dlgTitle">
+  <button class="close" id="close" aria-label="Chiudi"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M1 1l18 18M19 1L1 19"/></svg></button>
   <div class="dlg">
     <div class="shots"><img id="dlgImg" alt=""><div class="thumbs" id="thumbs"></div></div>
     <div class="dlg-txt">
@@ -528,11 +534,10 @@ a.addEventListener('animationend',e=>{if(e.animationName==='via'){ev.forEach(x=>
     <div>
       <h2>Parliamo del<br>tuo progetto</h2>
       <a class="mail" href="mailto:info@pucciocollodoro.it">info@pucciocollodoro.it</a>
+      <a class="mail" href="tel:+393517848452">+39 351 784 8452</a>
       <div class="cgrid">
         <div><h4>Palermo</h4><a href="https://maps.google.com/?q=Via+XII+Gennaio+18+Palermo" target="_blank" rel="noopener">Via XII Gennaio 18<br>90141 Palermo</a></div>
         <div><h4>Gela</h4><a href="https://maps.google.com/?q=Via+Mazara+del+Vallo+35+Gela" target="_blank" rel="noopener">Via Mazara del Vallo 35<br>93012 Gela (CL)</a></div>
-        <div><h4>Telefono</h4><a href="tel:+393517848452">+39 351 784 8452</a></div>
-        <div><h4>Lavora con noi</h4><a href="mailto:job@pucciocollodoro.it">job@pucciocollodoro.it</a></div>
       </div>
     </div>
     <form id="form" novalidate>
@@ -681,7 +686,7 @@ function openP(p){
   document.getElementById('dlgFacts').innerHTML=[['Luogo',p.c],['Tipologia',p.t],['Superficie',p.m]].filter(r=>r[1]).map(r=>`<dt>${r[0]}</dt><dd>${r[1]}</dd>`).join('');
   const multi=vis().length>1;document.getElementById('prev').hidden=document.getElementById('next').hidden=!multi;
   dlg.scrollTop=0;
-  if(!dlg.open){dlg.showModal();document.documentElement.style.overflow='hidden'}
+  if(!dlg.open){dlg.showModal();dlg.focus();/* se no Safari riquadra la X */document.documentElement.style.overflow='hidden'}
 }
 // i tasti Precedente e Successivo cambiano progetto e seguono il filtro attivo; le frecce della tastiera scorrono le foto
 const step=d=>{const l=vis(),k=l.indexOf(cur);if(k>-1)openP(l[(k+d+l.length)%l.length])};

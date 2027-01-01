@@ -35,7 +35,7 @@ const TESTI_EN={
  "Premi e riconoscimenti":"Awards","Pubblicazioni":"Publications","Mostra meno":"Show less",
  "Cerchiamo persone curiose. Invia un unico PDF (max 5 MB) con cover letter, CV e alcuni esempi dei tuoi lavori a":"We are looking for curious people. Send a single PDF (max 5 MB) with a cover letter, your CV and some examples of your work to",
  // contatti
- "Parliamo del":"Let's talk about","tuo progetto":"your project","Telefono":"Phone","Lavora con noi":"Work with us",
+ "Parliamo del":"Let's talk about","tuo progetto":"your project",
  "Nome e cognome":"Full name","Che tipo di progetto?":"What kind of project?","Casa":"Home","Ristorante o bar":"Restaurant or bar","Negozio":"Shop","Struttura ricettiva":"Hotel or guest house","Altro":"Other",
  "Raccontaci qualcosa":"Tell us about it","Dove si trova, quanti metri quadri, cosa vorresti cambiare":"Where it is, how many square metres, what you would like to change",
  "Ho letto la":"I have read the","Invia richiesta":"Send request",
