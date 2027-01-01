@@ -188,7 +188,7 @@ dialog[open]{animation:pop .45s cubic-bezier(.2,.7,.2,1)}
 .voce small{font-size:14px;color:var(--ruggine)}
 
 /* studio */
-.contact{scroll-margin-top:16px}
+.contact{scroll-margin-top:calc(124px - clamp(80px,7.6vw,120px))}
 .studio{display:grid;gap:clamp(36px,4.4vw,64px)}
 .studio h2{color:var(--mattone);font-family:var(--disp);font-weight:600;font-size:var(--titolo);letter-spacing:0;line-height:1.02;text-transform:uppercase}
 /* testo a sinistra, i due partner a destra; i paragrafi sono tutti uguali e alla stessa distanza */
@@ -235,8 +235,11 @@ dialog[open]{animation:pop .45s cubic-bezier(.2,.7,.2,1)}
 .contact{background:var(--mattone);color:#fff;padding-top:clamp(80px,7.6vw,120px);padding-bottom:28px}
 .contact :focus-visible{outline-color:#fff}
 .scrivi{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(40px,6vw,96px)}
-.contact h2{font-family:var(--disp);font-weight:500;font-size:clamp(44px,5.8vw,116px);line-height:.98;letter-spacing:-.025em}
-.mail{display:inline-block;margin-top:clamp(28px,3vw,44px);font-family:var(--disp);font-weight:500;font-size:clamp(20px,2.7vw,48px);letter-spacing:-.02em;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.7);padding-bottom:6px;transition:border-color .2s}
+/* come gli altri titoli, solo un po' più grande; gli indirizzi finiscono in fondo insieme al modulo */
+.contact h2{font-family:var(--disp);font-weight:600;font-size:calc(var(--titolo)*1.4);line-height:1.06;letter-spacing:0;text-transform:uppercase;margin-top:-.15em}
+.scrivi>div{display:flex;flex-direction:column;align-items:flex-start}
+.scrivi .cgrid{width:100%;margin-top:auto;padding-top:clamp(36px,4vw,60px)}
+.mail{display:inline-block;margin-top:clamp(18px,1.7vw,30px);font-family:var(--disp);font-weight:500;font-size:clamp(20px,1.6vw,31px);letter-spacing:-.01em;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.7);padding-bottom:6px;transition:border-color .2s}
 .mail:hover{border-color:#fff}
 .cgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 24px;margin-top:clamp(36px,4vw,60px);font-size:15px}
 .cgrid h4{font-family:var(--disp);font-size:15px;margin-bottom:6px}
@@ -297,8 +300,6 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:#fff;box-shado
   .top nav{position:fixed;inset:0;z-index:-1;flex-direction:column;gap:0;padding:92px 20px 0;background:var(--salvia);visibility:hidden;opacity:0;transition:opacity .25s,visibility .25s}
   .top nav a{padding:min(18px,2.4svh) 0;border-bottom:1px solid var(--linea);color:var(--mattone);font-size:min(44px,7svh);line-height:1.1;letter-spacing:-.022em}
   .tre[aria-expanded="true"]+nav{visibility:visible;opacity:1}
-  .contact h2{font-size:12.4vw}
-  .mail{font-size:7.4vw}
   /* discipline: ogni foto sta sotto la sua parola, sempre visibile */
   .disc h2{font-size:min(42px,12vw)}
   .voci{margin-top:30px}
@@ -338,7 +339,6 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:#fff;box-shado
   .disc h2{font-size:6.4vw}
   .boring{flex-wrap:nowrap}
   .boring strong{flex:none;font-size:6.4vw}
-  .contact h2{font-size:7.4vw}
   .track-stick{--h:clamp(300px,calc(100vh - 306px),88vw)}
   .mat .track-stick{--h:clamp(280px,calc(100vh - 378px),88vw)}
 }
