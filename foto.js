@@ -1,5 +1,6 @@
-/* Galleria di ogni progetto, scelta dalle schede di www.pucciocollodoro.it (niente piante e copertine).
-   g = foto grande, p = versione piccola per miniature e card, v = 1 se verticale. La prima è la copertina. */
+/* Galleria completa di ogni progetto, presa dalle schede di www.pucciocollodoro.it (niente piante, disegni e strisce di testata).
+   g = foto grande, p = versione piccola per miniature e card, v = 1 se verticale. La prima è la copertina.
+   I numeri non vanno cambiati: materiali.js e press.js richiamano le foto per posizione. */
 const FOTO={
  mati:[
   {g:'mati/1.webp',p:'mati/1-p.webp',v:0},
@@ -8,7 +9,15 @@ const FOTO={
   {g:'mati/4.webp',p:'mati/4-p.webp',v:1},
   {g:'mati/5.webp',p:'mati/5-p.webp',v:1},
   {g:'mati/6.webp',p:'mati/6-p.webp',v:1},
-  {g:'mati/7.webp',p:'mati/7-p.webp',v:0}
+  {g:'mati/7.webp',p:'mati/7-p.webp',v:0},
+  {g:'mati/8.webp',p:'mati/8-p.webp',v:1},
+  {g:'mati/9.webp',p:'mati/9-p.webp',v:1},
+  {g:'mati/10.webp',p:'mati/10-p.webp',v:1},
+  {g:'mati/11.webp',p:'mati/11-p.webp',v:1},
+  {g:'mati/12.webp',p:'mati/12-p.webp',v:1},
+  {g:'mati/13.webp',p:'mati/13-p.webp',v:1},
+  {g:'mati/14.webp',p:'mati/14-p.webp',v:1},
+  {g:'mati/15.webp',p:'mati/15-p.webp',v:1}
  ],
  archi:[
   {g:'archi/1.webp',p:'archi/1-p.webp',v:0},
@@ -16,7 +25,23 @@ const FOTO={
   {g:'archi/3.webp',p:'archi/3-p.webp',v:1},
   {g:'archi/4.webp',p:'archi/4-p.webp',v:0},
   {g:'archi/5.webp',p:'archi/5-p.webp',v:0},
-  {g:'archi/6.webp',p:'archi/6-p.webp',v:0}
+  {g:'archi/6.webp',p:'archi/6-p.webp',v:0},
+  {g:'archi/7.webp',p:'archi/7-p.webp',v:0},
+  {g:'archi/8.webp',p:'archi/8-p.webp',v:1},
+  {g:'archi/9.webp',p:'archi/9-p.webp',v:1},
+  {g:'archi/10.webp',p:'archi/10-p.webp',v:1},
+  {g:'archi/11.webp',p:'archi/11-p.webp',v:1},
+  {g:'archi/12.webp',p:'archi/12-p.webp',v:1},
+  {g:'archi/13.webp',p:'archi/13-p.webp',v:1},
+  {g:'archi/14.webp',p:'archi/14-p.webp',v:1},
+  {g:'archi/15.webp',p:'archi/15-p.webp',v:0},
+  {g:'archi/16.webp',p:'archi/16-p.webp',v:1},
+  {g:'archi/17.webp',p:'archi/17-p.webp',v:1},
+  {g:'archi/18.webp',p:'archi/18-p.webp',v:1},
+  {g:'archi/19.webp',p:'archi/19-p.webp',v:0},
+  {g:'archi/20.webp',p:'archi/20-p.webp',v:0},
+  {g:'archi/21.webp',p:'archi/21-p.webp',v:1},
+  {g:'archi/22.webp',p:'archi/22-p.webp',v:0}
  ],
  crocchia:[
   {g:'crocchia/1.webp',p:'crocchia/1-p.webp',v:0},
@@ -24,7 +49,11 @@ const FOTO={
   {g:'crocchia/3.webp',p:'crocchia/3-p.webp',v:0},
   {g:'crocchia/4.webp',p:'crocchia/4-p.webp',v:0},
   {g:'crocchia/5.webp',p:'crocchia/5-p.webp',v:0},
-  {g:'crocchia/6.webp',p:'crocchia/6-p.webp',v:1}
+  {g:'crocchia/6.webp',p:'crocchia/6-p.webp',v:1},
+  {g:'crocchia/7.webp',p:'crocchia/7-p.webp',v:0},
+  {g:'crocchia/8.webp',p:'crocchia/8-p.webp',v:1},
+  {g:'crocchia/9.webp',p:'crocchia/9-p.webp',v:1},
+  {g:'crocchia/10.webp',p:'crocchia/10-p.webp',v:0}
  ],
  m5:[
   {g:'m5/1.webp',p:'m5/1-p.webp',v:0},
@@ -32,7 +61,15 @@ const FOTO={
   {g:'m5/3.webp',p:'m5/3-p.webp',v:0},
   {g:'m5/4.webp',p:'m5/4-p.webp',v:1},
   {g:'m5/5.webp',p:'m5/5-p.webp',v:1},
-  {g:'m5/6.webp',p:'m5/6-p.webp',v:1}
+  {g:'m5/6.webp',p:'m5/6-p.webp',v:1},
+  {g:'m5/7.webp',p:'m5/7-p.webp',v:1},
+  {g:'m5/8.webp',p:'m5/8-p.webp',v:0},
+  {g:'m5/9.webp',p:'m5/9-p.webp',v:1},
+  {g:'m5/10.webp',p:'m5/10-p.webp',v:1},
+  {g:'m5/11.webp',p:'m5/11-p.webp',v:1},
+  {g:'m5/12.webp',p:'m5/12-p.webp',v:1},
+  {g:'m5/13.webp',p:'m5/13-p.webp',v:1},
+  {g:'m5/14.webp',p:'m5/14-p.webp',v:1}
  ],
  demetra:[
   {g:'demetra/1.webp',p:'demetra/1-p.webp',v:0},
@@ -40,7 +77,16 @@ const FOTO={
   {g:'demetra/3.webp',p:'demetra/3-p.webp',v:0},
   {g:'demetra/4.webp',p:'demetra/4-p.webp',v:1},
   {g:'demetra/5.webp',p:'demetra/5-p.webp',v:0},
-  {g:'demetra/6.webp',p:'demetra/6-p.webp',v:0}
+  {g:'demetra/6.webp',p:'demetra/6-p.webp',v:0},
+  {g:'demetra/7.webp',p:'demetra/7-p.webp',v:1},
+  {g:'demetra/8.webp',p:'demetra/8-p.webp',v:1},
+  {g:'demetra/9.webp',p:'demetra/9-p.webp',v:0},
+  {g:'demetra/10.webp',p:'demetra/10-p.webp',v:1},
+  {g:'demetra/11.webp',p:'demetra/11-p.webp',v:1},
+  {g:'demetra/12.webp',p:'demetra/12-p.webp',v:1},
+  {g:'demetra/13.webp',p:'demetra/13-p.webp',v:1},
+  {g:'demetra/14.webp',p:'demetra/14-p.webp',v:1},
+  {g:'demetra/15.webp',p:'demetra/15-p.webp',v:0}
  ],
  cortile:[
   {g:'cortile/1.webp',p:'cortile/1-p.webp',v:0},
@@ -48,7 +94,10 @@ const FOTO={
   {g:'cortile/3.webp',p:'cortile/3-p.webp',v:0},
   {g:'cortile/4.webp',p:'cortile/4-p.webp',v:0},
   {g:'cortile/5.webp',p:'cortile/5-p.webp',v:0},
-  {g:'cortile/6.webp',p:'cortile/6-p.webp',v:0}
+  {g:'cortile/6.webp',p:'cortile/6-p.webp',v:0},
+  {g:'cortile/7.webp',p:'cortile/7-p.webp',v:1},
+  {g:'cortile/8.webp',p:'cortile/8-p.webp',v:0},
+  {g:'cortile/9.webp',p:'cortile/9-p.webp',v:0}
  ],
  seta:[
   {g:'seta/1.webp',p:'seta/1-p.webp',v:0},
@@ -56,7 +105,17 @@ const FOTO={
   {g:'seta/3.webp',p:'seta/3-p.webp',v:0},
   {g:'seta/4.webp',p:'seta/4-p.webp',v:0},
   {g:'seta/5.webp',p:'seta/5-p.webp',v:0},
-  {g:'seta/6.webp',p:'seta/6-p.webp',v:1}
+  {g:'seta/6.webp',p:'seta/6-p.webp',v:1},
+  {g:'seta/7.webp',p:'seta/7-p.webp',v:1},
+  {g:'seta/8.webp',p:'seta/8-p.webp',v:1},
+  {g:'seta/9.webp',p:'seta/9-p.webp',v:0},
+  {g:'seta/10.webp',p:'seta/10-p.webp',v:0},
+  {g:'seta/11.webp',p:'seta/11-p.webp',v:1},
+  {g:'seta/12.webp',p:'seta/12-p.webp',v:1},
+  {g:'seta/13.webp',p:'seta/13-p.webp',v:0},
+  {g:'seta/14.webp',p:'seta/14-p.webp',v:1},
+  {g:'seta/15.webp',p:'seta/15-p.webp',v:1},
+  {g:'seta/16.webp',p:'seta/16-p.webp',v:1}
  ],
  toh:[
   {g:'toh/1.webp',p:'toh/1-p.webp',v:0},
@@ -64,7 +123,12 @@ const FOTO={
   {g:'toh/3.webp',p:'toh/3-p.webp',v:1},
   {g:'toh/4.webp',p:'toh/4-p.webp',v:0},
   {g:'toh/5.webp',p:'toh/5-p.webp',v:0},
-  {g:'toh/6.webp',p:'toh/6-p.webp',v:0}
+  {g:'toh/6.webp',p:'toh/6-p.webp',v:0},
+  {g:'toh/7.webp',p:'toh/7-p.webp',v:1},
+  {g:'toh/8.webp',p:'toh/8-p.webp',v:1},
+  {g:'toh/9.webp',p:'toh/9-p.webp',v:1},
+  {g:'toh/10.webp',p:'toh/10-p.webp',v:1},
+  {g:'toh/11.webp',p:'toh/11-p.webp',v:1}
  ],
  unf:[
   {g:'unf/1.webp',p:'unf/1-p.webp',v:0},
@@ -72,7 +136,14 @@ const FOTO={
   {g:'unf/3.webp',p:'unf/3-p.webp',v:0},
   {g:'unf/4.webp',p:'unf/4-p.webp',v:0},
   {g:'unf/5.webp',p:'unf/5-p.webp',v:1},
-  {g:'unf/6.webp',p:'unf/6-p.webp',v:0}
+  {g:'unf/6.webp',p:'unf/6-p.webp',v:0},
+  {g:'unf/7.webp',p:'unf/7-p.webp',v:0},
+  {g:'unf/8.webp',p:'unf/8-p.webp',v:1},
+  {g:'unf/9.webp',p:'unf/9-p.webp',v:1},
+  {g:'unf/10.webp',p:'unf/10-p.webp',v:1},
+  {g:'unf/11.webp',p:'unf/11-p.webp',v:1},
+  {g:'unf/12.webp',p:'unf/12-p.webp',v:1},
+  {g:'unf/13.webp',p:'unf/13-p.webp',v:1}
  ],
  floro:[
   {g:'floro/1.webp',p:'floro/1-p.webp',v:0},
@@ -80,7 +151,20 @@ const FOTO={
   {g:'floro/3.webp',p:'floro/3-p.webp',v:0},
   {g:'floro/4.webp',p:'floro/4-p.webp',v:0},
   {g:'floro/5.webp',p:'floro/5-p.webp',v:0},
-  {g:'floro/6.webp',p:'floro/6-p.webp',v:0}
+  {g:'floro/6.webp',p:'floro/6-p.webp',v:0},
+  {g:'floro/7.webp',p:'floro/7-p.webp',v:0},
+  {g:'floro/8.webp',p:'floro/8-p.webp',v:1},
+  {g:'floro/9.webp',p:'floro/9-p.webp',v:1},
+  {g:'floro/10.webp',p:'floro/10-p.webp',v:0},
+  {g:'floro/11.webp',p:'floro/11-p.webp',v:1},
+  {g:'floro/12.webp',p:'floro/12-p.webp',v:1},
+  {g:'floro/13.webp',p:'floro/13-p.webp',v:0},
+  {g:'floro/14.webp',p:'floro/14-p.webp',v:0},
+  {g:'floro/15.webp',p:'floro/15-p.webp',v:1},
+  {g:'floro/16.webp',p:'floro/16-p.webp',v:1},
+  {g:'floro/17.webp',p:'floro/17-p.webp',v:0},
+  {g:'floro/18.webp',p:'floro/18-p.webp',v:0},
+  {g:'floro/19.webp',p:'floro/19-p.webp',v:1}
  ],
  patio:[
   {g:'patio/1.webp',p:'patio/1-p.webp',v:0},
@@ -89,7 +173,12 @@ const FOTO={
   {g:'patio/4.webp',p:'patio/4-p.webp',v:1},
   {g:'patio/5.webp',p:'patio/5-p.webp',v:1},
   {g:'patio/6.webp',p:'patio/6-p.webp',v:1},
-  {g:'patio/7.webp',p:'patio/7-p.webp',v:0}
+  {g:'patio/7.webp',p:'patio/7-p.webp',v:0},
+  {g:'patio/8.webp',p:'patio/8-p.webp',v:1},
+  {g:'patio/9.webp',p:'patio/9-p.webp',v:1},
+  {g:'patio/10.webp',p:'patio/10-p.webp',v:1},
+  {g:'patio/11.webp',p:'patio/11-p.webp',v:1},
+  {g:'patio/12.webp',p:'patio/12-p.webp',v:0}
  ],
  zummo:[
   {g:'zummo/1.webp',p:'zummo/1-p.webp',v:0},
@@ -97,7 +186,13 @@ const FOTO={
   {g:'zummo/3.webp',p:'zummo/3-p.webp',v:0},
   {g:'zummo/4.webp',p:'zummo/4-p.webp',v:1},
   {g:'zummo/5.webp',p:'zummo/5-p.webp',v:0},
-  {g:'zummo/6.webp',p:'zummo/6-p.webp',v:0}
+  {g:'zummo/6.webp',p:'zummo/6-p.webp',v:0},
+  {g:'zummo/7.webp',p:'zummo/7-p.webp',v:0},
+  {g:'zummo/8.webp',p:'zummo/8-p.webp',v:0},
+  {g:'zummo/9.webp',p:'zummo/9-p.webp',v:1},
+  {g:'zummo/10.webp',p:'zummo/10-p.webp',v:1},
+  {g:'zummo/11.webp',p:'zummo/11-p.webp',v:1},
+  {g:'zummo/12.webp',p:'zummo/12-p.webp',v:1}
  ],
  ciccio:[
   {g:'ciccio/1.webp',p:'ciccio/1-p.webp',v:0},
@@ -105,7 +200,19 @@ const FOTO={
   {g:'ciccio/3.webp',p:'ciccio/3-p.webp',v:1},
   {g:'ciccio/4.webp',p:'ciccio/4-p.webp',v:0},
   {g:'ciccio/5.webp',p:'ciccio/5-p.webp',v:0},
-  {g:'ciccio/6.webp',p:'ciccio/6-p.webp',v:0}
+  {g:'ciccio/6.webp',p:'ciccio/6-p.webp',v:0},
+  {g:'ciccio/7.webp',p:'ciccio/7-p.webp',v:0},
+  {g:'ciccio/8.webp',p:'ciccio/8-p.webp',v:1},
+  {g:'ciccio/9.webp',p:'ciccio/9-p.webp',v:0},
+  {g:'ciccio/10.webp',p:'ciccio/10-p.webp',v:1},
+  {g:'ciccio/11.webp',p:'ciccio/11-p.webp',v:1},
+  {g:'ciccio/12.webp',p:'ciccio/12-p.webp',v:0},
+  {g:'ciccio/13.webp',p:'ciccio/13-p.webp',v:0},
+  {g:'ciccio/14.webp',p:'ciccio/14-p.webp',v:1},
+  {g:'ciccio/15.webp',p:'ciccio/15-p.webp',v:1},
+  {g:'ciccio/16.webp',p:'ciccio/16-p.webp',v:0},
+  {g:'ciccio/17.webp',p:'ciccio/17-p.webp',v:0},
+  {g:'ciccio/18.webp',p:'ciccio/18-p.webp',v:0}
  ],
  smorta:[
   {g:'smorta/1.webp',p:'smorta/1-p.webp',v:0},
@@ -114,7 +221,20 @@ const FOTO={
   {g:'smorta/4.webp',p:'smorta/4-p.webp',v:0},
   {g:'smorta/5.webp',p:'smorta/5-p.webp',v:0},
   {g:'smorta/6.webp',p:'smorta/6-p.webp',v:0},
-  {g:'smorta/7.webp',p:'smorta/7-p.webp',v:0}
+  {g:'smorta/7.webp',p:'smorta/7-p.webp',v:0},
+  {g:'smorta/8.webp',p:'smorta/8-p.webp',v:0},
+  {g:'smorta/9.webp',p:'smorta/9-p.webp',v:1},
+  {g:'smorta/10.webp',p:'smorta/10-p.webp',v:1},
+  {g:'smorta/11.webp',p:'smorta/11-p.webp',v:0},
+  {g:'smorta/12.webp',p:'smorta/12-p.webp',v:0},
+  {g:'smorta/13.webp',p:'smorta/13-p.webp',v:0},
+  {g:'smorta/14.webp',p:'smorta/14-p.webp',v:0},
+  {g:'smorta/15.webp',p:'smorta/15-p.webp',v:0},
+  {g:'smorta/16.webp',p:'smorta/16-p.webp',v:0},
+  {g:'smorta/17.webp',p:'smorta/17-p.webp',v:0},
+  {g:'smorta/18.webp',p:'smorta/18-p.webp',v:0},
+  {g:'smorta/19.webp',p:'smorta/19-p.webp',v:0},
+  {g:'smorta/20.webp',p:'smorta/20-p.webp',v:0}
  ],
  ferro:[
   {g:'ferro/1.webp',p:'ferro/1-p.webp',v:0},
@@ -122,7 +242,16 @@ const FOTO={
   {g:'ferro/3.webp',p:'ferro/3-p.webp',v:1},
   {g:'ferro/4.webp',p:'ferro/4-p.webp',v:0},
   {g:'ferro/5.webp',p:'ferro/5-p.webp',v:0},
-  {g:'ferro/6.webp',p:'ferro/6-p.webp',v:0}
+  {g:'ferro/6.webp',p:'ferro/6-p.webp',v:0},
+  {g:'ferro/7.webp',p:'ferro/7-p.webp',v:1},
+  {g:'ferro/8.webp',p:'ferro/8-p.webp',v:1},
+  {g:'ferro/9.webp',p:'ferro/9-p.webp',v:0},
+  {g:'ferro/10.webp',p:'ferro/10-p.webp',v:0},
+  {g:'ferro/11.webp',p:'ferro/11-p.webp',v:0},
+  {g:'ferro/12.webp',p:'ferro/12-p.webp',v:1},
+  {g:'ferro/13.webp',p:'ferro/13-p.webp',v:1},
+  {g:'ferro/14.webp',p:'ferro/14-p.webp',v:1},
+  {g:'ferro/15.webp',p:'ferro/15-p.webp',v:1}
  ],
  capo:[
   {g:'capo/1.webp',p:'capo/1-p.webp',v:0},
@@ -130,7 +259,15 @@ const FOTO={
   {g:'capo/3.webp',p:'capo/3-p.webp',v:0},
   {g:'capo/4.webp',p:'capo/4-p.webp',v:0},
   {g:'capo/5.webp',p:'capo/5-p.webp',v:0},
-  {g:'capo/6.webp',p:'capo/6-p.webp',v:0}
+  {g:'capo/6.webp',p:'capo/6-p.webp',v:0},
+  {g:'capo/7.webp',p:'capo/7-p.webp',v:1},
+  {g:'capo/8.webp',p:'capo/8-p.webp',v:1},
+  {g:'capo/9.webp',p:'capo/9-p.webp',v:0},
+  {g:'capo/10.webp',p:'capo/10-p.webp',v:0},
+  {g:'capo/11.webp',p:'capo/11-p.webp',v:0},
+  {g:'capo/12.webp',p:'capo/12-p.webp',v:0},
+  {g:'capo/13.webp',p:'capo/13-p.webp',v:0},
+  {g:'capo/14.webp',p:'capo/14-p.webp',v:0}
  ],
  levante:[
   {g:'levante/1.webp',p:'levante/1-p.webp',v:0},
@@ -138,7 +275,23 @@ const FOTO={
   {g:'levante/3.webp',p:'levante/3-p.webp',v:0},
   {g:'levante/4.webp',p:'levante/4-p.webp',v:0},
   {g:'levante/5.webp',p:'levante/5-p.webp',v:0},
-  {g:'levante/6.webp',p:'levante/6-p.webp',v:0}
+  {g:'levante/6.webp',p:'levante/6-p.webp',v:0},
+  {g:'levante/7.webp',p:'levante/7-p.webp',v:0},
+  {g:'levante/8.webp',p:'levante/8-p.webp',v:1},
+  {g:'levante/9.webp',p:'levante/9-p.webp',v:1},
+  {g:'levante/10.webp',p:'levante/10-p.webp',v:0},
+  {g:'levante/11.webp',p:'levante/11-p.webp',v:0},
+  {g:'levante/12.webp',p:'levante/12-p.webp',v:0},
+  {g:'levante/13.webp',p:'levante/13-p.webp',v:0},
+  {g:'levante/14.webp',p:'levante/14-p.webp',v:0},
+  {g:'levante/15.webp',p:'levante/15-p.webp',v:0},
+  {g:'levante/16.webp',p:'levante/16-p.webp',v:0},
+  {g:'levante/17.webp',p:'levante/17-p.webp',v:0},
+  {g:'levante/18.webp',p:'levante/18-p.webp',v:0},
+  {g:'levante/19.webp',p:'levante/19-p.webp',v:0},
+  {g:'levante/20.webp',p:'levante/20-p.webp',v:0},
+  {g:'levante/21.webp',p:'levante/21-p.webp',v:0},
+  {g:'levante/22.webp',p:'levante/22-p.webp',v:1}
  ],
  vitina:[
   {g:'vitina/1.webp',p:'vitina/1-p.webp',v:0},
@@ -146,7 +299,17 @@ const FOTO={
   {g:'vitina/3.webp',p:'vitina/3-p.webp',v:0},
   {g:'vitina/4.webp',p:'vitina/4-p.webp',v:0},
   {g:'vitina/5.webp',p:'vitina/5-p.webp',v:0},
-  {g:'vitina/6.webp',p:'vitina/6-p.webp',v:0}
+  {g:'vitina/6.webp',p:'vitina/6-p.webp',v:0},
+  {g:'vitina/7.webp',p:'vitina/7-p.webp',v:0},
+  {g:'vitina/8.webp',p:'vitina/8-p.webp',v:0},
+  {g:'vitina/9.webp',p:'vitina/9-p.webp',v:1},
+  {g:'vitina/10.webp',p:'vitina/10-p.webp',v:1},
+  {g:'vitina/11.webp',p:'vitina/11-p.webp',v:0},
+  {g:'vitina/12.webp',p:'vitina/12-p.webp',v:1},
+  {g:'vitina/13.webp',p:'vitina/13-p.webp',v:1},
+  {g:'vitina/14.webp',p:'vitina/14-p.webp',v:0},
+  {g:'vitina/15.webp',p:'vitina/15-p.webp',v:0},
+  {g:'vitina/16.webp',p:'vitina/16-p.webp',v:0}
  ],
  mura:[
   {g:'mura/1.webp',p:'mura/1-p.webp',v:0},
@@ -154,7 +317,21 @@ const FOTO={
   {g:'mura/3.webp',p:'mura/3-p.webp',v:0},
   {g:'mura/4.webp',p:'mura/4-p.webp',v:0},
   {g:'mura/5.webp',p:'mura/5-p.webp',v:0},
-  {g:'mura/6.webp',p:'mura/6-p.webp',v:0}
+  {g:'mura/6.webp',p:'mura/6-p.webp',v:0},
+  {g:'mura/7.webp',p:'mura/7-p.webp',v:0},
+  {g:'mura/8.webp',p:'mura/8-p.webp',v:0},
+  {g:'mura/9.webp',p:'mura/9-p.webp',v:1},
+  {g:'mura/10.webp',p:'mura/10-p.webp',v:1},
+  {g:'mura/11.webp',p:'mura/11-p.webp',v:1},
+  {g:'mura/12.webp',p:'mura/12-p.webp',v:1},
+  {g:'mura/13.webp',p:'mura/13-p.webp',v:1},
+  {g:'mura/14.webp',p:'mura/14-p.webp',v:1},
+  {g:'mura/15.webp',p:'mura/15-p.webp',v:1},
+  {g:'mura/16.webp',p:'mura/16-p.webp',v:1},
+  {g:'mura/17.webp',p:'mura/17-p.webp',v:1},
+  {g:'mura/18.webp',p:'mura/18-p.webp',v:1},
+  {g:'mura/19.webp',p:'mura/19-p.webp',v:1},
+  {g:'mura/20.webp',p:'mura/20-p.webp',v:1}
  ],
  arcipelago:[
   {g:'arcipelago/1.webp',p:'arcipelago/1-p.webp',v:0},
@@ -162,7 +339,15 @@ const FOTO={
   {g:'arcipelago/3.webp',p:'arcipelago/3-p.webp',v:0},
   {g:'arcipelago/4.webp',p:'arcipelago/4-p.webp',v:0},
   {g:'arcipelago/5.webp',p:'arcipelago/5-p.webp',v:0},
-  {g:'arcipelago/6.webp',p:'arcipelago/6-p.webp',v:0}
+  {g:'arcipelago/6.webp',p:'arcipelago/6-p.webp',v:0},
+  {g:'arcipelago/7.webp',p:'arcipelago/7-p.webp',v:1},
+  {g:'arcipelago/8.webp',p:'arcipelago/8-p.webp',v:1},
+  {g:'arcipelago/9.webp',p:'arcipelago/9-p.webp',v:0},
+  {g:'arcipelago/10.webp',p:'arcipelago/10-p.webp',v:0},
+  {g:'arcipelago/11.webp',p:'arcipelago/11-p.webp',v:0},
+  {g:'arcipelago/12.webp',p:'arcipelago/12-p.webp',v:0},
+  {g:'arcipelago/13.webp',p:'arcipelago/13-p.webp',v:0},
+  {g:'arcipelago/14.webp',p:'arcipelago/14-p.webp',v:0}
  ],
  another:[
   {g:'another/1.webp',p:'another/1.webp',v:1},
@@ -170,7 +355,9 @@ const FOTO={
   {g:'another/3.webp',p:'another/3-p.webp',v:0},
   {g:'another/4.webp',p:'another/4.webp',v:1},
   {g:'another/5.webp',p:'another/5-p.webp',v:0},
-  {g:'another/6.webp',p:'another/6-p.webp',v:0}
+  {g:'another/6.webp',p:'another/6-p.webp',v:0},
+  {g:'another/7.webp',p:'another/7-p.webp',v:0},
+  {g:'another/8.webp',p:'another/8-p.webp',v:0}
  ],
  guaca:[
   {g:'guaca/1.webp',p:'guaca/1-p.webp',v:0},
@@ -178,7 +365,8 @@ const FOTO={
   {g:'guaca/3.webp',p:'guaca/3-p.webp',v:1},
   {g:'guaca/4.webp',p:'guaca/4-p.webp',v:1},
   {g:'guaca/5.webp',p:'guaca/5-p.webp',v:1},
-  {g:'guaca/6.webp',p:'guaca/6-p.webp',v:0}
+  {g:'guaca/6.webp',p:'guaca/6-p.webp',v:0},
+  {g:'guaca/7.webp',p:'guaca/7-p.webp',v:1}
  ],
  medici:[
   {g:'medici/1.webp',p:'medici/1-p.webp',v:0},
@@ -186,7 +374,21 @@ const FOTO={
   {g:'medici/3.webp',p:'medici/3-p.webp',v:0},
   {g:'medici/4.webp',p:'medici/4-p.webp',v:0},
   {g:'medici/5.webp',p:'medici/5-p.webp',v:0},
-  {g:'medici/6.webp',p:'medici/6-p.webp',v:0}
+  {g:'medici/6.webp',p:'medici/6-p.webp',v:0},
+  {g:'medici/7.webp',p:'medici/7-p.webp',v:0},
+  {g:'medici/8.webp',p:'medici/8-p.webp',v:1},
+  {g:'medici/9.webp',p:'medici/9-p.webp',v:1},
+  {g:'medici/10.webp',p:'medici/10-p.webp',v:0},
+  {g:'medici/11.webp',p:'medici/11-p.webp',v:0},
+  {g:'medici/12.webp',p:'medici/12-p.webp',v:1},
+  {g:'medici/13.webp',p:'medici/13-p.webp',v:1},
+  {g:'medici/14.webp',p:'medici/14-p.webp',v:0},
+  {g:'medici/15.webp',p:'medici/15-p.webp',v:0},
+  {g:'medici/16.webp',p:'medici/16-p.webp',v:0},
+  {g:'medici/17.webp',p:'medici/17-p.webp',v:0},
+  {g:'medici/18.webp',p:'medici/18-p.webp',v:0},
+  {g:'medici/19.webp',p:'medici/19-p.webp',v:0},
+  {g:'medici/20.webp',p:'medici/20-p.webp',v:0}
  ],
  panto:[
   {g:'panto/1.webp',p:'panto/1-p.webp',v:0},
@@ -194,7 +396,18 @@ const FOTO={
   {g:'panto/3.webp',p:'panto/3-p.webp',v:0},
   {g:'panto/4.webp',p:'panto/4-p.webp',v:0},
   {g:'panto/5.webp',p:'panto/5-p.webp',v:0},
-  {g:'panto/6.webp',p:'panto/6-p.webp',v:0}
+  {g:'panto/6.webp',p:'panto/6-p.webp',v:0},
+  {g:'panto/7.webp',p:'panto/7-p.webp',v:0},
+  {g:'panto/8.webp',p:'panto/8-p.webp',v:1},
+  {g:'panto/9.webp',p:'panto/9-p.webp',v:1},
+  {g:'panto/10.webp',p:'panto/10-p.webp',v:1},
+  {g:'panto/11.webp',p:'panto/11-p.webp',v:1},
+  {g:'panto/12.webp',p:'panto/12-p.webp',v:1},
+  {g:'panto/13.webp',p:'panto/13-p.webp',v:1},
+  {g:'panto/14.webp',p:'panto/14-p.webp',v:1},
+  {g:'panto/15.webp',p:'panto/15-p.webp',v:1},
+  {g:'panto/16.webp',p:'panto/16-p.webp',v:1},
+  {g:'panto/17.webp',p:'panto/17-p.webp',v:1}
  ],
  melania:[
   {g:'melania/1.webp',p:'melania/1.webp',v:0},
@@ -202,7 +415,15 @@ const FOTO={
   {g:'melania/3.webp',p:'melania/3-p.webp',v:0},
   {g:'melania/4.webp',p:'melania/4-p.webp',v:0},
   {g:'melania/5.webp',p:'melania/5-p.webp',v:0},
-  {g:'melania/6.webp',p:'melania/6-p.webp',v:1}
+  {g:'melania/6.webp',p:'melania/6-p.webp',v:1},
+  {g:'melania/7.webp',p:'melania/7-p.webp',v:0},
+  {g:'melania/8.webp',p:'melania/8-p.webp',v:0},
+  {g:'melania/9.webp',p:'melania/9-p.webp',v:0},
+  {g:'melania/10.webp',p:'melania/10-p.webp',v:1},
+  {g:'melania/11.webp',p:'melania/11-p.webp',v:1},
+  {g:'melania/12.webp',p:'melania/12-p.webp',v:1},
+  {g:'melania/13.webp',p:'melania/13-p.webp',v:0},
+  {g:'melania/14.webp',p:'melania/14-p.webp',v:0}
  ],
  torino:[
   {g:'torino/1.webp',p:'torino/1-p.webp',v:0},
@@ -210,7 +431,17 @@ const FOTO={
   {g:'torino/3.webp',p:'torino/3-p.webp',v:0},
   {g:'torino/4.webp',p:'torino/4-p.webp',v:0},
   {g:'torino/5.webp',p:'torino/5-p.webp',v:0},
-  {g:'torino/6.webp',p:'torino/6-p.webp',v:0}
+  {g:'torino/6.webp',p:'torino/6-p.webp',v:0},
+  {g:'torino/7.webp',p:'torino/7-p.webp',v:0},
+  {g:'torino/8.webp',p:'torino/8-p.webp',v:0},
+  {g:'torino/9.webp',p:'torino/9-p.webp',v:0},
+  {g:'torino/10.webp',p:'torino/10-p.webp',v:0},
+  {g:'torino/11.webp',p:'torino/11-p.webp',v:0},
+  {g:'torino/12.webp',p:'torino/12-p.webp',v:1},
+  {g:'torino/13.webp',p:'torino/13-p.webp',v:0},
+  {g:'torino/14.webp',p:'torino/14-p.webp',v:0},
+  {g:'torino/15.webp',p:'torino/15-p.webp',v:0},
+  {g:'torino/16.webp',p:'torino/16-p.webp',v:0}
  ],
  seaview:[
   {g:'seaview/1.webp',p:'seaview/1-p.webp',v:0},
@@ -219,7 +450,15 @@ const FOTO={
   {g:'seaview/4.webp',p:'seaview/4.webp',v:1},
   {g:'seaview/5.webp',p:'seaview/5.webp',v:1},
   {g:'seaview/6.webp',p:'seaview/6-p.webp',v:0},
-  {g:'seaview/7.webp',p:'seaview/7.webp',v:1}
+  {g:'seaview/7.webp',p:'seaview/7.webp',v:1},
+  {g:'seaview/8.webp',p:'seaview/8-p.webp',v:0},
+  {g:'seaview/9.webp',p:'seaview/9-p.webp',v:1},
+  {g:'seaview/10.webp',p:'seaview/10-p.webp',v:1},
+  {g:'seaview/11.webp',p:'seaview/11-p.webp',v:1},
+  {g:'seaview/12.webp',p:'seaview/12-p.webp',v:1},
+  {g:'seaview/13.webp',p:'seaview/13-p.webp',v:1},
+  {g:'seaview/14.webp',p:'seaview/14-p.webp',v:1},
+  {g:'seaview/15.webp',p:'seaview/15-p.webp',v:1}
  ],
  erasmus:[
   {g:'erasmus/1.webp',p:'erasmus/1-p.webp',v:0},
@@ -227,6 +466,10 @@ const FOTO={
   {g:'erasmus/3.webp',p:'erasmus/3-p.webp',v:0},
   {g:'erasmus/4.webp',p:'erasmus/4-p.webp',v:0},
   {g:'erasmus/5.webp',p:'erasmus/5-p.webp',v:0},
-  {g:'erasmus/6.webp',p:'erasmus/6-p.webp',v:0}
+  {g:'erasmus/6.webp',p:'erasmus/6-p.webp',v:0},
+  {g:'erasmus/7.webp',p:'erasmus/7-p.webp',v:0},
+  {g:'erasmus/8.webp',p:'erasmus/8-p.webp',v:0},
+  {g:'erasmus/9.webp',p:'erasmus/9-p.webp',v:0},
+  {g:'erasmus/10.webp',p:'erasmus/10-p.webp',v:0}
  ]
 };

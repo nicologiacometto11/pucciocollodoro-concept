@@ -63,7 +63,7 @@ h1{color:var(--mattone);font-weight:500;font-size:clamp(42px,5.8vw,96px);line-he
 }
 @media (max-width:600px){
   /* menu: tre lineette che diventano una X e aprono le voci a tutto schermo */
-  .tre{all:unset;box-sizing:border-box;display:grid;place-content:center;gap:6px;width:48px;height:48px;margin:-4px 0 -4px -11px;color:var(--ruggine);cursor:pointer;-webkit-tap-highlight-color:transparent}
+  .tre{all:unset;box-sizing:border-box;display:grid;place-content:center;gap:6px;width:48px;height:48px;margin:-4px -11px -4px 0;color:var(--ruggine);cursor:pointer;-webkit-tap-highlight-color:transparent}
   .tre i{width:26px;height:2px;background:currentColor;transition:transform .3s,opacity .2s}
   .tre[aria-expanded="true"] i:nth-child(1){transform:translateY(8px) rotate(45deg)}
   .tre[aria-expanded="true"] i:nth-child(2){opacity:0}
@@ -81,9 +81,9 @@ h1{color:var(--mattone);font-weight:500;font-size:clamp(42px,5.8vw,96px);line-he
 <body>
 <script src="logo.js"></script>
 <header class="top wrap">
+  <a class="logo" href="index.html" aria-label="Pucciocollodoro Architetti"><svg class="simbolo" aria-hidden="true"><use href="#logo-simbolo"/></svg><svg class="nome" aria-hidden="true"><use href="#logo-nome"/></svg></a>
   <button class="tre" id="tre" type="button" aria-label="Apri il menu" aria-expanded="false" aria-controls="menu"><i></i><i></i><i></i></button>
   <nav id="menu"><a href="index.html">Home</a><a href="index.html#lavori">Progetti</a><a href="index.html#studio">Studio</a><a href="index.html#press">Press</a><a href="index.html#contatti">Contatti</a><a class="lingua" href="?lang=en" hreflang="en" lang="en" aria-label="English version">EN</a></nav>
-  <a class="logo" href="index.html" aria-label="Pucciocollodoro Architetti"><svg class="simbolo" aria-hidden="true"><use href="#logo-simbolo"/></svg><svg class="nome" aria-hidden="true"><use href="#logo-nome"/></svg></a>
 </header>
 <main class="wrap">
   <div class="testo">

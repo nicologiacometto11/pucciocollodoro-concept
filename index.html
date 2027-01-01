@@ -85,8 +85,7 @@ img{display:block;max-width:100%}
 .hero .foto::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;opacity:.10;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E")}
 .hero-txt{padding-top:clamp(20px,3.2vh,34px);padding-bottom:clamp(20px,3.2vh,34px)}
 .hero h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-.hero-txt{display:grid;grid-template-columns:auto minmax(0,24em);justify-content:space-between;align-items:center;gap:10px clamp(28px,4vw,64px)}
-.hero .payoff{color:var(--mattone);font-family:var(--disp);font-weight:800;font-size:clamp(34px,4.6vw,84px);line-height:1;letter-spacing:-.035em;text-transform:uppercase;white-space:nowrap}
+.hero .payoff{color:var(--mattone);font-family:var(--disp);font-weight:800;font-size:clamp(24px,2.3vw,42px);line-height:1;letter-spacing:-.03em;text-transform:uppercase;white-space:nowrap}
 .hero p{text-wrap:balance;font-size:18px;opacity:0;animation:rise .9s cubic-bezier(.2,.7,.2,1) calc(var(--via) + .9s) forwards}
 @keyframes settle{to{transform:scale(1)}}
 @keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
@@ -97,7 +96,7 @@ img{display:block;max-width:100%}
 #lavori::before,#studio::before,.disc::before,#press::before{content:"";position:absolute;top:0;left:clamp(20px,5vw,72px);right:clamp(20px,5vw,72px);border-top:1px solid var(--linea)}
 #lavori h2,#studio h2,.disc h2,#press h2{margin-top:-.115em}
 #lavori,#studio,#press{scroll-margin-top:calc(104px - var(--aria))}
-#lavori{margin-top:calc(var(--aria) - clamp(20px,3.2vh,34px) - .55vw)}
+#lavori{margin-top:calc(var(--aria) - clamp(20px,3.2vh,34px) - .28vw)}
 #studio,#press{padding-bottom:calc(var(--aria) - 6px)}
 .disc{padding-bottom:calc(var(--aria) - 1.35vw)}
 @media (max-width:1286px){.disc{padding-bottom:calc(var(--aria) - 6px)}}
@@ -158,7 +157,7 @@ dialog[open]{animation:pop .45s cubic-bezier(.2,.7,.2,1)}
 .shots{background:var(--linea);display:flex;flex-direction:column;min-width:0}
 .shots>img{width:100%;height:min(70vh,720px);object-fit:cover}
 .shots>img.v{object-fit:contain}
-.thumbs{display:flex;gap:6px;padding:6px;overflow-x:auto}
+.thumbs{position:relative;display:flex;gap:6px;padding:6px;overflow-x:auto}
 .thumbs button{flex:1 1 0;min-width:64px;height:76px;padding:0;border:0;background:none;cursor:pointer;opacity:.6;transition:opacity .25s}
 .thumbs button:hover,.thumbs button[aria-pressed="true"]{opacity:1}
 .thumbs button[aria-pressed="true"]{box-shadow:0 0 0 2px var(--mattone)}
@@ -189,14 +188,14 @@ dialog[open]{animation:pop .45s cubic-bezier(.2,.7,.2,1)}
 .contact{scroll-margin-top:16px}
 .studio{display:grid;gap:clamp(36px,4.4vw,64px)}
 .studio h2{color:var(--mattone);font-family:var(--disp);font-weight:500;font-size:clamp(34px,4.6vw,72px);letter-spacing:-.022em;line-height:1.02}
-/* testo a sinistra, i due partner a destra: il testo finisce in basso insieme alla foto */
-.studio .txt{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);grid-template-rows:auto 1fr auto;gap:clamp(20px,2.2vw,32px) clamp(36px,6vw,110px)}
+/* testo a sinistra, i due partner a destra; i paragrafi sono tutti uguali e alla stessa distanza */
+.studio .txt{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);grid-template-rows:auto auto 1fr;gap:clamp(20px,2.2vw,32px) clamp(36px,6vw,110px)}
 /* il margine porta il bordo della foto all'altezza delle lettere del titolo */
 .studio .txt figure{grid-column:2;grid-row:1/4;margin-top:calc(clamp(34px,4.6vw,72px)*.035)}
 .studio .txt img{display:block;width:100%;height:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 62%;background:var(--linea)}
-.studio .primo{font-size:clamp(20px,2.05vw,42px);line-height:1.35;letter-spacing:-.01em;text-wrap:pretty}
+.studio .primo{font-size:clamp(17px,1.3vw,26px);max-width:62ch;text-wrap:pretty}
 .primo b{display:block;margin-bottom:.7em;font-size:clamp(16px,1.2vw,22px);font-weight:700;letter-spacing:.08em;text-transform:uppercase}
-.resto{display:grid;gap:14px;font-size:clamp(17px,1.3vw,26px);max-width:62ch;text-wrap:pretty}
+.resto{display:grid;align-content:start;gap:14px;margin-top:calc(14px - clamp(20px,2.2vw,32px));font-size:clamp(17px,1.3vw,26px);max-width:62ch;text-wrap:pretty}
 .people{display:grid;grid-template-columns:repeat(4,1fr);gap:28px clamp(10px,1.4vw,20px)}
 /* ritratti scontornati: il colore è quello della cornice, uguale per tutti */
 .people figure{overflow:hidden;aspect-ratio:4/5;background:var(--linea)}
@@ -286,7 +285,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:#fff;box-shado
 @media (max-width:600px){
   .top{gap:12px}
   /* menu: tre lineette che diventano una X e aprono le voci a tutto schermo */
-  .tre{all:unset;box-sizing:border-box;display:grid;place-content:center;gap:6px;width:48px;height:48px;margin:-4px 0 -4px -11px;color:var(--ruggine);cursor:pointer;-webkit-tap-highlight-color:transparent}
+  .tre{all:unset;box-sizing:border-box;display:grid;place-content:center;gap:6px;width:48px;height:48px;margin:-4px -11px -4px 0;color:var(--ruggine);cursor:pointer;-webkit-tap-highlight-color:transparent}
   .tre i{width:26px;height:2px;background:currentColor;transition:transform .3s,opacity .2s}
   .tre[aria-expanded="true"] i:nth-child(1){transform:translateY(8px) rotate(45deg)}
   .tre[aria-expanded="true"] i:nth-child(2){opacity:0}
@@ -311,11 +310,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:#fff;box-shado
 /* telefono: aree di tocco comode e schermo reale sotto la barra del browser */
 @media (max-width:900px){
   .top{padding-top:12px;padding-bottom:12px;box-shadow:0 1px 0 var(--linea)}
-  .hero-txt{grid-template-columns:1fr}
-  .hero .payoff{font-size:min(8.6vw,72px)}
-  /* la frase sta su due righe larghe quanto il motto: la proporzione dipende dalla lunghezza del testo */
-  .hero .payoff+p{font-size:calc(min(8.6vw,72px)*.491);line-height:1.36;letter-spacing:0}
-  :lang(en) .hero .payoff+p{font-size:calc(min(8.6vw,72px)*.452)}
+  .hero .payoff{font-size:clamp(24px,3.6vw,34px)}
   .cgrid a,.legal a{display:inline-block;padding:8px 0}
   .boring a{padding:10px 0}
   .hero{height:100svh;padding-top:64px}
@@ -333,7 +328,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:#fff;box-shado
   .studio .txt{grid-template-columns:1fr 1fr;grid-template-rows:auto auto 1fr auto;gap:18px 28px}
   .studio .txt figure{grid-row:2/4;margin-top:5px}
   .studio .txt img{aspect-ratio:9/10;object-position:74% 62%}
-  .studio .primo{grid-column:1;grid-row:2;font-size:clamp(20px,2.7vw,24px)}
+  .studio .primo{grid-column:1;grid-row:2;font-size:17px}
   .resto{display:contents}
   .studio .txt h2{grid-column:1/-1}
   .resto p{grid-row:4;font-size:17px}
@@ -371,6 +366,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:#fff;box-shado
   .studio .txt{display:block}
   .studio .txt figure{margin:24px 0}
   .studio .primo{margin-top:18px}
+  .resto{margin-top:0}
   .contact{padding-top:64px;scroll-margin-top:30px}
   .consent{text-wrap:balance}
   /* la X resta visibile anche scorrendo la scheda */
@@ -411,9 +407,9 @@ a.addEventListener('animationend',e=>{if(e.animationName==='via'){ev.forEach(x=>
 </script>
 
 <header class="top wrap" id="top">
+  <a class="logo" href="#" aria-label="Pucciocollodoro Architetti"><svg class="simbolo" aria-hidden="true"><use href="#logo-simbolo"/></svg><svg class="nome" aria-hidden="true"><use href="#logo-nome"/></svg></a>
   <button class="tre" id="tre" type="button" aria-label="Apri il menu" aria-expanded="false" aria-controls="menu"><i></i><i></i><i></i></button>
   <nav id="menu"><a href="#">Home</a><a href="#lavori">Progetti</a><a href="#studio">Studio</a><a href="#press">Press</a><a href="#contatti">Contatti</a><a class="lingua" href="?lang=en" hreflang="en" lang="en" aria-label="English version">EN</a></nav>
-  <a class="logo" href="#" aria-label="Pucciocollodoro Architetti"><svg class="simbolo" aria-hidden="true"><use href="#logo-simbolo"/></svg><svg class="nome" aria-hidden="true"><use href="#logo-nome"/></svg></a>
 </header>
 
 <section class="hero">
@@ -447,7 +443,6 @@ a.addEventListener('animationend',e=>{if(e.animationName==='via'){ev.forEach(x=>
   <div class="hero-txt wrap">
     <h1>Puccio Collodoro Architetti</h1>
     <p class="payoff">No ordinary spaces</p>
-    <p>Architetti a Palermo e Gela. Progettiamo case, locali e negozi che hanno un carattere tutto loro.</p>
   </div>
 </section>
 
@@ -500,7 +495,8 @@ a.addEventListener('animationend',e=>{if(e.animationName==='via'){ev.forEach(x=>
   </div>
 </section>
 
-<section class="disc wrap">
+<!-- nascosta su richiesta: per rimetterla basta togliere hidden -->
+<section class="disc wrap" hidden>
   <h2>Dalla piccola alla&nbsp;grande&nbsp;scala.</h2>
   <ul class="voci" id="voci">
     <li class="voce on"><h3><button type="button" aria-pressed="true">Architettura</button></h3><figure><img loading="lazy" src="foto/patio/2.webp" style="background-image:url('foto/patio/2-p.webp')" alt="Casa Patio, Palermo: scala in legno e vetro che sale lungo una parete in gres"><figcaption>Progettazione architettonica in larga e piccola scala.<small>Casa Patio, Palermo</small></figcaption></figure></li>
@@ -671,11 +667,13 @@ track.addEventListener('scroll',move,{passive:true});
 addEventListener('resize',move);addEventListener('load',move);move();
 
 // modale
-const dlg=document.getElementById('dlg');
+const dlg=document.getElementById('dlg');let qui=0,sfoglia;
 function openP(p){
   cur=p;const img=document.getElementById('dlgImg'),th=document.getElementById('thumbs'),G=FOTO[p.id];
-  const show=n=>{img.src=U+G[n].g;img.className=G[n].v?'v':'';img.alt=`${p.n}, foto ${n+1} di ${G.length}`;[...th.children].forEach((b,i)=>b.setAttribute('aria-pressed',i===n))};
-  th.innerHTML=G.map((f,n)=>`<button type="button" aria-label="Foto ${n+1}"><img src="${U+f.p}" alt=""></button>`).join('');
+  const show=n=>{qui=n;img.src=U+G[n].g;img.className=G[n].v?'v':'';img.alt=`${p.n}, foto ${n+1} di ${G.length}`;[...th.children].forEach((b,i)=>b.setAttribute('aria-pressed',i===n));
+    const b=th.children[n];if(b)th.scrollTo({left:b.offsetLeft-(th.clientWidth-b.offsetWidth)/2,behavior:dlg.open?dolce:'auto'})};
+  sfoglia=d=>show((qui+d+G.length)%G.length);
+  th.innerHTML=G.map((f,n)=>`<button type="button" aria-label="Foto ${n+1}"><img loading="lazy" src="${U+f.p}" alt=""></button>`).join('');
   [...th.children].forEach((b,n)=>b.onclick=()=>show(n));show(curMat?vista(p)[0]:0);
   document.getElementById('dlgTitle').textContent=p.n;document.getElementById('dlgDesc').textContent=p.d;
   // le righe senza dato non vengono mostrate
@@ -684,11 +682,11 @@ function openP(p){
   dlg.scrollTop=0;
   if(!dlg.open){dlg.showModal();document.documentElement.style.overflow='hidden'}
 }
-// precedente/successivo: seguono il filtro attivo
+// i tasti Precedente e Successivo cambiano progetto e seguono il filtro attivo; le frecce della tastiera scorrono le foto
 const step=d=>{const l=vis(),k=l.indexOf(cur);if(k>-1)openP(l[(k+d+l.length)%l.length])};
 document.getElementById('prev').onclick=()=>step(-1);
 document.getElementById('next').onclick=()=>step(1);
-addEventListener('keydown',e=>{if(!dlg.open)return;if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)});
+addEventListener('keydown',e=>{if(!dlg.open)return;const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d){e.preventDefault();sfoglia(d)}});
 document.getElementById('close').onclick=()=>dlg.close();
 dlg.addEventListener('close',()=>{document.documentElement.style.overflow=''});
 dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
