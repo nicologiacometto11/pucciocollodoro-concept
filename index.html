@@ -255,21 +255,40 @@ dialog[open]{animation:pop .45s cubic-bezier(.2,.7,.2,1)}
 .cgrid a{display:inline-block;padding:4px 0;text-decoration:none}
 .cgrid a:hover{text-decoration:underline}
 /* modulo: sul mattone solo testo bianco, ogni tinta più scura scende sotto 4,5:1 */
-form{display:grid;gap:20px;align-content:start}
-label{display:grid;gap:4px;font-size:15px}
-input,select,textarea{font:inherit;font-size:17px;color:#fff;background:transparent;border:0;border-bottom:1px solid rgba(255,255,255,.7);padding:10px 0;border-radius:0;width:100%}
-select{-webkit-appearance:none;appearance:none;min-height:46px;padding-right:28px;cursor:pointer;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%23fff' stroke-width='1.5'%3E%3Cpath d='M1 1.5l5 5 5-5'/%3E%3C/svg%3E") no-repeat right 4px center}
-select option{color:var(--testo)}
-textarea{display:block;min-height:110px;resize:vertical}
-::placeholder{color:#fff;opacity:.93}
-input:focus,select:focus,textarea:focus{outline:none;border-color:#fff;box-shadow:0 1px 0 #fff}
-.consent{display:flex;align-items:center;gap:12px;cursor:pointer}
-.consent input{width:20px;height:20px;flex:none;accent-color:var(--ruggine)}
+/* due colonne finché nome ed email ci stanno affiancati */
+form{display:grid;grid-template-columns:repeat(auto-fit,minmax(max(210px,34%),1fr));gap:30px 32px;align-content:start}
+form>*{grid-column:1/-1}
+form>.meta{grid-column:auto}
+/* l'etichetta sta sulla riga; quando si scrive diventa piccola e sale */
+.campo{position:relative;display:block;font-size:20px;line-height:1.4}
+.campo input,.campo textarea{display:block;width:100%;font:inherit;color:#fff;background:transparent;border:0;border-bottom:1px solid rgba(255,255,255,.7);border-radius:0;padding:24px 0 10px}
+.campo textarea{resize:none;overflow:hidden}
+.campo :focus{outline:none;border-color:#fff;box-shadow:0 1px 0 #fff}
+.campo input:-webkit-autofill{-webkit-text-fill-color:#fff;box-shadow:inset 0 0 0 99px var(--mattone)}
+.campo>span{position:absolute;left:0;top:24px;pointer-events:none;transition:top .2s,font-size .2s}
+.campo:focus-within>span,.campo :not(:placeholder-shown)+span{top:0;font-size:14px}
+.campo+small{display:block;margin-top:9px;font-size:15px;text-wrap:pretty}
+/* tipo di progetto: parole da scegliere, come i filtri di Progetti */
+.tipo{border:0;min-width:0;margin-bottom:-12px;container-type:inline-size}
+.tipo legend{font-size:20px;line-height:1.4;margin-bottom:4px}
+.tipo div{display:flex;flex-wrap:wrap;gap:0 24px}
+@container (max-width:570px){.tipo div{max-width:400px}} /* tre e due, così «Altro» non resta solo */
+.tipo label{position:relative;padding:9px 0;font-size:16px;text-transform:uppercase;letter-spacing:.01em;cursor:pointer;text-decoration:underline;text-decoration-color:transparent;text-decoration-thickness:2px;text-underline-offset:6px;transition:text-decoration-color .2s}
+.tipo input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.tipo label:has(:checked){text-decoration-color:#fff}
+.tipo label:has(:focus-visible){outline:2px solid #fff;outline-offset:2px}
+@media(hover:hover){.tipo label:hover{text-decoration-color:#fff}}
+.invio{display:flex;justify-content:space-between;align-items:center;gap:22px;flex-wrap:wrap}
+.consent{display:flex;align-items:center;gap:12px;font-size:15px;cursor:pointer}
+.consent input{-webkit-appearance:none;appearance:none;display:grid;place-items:center;width:20px;height:20px;flex:none;border:1.5px solid #fff;border-radius:0;background:none;cursor:pointer}
+.consent input:checked::after{content:"";width:10px;height:10px;background:#fff}
 .consent input:focus-visible{outline:2px solid #fff;outline-offset:3px}
-.send{justify-self:start;font:inherit;font-weight:600;color:var(--ruggine);background:var(--salvia);border:0;border-radius:0;padding:15px 32px;cursor:pointer;transition:background .2s}
+.send{font:inherit;font-size:16px;font-weight:600;text-transform:uppercase;letter-spacing:.01em;color:var(--ruggine);background:var(--salvia);border:0;border-radius:0;padding:15px 28px;cursor:pointer;transition:background .2s}
+.send::after{content:"\a0→"}
 .send:hover{background:#fff}
 .send:disabled{opacity:.6;cursor:default}
-.ok{min-height:1.55em;font-size:17px}
+.ok{flex:0 0 100%;font-size:17px}
+.ok:empty{margin-top:-22px}
 .ok a{color:inherit;text-decoration:underline;text-underline-offset:4px}
 .legal{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:48px;align-items:center;font-size:15px;border-top:1px solid rgba(255,255,255,.4);padding-top:20px}
 
@@ -285,7 +304,8 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:#fff;box-shado
   .shots>img{height:42vh}
   .thumbs button{height:54px}
   .scrivi{grid-template-columns:minmax(0,1fr);grid-template-rows:none}
-  .scrivi form{grid-area:auto;margin-top:32px}
+  .scrivi form{grid-area:auto;margin-top:16px}
+  .recapiti{margin-top:20px}
   .people{grid-template-columns:1fr 1fr}
   .top nav{gap:clamp(10px,2vw,18px);font-size:clamp(13px,2vw,15px)}
   /* su mobile i progetti scorrono col dito */
@@ -379,6 +399,9 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:#fff;box-shado
   .resto{margin-top:0}
   .contact{padding-top:64px;scroll-margin-top:30px}
   .consent{text-wrap:balance}
+  form{row-gap:22px}
+  .tipo{margin-bottom:-4px}
+  .send{width:100%}
   /* la X resta visibile anche scorrendo la scheda */
   .close{position:sticky;margin:0 0 -52px auto}
 }
@@ -536,16 +559,18 @@ a.addEventListener('animationend',e=>{if(e.animationName==='via'){ev.forEach(x=>
   <div class="scrivi">
     <h2>Parliamo del<br>tuo progetto</h2>
     <form id="form" novalidate>
-      <label>Nome e cognome<input name="nome" required autocomplete="name"></label>
-      <label>Email<input name="email" type="email" required autocomplete="email"></label>
-      <label>Che tipo di progetto?
-        <select name="tipo"><option>Casa</option><option>Ristorante o bar</option><option>Negozio</option><option>Struttura ricettiva</option><option>Altro</option></select>
-      </label>
-      <label>Raccontaci qualcosa<textarea name="msg" placeholder="Dove si trova, quanti metri quadri, cosa vorresti cambiare"></textarea></label>
-      <label class="consent"><input type="checkbox" required><span>Ho letto la <a href="privacy.html" target="_blank">privacy policy</a>.</span></label>
+      <label class="campo meta"><input name="nome" required autocomplete="name" placeholder=" "><span>Nome e cognome</span></label>
+      <label class="campo meta"><input name="email" type="email" required autocomplete="email" placeholder=" "><span>Email</span></label>
+      <fieldset class="tipo"><legend>Che tipo di progetto?</legend>
+        <div><label><input type="radio" name="tipo"><span>Casa</span></label><label><input type="radio" name="tipo"><span>Ristorante o bar</span></label><label><input type="radio" name="tipo"><span>Negozio</span></label><label><input type="radio" name="tipo"><span>Struttura ricettiva</span></label><label><input type="radio" name="tipo"><span>Altro</span></label></div>
+      </fieldset>
+      <div><label class="campo"><textarea name="msg" rows="1" placeholder=" " aria-describedby="aiuto"></textarea><span>Raccontaci qualcosa</span></label><small id="aiuto">Dove si trova, quanti metri&nbsp;quadri, cosa&nbsp;vorresti&nbsp;cambiare</small></div>
       <input name="_honey" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" hidden>
-      <button class="send" type="submit">Invia richiesta</button>
-      <p class="ok" id="ok" aria-live="polite"></p>
+      <div class="invio">
+        <label class="consent"><input type="checkbox" required><span>Ho letto la <a href="privacy.html" target="_blank">privacy policy</a>.</span></label>
+        <button class="send" type="submit">Invia richiesta</button>
+        <p class="ok" id="ok" aria-live="polite"></p>
+      </div>
     </form>
     <div class="recapiti">
       <a class="mail" href="mailto:info@pucciocollodoro.it">info@pucciocollodoro.it</a>
@@ -719,17 +744,21 @@ voci.forEach(v=>centro.observe(v));
 // modulo: FormSubmit inoltra la richiesta all'email dello studio (la prima volta va attivato dal link che arriva lì).
 // Se l'invio non è confermato, resta un link che apre l'email con la richiesta già scritta
 const POSTA='info@pucciocollodoro.it',modulo=document.getElementById('form'),esito=document.getElementById('ok');
+// il messaggio si allunga mentre si scrive
+const msg=modulo.elements.msg,allunga=()=>{msg.style.height='auto';msg.style.height=msg.scrollHeight+1+'px'};
+msg.oninput=allunga;modulo.addEventListener('input',()=>esito.textContent='');addEventListener('resize',()=>{if(msg.value)allunga()});
 modulo.onsubmit=async e=>{
   e.preventDefault();
   if(!modulo.checkValidity()){esito.textContent='Compila nome, email e la casella della privacy per inviare.';modulo.querySelector(':invalid').focus();return}
   const d=Object.fromEntries(new FormData(modulo)),tasto=modulo.querySelector('.send'),oggetto=`${EN?'Website enquiry':'Richiesta dal sito'}: ${d.nome}`;
+  d.tipo=modulo.querySelector('[name=tipo]:checked')?.parentNode.textContent.trim()||(EN?'not specified':'non indicato');
   if(d._honey)return; // campo nascosto: lo riempiono solo i robot
   tasto.disabled=true;esito.textContent='Invio in corso…';
   try{
     const r=await fetch(`https://formsubmit.co/ajax/${POSTA}`,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},signal:AbortSignal.timeout(15000),
       body:JSON.stringify({Nome:d.nome,email:d.email,Tipo:d.tipo,Messaggio:d.msg,_subject:oggetto,_template:'table'})});
     if(!r.ok||String((await r.json()).success)!=='true')throw 0;
-    modulo.reset();esito.textContent='Grazie, la richiesta è partita. Ti rispondiamo per email.';
+    modulo.reset();msg.style.height='';esito.textContent='Grazie, la richiesta è partita. Ti rispondiamo per email.';
   }catch{
     const a=document.createElement('a');a.textContent='Mandala per email';
     a.href=`mailto:${POSTA}?subject=${encodeURIComponent(oggetto)}&body=${encodeURIComponent(`${d.msg}\n\n${EN?'Type of project':'Tipo di progetto'}: ${d.tipo}\n${d.nome}\n${d.email}`)}`;
