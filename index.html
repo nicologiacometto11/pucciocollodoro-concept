@@ -36,6 +36,7 @@ if(performance.getEntriesByType('navigation')[0]?.type==='reload'){
   --testo:#30362F;
   --linea:#B9C1B5;
   --aria:clamp(56px,5.4vw,88px); /* spazio sopra e sotto ogni linea che divide le sezioni */
+  --titolo:clamp(23px,1.75vw,34px); /* Progetti, Studio e Press: maiuscoli, poco più grandi del menu */
   --via:2.2s;          /* durata dell'apertura: la prima schermata parte dopo */
   /* alternativa libera a Suisse Int'l, che è a pagamento: con la licenza basta cambiare qui */
   --disp:"Inter Tight","Helvetica Neue",Arial,sans-serif;
@@ -104,9 +105,11 @@ img{display:block;max-width:100%}
 @media (max-width:600px){.disc{padding-bottom:calc(var(--aria) - 1px)}}
 
 /* progetti in orizzontale */
-.track-stick{display:flex;flex-direction:column;justify-content:center;padding:0 0 calc(var(--aria) - 5px);--h:clamp(280px,calc(100vh - 376px),820px)}
+.track-stick{display:flex;flex-direction:column;justify-content:center;padding:0 0 calc(var(--aria) - 5px);--h:clamp(280px,calc(100vh - 336px),820px)}
 .track-bar{display:flex;justify-content:space-between;align-items:center;gap:clamp(10px,1.2vw,18px) 20px;flex-wrap:wrap;margin-bottom:24px}
-.track-bar h2{color:var(--mattone);font-family:var(--disp);font-weight:500;font-size:clamp(34px,4.6vw,72px);letter-spacing:-.022em;line-height:1.02}
+/* le frecce sono più alte del titolo: così non lo spingono giù */
+.track-bar .arrows{margin-block:calc((var(--titolo)*1.02 - 44px)/2)}
+.track-bar h2{color:var(--mattone);font-family:var(--disp);font-weight:600;font-size:var(--titolo);letter-spacing:0;line-height:1.02;text-transform:uppercase}
 /* filtri: solo testo, tutti su una riga; se lo spazio non basta vanno a capo Materiale e Lavori in corso insieme */
 .filtri{flex:1 0 100%;display:flex;flex-wrap:wrap;gap:0 clamp(16px,2.2vw,34px)}
 .chips,.extra{display:flex;flex-wrap:wrap;gap:0 clamp(16px,2.2vw,34px)}
@@ -144,7 +147,7 @@ img{display:block;max-width:100%}
 .card p{font-size:14px}
 .card .nota{font-size:15px;line-height:1.4;margin-top:8px;max-width:46ch;text-wrap:pretty}
 /* con le note le foto si abbassano un po', così la sezione resta in una schermata */
-@media (min-width:901px){.mat .track-stick{--h:clamp(250px,calc(100vh - 448px),820px)}}
+@media (min-width:901px){.mat .track-stick{--h:clamp(250px,calc(100vh - 408px),820px)}}
 .card[hidden]{display:none}
 
 /* modale progetto */
@@ -187,11 +190,11 @@ dialog[open]{animation:pop .45s cubic-bezier(.2,.7,.2,1)}
 /* studio */
 .contact{scroll-margin-top:16px}
 .studio{display:grid;gap:clamp(36px,4.4vw,64px)}
-.studio h2{color:var(--mattone);font-family:var(--disp);font-weight:500;font-size:clamp(34px,4.6vw,72px);letter-spacing:-.022em;line-height:1.02}
+.studio h2{color:var(--mattone);font-family:var(--disp);font-weight:600;font-size:var(--titolo);letter-spacing:0;line-height:1.02;text-transform:uppercase}
 /* testo a sinistra, i due partner a destra; i paragrafi sono tutti uguali e alla stessa distanza */
-.studio .txt{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);grid-template-rows:auto auto 1fr;gap:clamp(20px,2.2vw,32px) clamp(36px,6vw,110px)}
+.studio .txt{display:grid;grid-template-columns:minmax(0,1.85fr) minmax(0,1fr);grid-template-rows:auto auto 1fr;gap:clamp(20px,2.2vw,32px) clamp(36px,6vw,110px)}
 /* il margine porta il bordo della foto all'altezza delle lettere del titolo */
-.studio .txt figure{grid-column:2;grid-row:1/4;margin-top:calc(clamp(34px,4.6vw,72px)*.035)}
+.studio .txt figure{grid-column:2;grid-row:1/4;margin-top:calc(var(--titolo)*.035)}
 .studio .txt img{display:block;width:100%;height:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 62%;background:var(--linea)}
 .studio .primo{font-size:clamp(17px,1.3vw,26px);max-width:62ch;text-wrap:pretty}
 .primo b{display:block;margin-bottom:.7em;font-size:clamp(16px,1.2vw,22px);font-weight:700;letter-spacing:.08em;text-transform:uppercase}
@@ -204,7 +207,7 @@ dialog[open]{animation:pop .45s cubic-bezier(.2,.7,.2,1)}
 .people b{display:block;font-family:var(--disp);font-weight:600;font-size:clamp(18px,1.6vw,24px);letter-spacing:-.01em;margin-top:14px;line-height:1.15}
 .people span{font-size:15px}
 /* press: due gallerie sulla stessa griglia, immagini tutte in verticale come copertine */
-.press h3{color:var(--mattone);font-family:var(--disp);font-weight:500;font-size:clamp(26px,2.5vw,44px);line-height:1.1;letter-spacing:-.02em;margin:clamp(24px,2.6vw,42px) 0 clamp(16px,1.6vw,26px);scroll-margin-top:calc(100px - var(--aria))}
+.press h3{color:var(--mattone);font-family:var(--disp);font-weight:500;font-size:clamp(18px,1.35vw,26px);line-height:1.2;letter-spacing:-.005em;margin:clamp(16px,1.5vw,26px) 0 clamp(12px,1.1vw,18px);scroll-margin-top:calc(100px - var(--aria))}
 .galleria+h3{border-top:1px solid var(--linea);margin-top:calc(var(--aria) - 2px);padding-top:calc(var(--aria) - .15em)}
 .galleria{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(28px,3.2vw,52px) var(--vuoto);--vuoto:clamp(12px,2vw,32px)}
 .galleria a,.galleria div{display:block;color:var(--testo);text-decoration:none}
@@ -296,7 +299,6 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:#fff;box-shado
   .tre[aria-expanded="true"]+nav{visibility:visible;opacity:1}
   .contact h2{font-size:12.4vw}
   .mail{font-size:7.4vw}
-  .studio h2{font-size:42px}
   /* discipline: ogni foto sta sotto la sua parola, sempre visibile */
   .disc h2{font-size:min(42px,12vw)}
   .voci{margin-top:30px}
@@ -333,12 +335,12 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:#fff;box-shado
   .studio .txt h2{grid-column:1/-1}
   .resto p{grid-row:4;font-size:17px}
   .resto p:first-child{grid-column:1;grid-row:3}
-  .studio h2,.disc h2,.track-bar h2{font-size:6.4vw}
+  .disc h2{font-size:6.4vw}
   .boring{flex-wrap:nowrap}
   .boring strong{flex:none;font-size:6.4vw}
   .contact h2{font-size:7.4vw}
-  .track-stick{--h:clamp(300px,calc(100vh - 330px),88vw)}
-  .mat .track-stick{--h:clamp(280px,calc(100vh - 402px),88vw)}
+  .track-stick{--h:clamp(300px,calc(100vh - 306px),88vw)}
+  .mat .track-stick{--h:clamp(280px,calc(100vh - 378px),88vw)}
 }
 /* a metà schermo i filtri restano su una riga: del materiale scelto si vede solo il nome */
 @media (min-width:701px) and (max-width:900px){
@@ -360,7 +362,6 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:#fff;box-shado
 }
 @media (max-width:600px){
   .track-bar{gap:8px 18px;margin-bottom:16px}
-  .track-bar h2{font-size:42px}
   .filtri,.chips,.extra{column-gap:20px}
   .filtri button,.filtri a{font-size:15px}
   .studio .txt{display:block}
