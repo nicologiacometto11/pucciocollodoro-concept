@@ -37,19 +37,22 @@ h1{color:var(--mattone);font-weight:600;font-size:clamp(23px,1.75vw,34px);line-h
 .torna{text-transform:uppercase;font-size:16px;text-decoration:none;padding:10px 0}
 .torna:hover{color:var(--ruggine)}
 
+/* categorie, nello stile dei sottotitoli di Press */
+h2{color:var(--mattone);font-weight:500;font-size:clamp(20px,1.8vw,28px);line-height:1.2;letter-spacing:-.01em;margin-bottom:clamp(12px,1.1vw,18px)}
+section+section{margin-top:clamp(48px,5vw,80px)}
 .elenco{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(36px,4vw,64px) clamp(20px,2.6vw,44px)}
 /* slider: le immagini si scorrono col dito o con le frecce */
 .scorri{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
 .scorri::-webkit-scrollbar{display:none}
 .scorri figure{flex:0 0 100%;scroll-snap-align:start;scroll-snap-stop:always}
-.scorri img,.scorri svg{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;background:var(--linea)}
+.scorri img,.scorri svg{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;background:var(--linea)}
 .scorri svg{fill:none;stroke:var(--ruggine);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 .scorri figcaption{padding:10px 96px 0 0;min-height:2.9em;font-size:16px;line-height:1.35}
 .slider{position:relative}
 .frecce{position:absolute;right:-8px;bottom:0;height:2.9em;display:flex;align-items:flex-start}
 .frecce button{width:44px;height:44px;border:0;background:none;color:var(--ruggine);font:inherit;font-size:20px;line-height:1;cursor:pointer}
 .frecce button:disabled{opacity:.3;cursor:default}
-h2{color:var(--ruggine);font-weight:500;font-size:clamp(20px,1.8vw,28px);line-height:1.15;letter-spacing:-.01em;margin-top:10px}
+h3{color:var(--ruggine);font-weight:500;font-size:clamp(20px,1.8vw,28px);line-height:1.15;letter-spacing:-.01em;margin-top:10px}
 .dove{margin-top:4px}
 .riga{margin-top:8px;max-width:46ch;text-wrap:pretty}
 
@@ -57,13 +60,15 @@ footer{display:flex;justify-content:space-between;gap:6px 24px;flex-wrap:wrap;pa
 footer a{padding:8px 0;color:var(--ruggine);text-underline-offset:4px}
 footer span{padding:8px 0}
 
+@media (max-width:1100px){
+  /* una riga per progetto: immagine intera a tutta larghezza, testo sotto */
+  .elenco{grid-template-columns:minmax(0,1fr);gap:40px}
+  .scorri img,.scorri svg{aspect-ratio:16/9}
+  h3{margin-top:6px}
+}
 @media (max-width:900px){
   .top{padding-top:12px;padding-bottom:12px;box-shadow:0 1px 0 var(--linea)}
   .top nav{gap:clamp(10px,2vw,18px);font-size:clamp(13px,2vw,15px)}
-  /* una riga per progetto: immagini a sinistra, testo a destra */
-  .elenco{grid-template-columns:minmax(0,1fr);gap:40px}
-  .elenco article{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:0 28px}
-  h2{margin-top:-4px}
 }
 @media (max-width:600px){
   /* menu: tre lineette che diventano una X e aprono le voci a tutto schermo */
@@ -76,8 +81,6 @@ footer span{padding:8px 0}
   .top nav{position:fixed;inset:0;z-index:-1;flex-direction:column;gap:0;padding:92px 20px 0;background:var(--salvia);visibility:hidden;opacity:0;transition:opacity .25s,visibility .25s}
   .top nav a{padding:min(18px,2.4svh) 0;border-bottom:1px solid var(--linea);color:var(--mattone);font-size:min(44px,7svh);line-height:1.1;letter-spacing:-.022em}
   .tre[aria-expanded="true"]+nav{visibility:visible;opacity:1}
-  .elenco article{display:block}
-  h2{margin-top:6px}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -91,7 +94,7 @@ footer span{padding:8px 0}
 </header>
 <main class="wrap">
   <div class="testa"><h1>Lavori in corso</h1><a class="torna" href="index.html#lavori">← Tutti i progetti</a></div>
-  <div class="elenco" id="elenco"></div>
+  <div id="lavori"></div>
 </main>
 <footer class="wrap"><span>© 2018 Puccio Collodoro Architetti</span><a href="privacy.html">Privacy policy</a></footer>
 <script src="cantieri.js"></script>
@@ -115,14 +118,22 @@ const DISEGNI=[ // sezione di una casa, pianta, facciata con ponteggio
   'M30 252H370|M120 252V86H250V252|M112 86H258|M136 104H160V132H136ZM173 104H197V132H173ZM210 104H234V132H210Z|M136 152H160V180H136ZM173 152H197V180H173ZM210 152H234V180H210Z|M136 200H160V228H136ZM210 200H234V228H210Z|M173 252V200H197V252|M92 252V72M106 252V72M264 252V72M278 252V72|M92 100H278M92 148H278M92 196H278|M92 100L106 148M106 148L92 196M264 100L278 148M278 148L264 196|M326 252V44M336 252V44M326 74L336 94M336 94L326 114M326 114L336 134M336 134L326 154M326 154L336 174M336 174L326 194M326 194L336 214|M172 44H362L331 26L172 44|M200 41V62M194 62H206V70H194Z'
 ];
 const calmo=matchMedia('(prefers-reduced-motion: reduce)').matches;
-CANTIERI.forEach((x,i)=>{
-  const a=document.createElement('article'),n=x.foto.length;
-  a.innerHTML=`<div class="slider"><div class="scorri" role="group" aria-label="Immagini di ${x.n}" tabindex="0">${x.foto.map(([f,d],k)=>`<figure>${f?`<img loading="lazy" src="${f}" alt="${d||`${x.n}, immagine ${k+1}`}">`:`<svg viewBox="20 0 360 290" aria-hidden="true">${linee(DISEGNI[(i+k)%DISEGNI.length])}</svg>`}<figcaption>${d}</figcaption></figure>`).join('')}</div>${n>1?'<div class="frecce"><button type="button" aria-label="Immagine precedente">←</button><button type="button" aria-label="Immagine successiva">→</button></div>':''}</div><div><h2>${x.n}</h2><p class="dove">${x.c} · ${x.t}</p>${x.d?`<p class="riga">${x.d}</p>`:''}</div>`;
-  document.getElementById('elenco').append(a);
+const scheda=(x,elenco)=>{
+  const a=document.createElement('article'),n=x.foto.length,i=CANTIERI.indexOf(x);
+  a.innerHTML=`<div class="slider"><div class="scorri" role="group" aria-label="Immagini di ${x.n}" tabindex="0">${x.foto.map(([f,d],k)=>`<figure>${f?`<img loading="lazy" src="${f}" alt="${d||`${x.n}, immagine ${k+1}`}">`:`<svg viewBox="20 0 360 290" aria-hidden="true">${linee(DISEGNI[(i+k)%DISEGNI.length])}</svg>`}<figcaption>${d}</figcaption></figure>`).join('')}</div>${n>1?'<div class="frecce"><button type="button" aria-label="Immagine precedente">←</button><button type="button" aria-label="Immagine successiva">→</button></div>':''}</div><div><h3>${x.n}</h3>${x.c?`<p class="dove">${x.c}</p>`:''}${x.d?`<p class="riga">${x.d}</p>`:''}</div>`;
+  elenco.append(a);
   if(n<2)return;
+  // appena una foto è arrivata si prepara la successiva: con la freccia la si trova già pronta
+  a.querySelectorAll('img').forEach((f,k,l)=>f.addEventListener('load',()=>{if(l[k+1])l[k+1].loading='eager'},{once:true}));
   const s=a.querySelector('.scorri'),[p,q]=a.querySelectorAll('.frecce button'),k=()=>Math.round(s.scrollLeft/s.clientWidth);
   const stato=()=>{p.disabled=k()<1;q.disabled=k()>n-2},vai=d=>s.scrollTo({left:(k()+d)*s.clientWidth,behavior:calmo?'auto':'smooth'});
   p.onclick=()=>vai(-1);q.onclick=()=>vai(1);s.addEventListener('scroll',stato,{passive:true});stato();
+};
+// un titolo per categoria, in quest'ordine e solo se c'è già un lavoro dentro
+[...new Set(['Ville','Residenziale','Commerciale',...CANTIERI.map(x=>x.t)])].forEach(t=>{
+  const lavori=CANTIERI.filter(x=>x.t===t);if(!lavori.length)return;
+  const s=document.createElement('section');s.innerHTML=`<h2>${t}</h2><div class="elenco"></div>`;
+  document.getElementById('lavori').append(s);lavori.forEach(x=>scheda(x,s.lastChild));
 });
 </script>
 </body>

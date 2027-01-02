@@ -43,6 +43,9 @@ const TESTI_EN={
  "L'invio non è riuscito.":"Your request could not be sent.","Mandala per email":"Send it by email",": il testo è già pronto.":": the text is ready.",
  // pagina Lavori in corso
  "Lavori in corso — Puccio Collodoro Architetti":"In progress — Puccio Collodoro Architetti","← Tutti i progetti":"← All projects","Immagine precedente":"Previous image","Immagine successiva":"Next image",
+ "Ville":"Villas","La facciata sulla strada":"The street façade","Il portico e la piscina":"The porch and the pool","Il soggiorno a doppia altezza":"The double-height living room",
+ "La villa vista dal giardino":"The villa seen from the garden","Il salotto all'aperto e la piscina":"The outdoor lounge and the pool","Le vetrate sulla terrazza":"The windows onto the terrace",
+ "La scala nel soggiorno":"The staircase in the living room","La parete del camino":"The fireplace wall","La cucina all'aperto":"The outdoor kitchen",
  "Città":"City","Nome del progetto":"Project name","Didascalia della prima immagine":"Caption of the first image","Didascalia della seconda immagine":"Caption of the second image",
  "I progetti a cui lo studio Puccio Collodoro Architetti sta lavorando.":"The projects Puccio Collodoro Architetti is working on.",
  // pagina non trovata
