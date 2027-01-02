@@ -147,6 +147,7 @@ img{display:block;max-width:100%}
 .card img+img{opacity:0}
 .card:hover img,.card:focus-visible img{scale:1.03}
 .card:hover img+img,.card:focus-visible img+img{opacity:1}
+.mat .card img+img{opacity:0}
 .card img.attesa{opacity:0;transition:none}
 .card h4{color:var(--ruggine);font-family:var(--disp);font-weight:500;font-size:clamp(20px,1.8vw,28px);line-height:1.2;margin-top:14px;letter-spacing:-.01em}
 .card p{font-size:clamp(15px,1.1vw,19px);line-height:1.35;margin-top:3px}
@@ -155,32 +156,68 @@ img{display:block;max-width:100%}
 @media (min-width:901px){.mat .track-stick{--h:clamp(250px,calc(100vh - 352px),820px)}}
 .card[hidden]{display:none}
 
-/* modale progetto */
+/* progetto a tutto schermo */
 html{scrollbar-gutter:stable}
-dialog{border:0;padding:0;max-width:min(1320px,94vw);max-height:94vh;overflow:auto;width:100%;background:var(--salvia);color:var(--testo);margin:auto}
-dialog::backdrop{background:rgba(48,54,47,.8);backdrop-filter:blur(4px)}
+dialog{border:0;padding:0;margin:0;width:100%;height:100dvh;max-width:none;max-height:none;overflow:hidden;background:var(--salvia);color:var(--testo)}
+dialog::backdrop{background:none}
 dialog:focus{outline:none}
-dialog[open]{animation:pop .45s cubic-bezier(.2,.7,.2,1)}
-@keyframes pop{from{opacity:0;transform:translateY(30px)}}
-.dlg{display:grid;grid-template-columns:1.75fr 1fr}
-.shots{display:flex;flex-direction:column;min-width:0}
-.shots>img{width:100%;height:min(70vh,720px);object-fit:cover}
-.shots>img.v{object-fit:contain}
-.thumbs{position:relative;display:flex;gap:6px;padding:6px;overflow-x:auto}
+.dlg{display:grid;grid-template-columns:minmax(0,1fr) clamp(330px,27vw,520px);height:100%}
+.shots{min-width:0}
+/* striscia delle foto: ognuna riempie lo spazio, due verticali vicine stanno insieme;
+   una verticale da sola, o quadrata (.sola), resta intera e ai lati si vedono le altre. --r è la proporzione, da foto.js */
+.strip{--alta:calc(100dvh - 92px);display:flex;gap:6px;height:var(--alta);overflow:auto hidden;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none;cursor:pointer;user-select:none}
+.strip::-webkit-scrollbar{display:none}
+.strip.libera{scroll-snap-type:none}
+.gruppo{flex:none;display:flex;gap:6px;width:100%;scroll-snap-align:center;scroll-snap-stop:always}
+.gruppo img{flex:1 1 0;min-width:0;max-width:none;height:100%;object-fit:cover}
+.gruppo.sola{width:auto}
+.gruppo.sola img{flex:none;width:calc(var(--alta)*var(--r))}
+/* finestre basse: la coppia non si allarga più di così, se no si taglierebbe troppo sopra e sotto */
+@media (min-aspect-ratio:19/10){.gruppo.due{width:calc(var(--alta)*1.44)}}
+.thumbs{position:relative;display:flex;gap:6px;padding:8px;overflow-x:auto;scrollbar-width:none}
+.thumbs::-webkit-scrollbar{display:none}
 .thumbs button{flex:1 1 0;min-width:64px;height:76px;padding:0;border:0;background:none;cursor:pointer;opacity:.6;transition:opacity .25s}
 .thumbs button:hover,.thumbs button[aria-pressed="true"]{opacity:1}
 .thumbs button[aria-pressed="true"]{box-shadow:0 0 0 2px var(--mattone)}
 .thumbs img{width:100%;height:100%;object-fit:cover}
-.dlg-txt{padding:clamp(24px,3.5vw,48px);display:flex;flex-direction:column;gap:18px}
-.dlg-txt h4{padding-right:36px;color:var(--ruggine);font-family:var(--disp);font-weight:500;font-size:clamp(24px,2vw,34px);line-height:1.1;letter-spacing:-.01em}
-.dlg-txt dl{display:grid;grid-template-columns:auto 1fr;gap:4px 20px;font-size:15px;margin-top:auto;padding-top:18px;border-top:1px solid var(--linea)}
+.dlg-txt{display:flex;flex-direction:column;gap:18px;overflow-y:auto;padding:84px clamp(24px,2.6vw,48px) 20px;font-size:clamp(17px,1.15vw,22px)}
+.dlg-txt h4{color:var(--ruggine);font-family:var(--disp);font-weight:500;font-size:clamp(24px,2vw,34px);line-height:1.1;letter-spacing:-.01em}
+.dlg-txt dl{display:grid;grid-template-columns:auto 1fr;gap:4px 20px;font-size:clamp(15px,1.05vw,18px);margin-top:auto;padding-top:18px;border-top:1px solid var(--linea)}
 .dlg-nav{display:flex;gap:0 clamp(20px,2vw,32px);flex-wrap:wrap;margin-bottom:-10px}
-.dlg-nav button{font:inherit;font-size:16px;text-transform:uppercase;letter-spacing:.01em;color:var(--ruggine);background:none;border:0;padding:10px 0;cursor:pointer;text-underline-offset:6px}
+.dlg-nav button{font:inherit;font-size:clamp(16px,1.05vw,18px);text-transform:uppercase;letter-spacing:.01em;color:var(--ruggine);background:none;border:0;padding:10px 0;cursor:pointer;text-underline-offset:6px}
 .dlg-nav button:hover{text-decoration:underline}
-/* X sottile come quella del menu; il fondo salvia serve sul telefono, dove sta sopra la foto */
-.close{position:absolute;z-index:2;top:0;right:0;width:52px;height:52px;display:grid;place-items:center;border:0;background:var(--salvia);color:var(--ruggine);cursor:pointer}
+/* X sottile come quella del menu; il fondo salvia serve dove sta sopra la foto */
+.close{position:absolute;z-index:2;top:14px;right:18px;width:52px;height:52px;display:grid;place-items:center;border:0;background:var(--salvia);color:var(--ruggine);cursor:pointer}
 .close svg{width:20px;height:20px;stroke:currentColor;stroke-width:2}
 .close:focus-visible{outline-offset:-6px}
+/* apertura: la foto cresce dalla scheda (.cresce è una copia), intanto arriva lo sfondo e per ultimo il resto */
+.apre{animation:velo .42s}
+.apre :is(.strip,.thumbs,.dlg-txt,.close){animation:appare .5s backwards}
+.apre.dopo :is(.strip,.thumbs,.dlg-txt,.close){animation-delay:.5s}
+.cresce{position:fixed;z-index:1;max-width:none;transform-origin:0 0;pointer-events:none}
+@keyframes velo{from{background-color:transparent}}
+@keyframes appare{from{opacity:0}}
+/* telefono e finestre strette: foto sopra, testo sotto. Le foto stanno tutte in fila, senza coppie:
+   le verticali si vedono intere, quelle larghe si scoprono scorrendo */
+@media (max-width:700px),(max-aspect-ratio:7/5){
+  dialog{overflow:hidden auto}
+  .dlg{display:block;height:auto}
+  .strip{--alta:min(125vw,62dvh)}
+  .gruppo{display:contents}
+  .gruppo img,.gruppo.sola img{flex:none;width:calc(var(--alta)*var(--r));scroll-snap-align:center;scroll-snap-stop:always}
+  .thumbs button{height:54px}
+  .dlg-txt{overflow:visible;padding:22px clamp(20px,5vw,72px) 28px}
+  /* la X resta visibile anche scorrendo il testo */
+  .close{position:sticky;top:0;right:0;margin:0 0 -52px auto}
+}
+/* finestre a metà schermo e tablet: descrizione a sinistra, dati e pulsanti a destra */
+@media (min-width:601px) and (max-width:700px),(min-width:601px) and (max-aspect-ratio:7/5){
+  .dlg-txt{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto 1fr;gap:14px clamp(28px,5vw,72px);padding-bottom:20px}
+  .dlg-txt h4{grid-column:1/-1}
+  .dlg-txt p{grid-row:2/4}
+  .dlg-txt dl{margin:0;padding:0;border:0}
+  .dlg-nav{align-self:end}
+}
 
 /* discipline: quattro parole enormi; quella attiva da leggera diventa "pop" e mostra un progetto */
 /* il titolo sale a gradini: ogni parola è più grande della precedente */
@@ -307,9 +344,6 @@ form>.meta{grid-column:auto}
 .legal .social svg{width:28px;height:28px;fill:currentColor}
 
 @media (max-width:900px){
-  .dlg{grid-template-columns:1fr}
-  .shots>img{height:42vh}
-  .thumbs button{height:54px}
   .scrivi{grid-template-columns:minmax(0,1fr);grid-template-rows:none}
   .scrivi form{grid-area:auto;margin-top:16px}
   .recapiti{margin-top:20px}
@@ -407,8 +441,6 @@ form>.meta{grid-column:auto}
   form{row-gap:22px}
   .tipo{margin-bottom:-4px}
   .send{width:100%}
-  /* la X resta visibile anche scorrendo la scheda */
-  .close{position:sticky;margin:0 0 -52px auto}
 }
 @media (max-width:380px){
   .cgrid{gap:20px 12px;font-size:13.5px}
@@ -419,7 +451,7 @@ form>.meta{grid-column:auto}
 }
 @media (prefers-reduced-motion:reduce){
   .hero video,.hero p{animation:none;opacity:1;transform:none}
-  .voce button,.voce figure,.voce.on figure{transition:none}
+  .top,.voce button,.voce figure,.voce.on figure{transition:none}
   .apertura{display:none}
 }
 </style>
@@ -504,7 +536,7 @@ a.addEventListener('animationend',e=>{if(e.animationName==='via'){ev.forEach(x=>
 <dialog id="dlg" tabindex="-1" aria-labelledby="dlgTitle">
   <button class="close" id="close" aria-label="Chiudi"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M1 1l18 18M19 1L1 19"/></svg></button>
   <div class="dlg">
-    <div class="shots"><img id="dlgImg" alt=""><div class="thumbs" id="thumbs"></div></div>
+    <div class="shots"><div class="strip" id="strip"></div><div class="thumbs" id="thumbs"></div></div>
     <div class="dlg-txt">
       <h4 id="dlgTitle"></h4>
       <p id="dlgDesc"></p>
@@ -594,7 +626,7 @@ a.addEventListener('animationend',e=>{if(e.animationName==='via'){ev.forEach(x=>
 </section>
 
 <script src="progetti.js?v=2"></script>
-<script src="foto.js?v=2"></script>
+<script src="foto.js?v=3"></script>
 <script src="materiali.js?v=2"></script>
 <script src="press.js"></script>
 <script>
@@ -608,14 +640,14 @@ matchMedia('(max-width:600px)').addEventListener('change',()=>{if(aperto())menu(
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 // pagina e strisce si muovono piano (lo scorrimento del browser in Safari dura 0,2 s e sembra un salto)
 let corsa=0;
-const ferma=()=>{cancelAnimationFrame(corsa);corsa=0};
+const ferma=()=>{cancelAnimationFrame(corsa);corsa=0;setTimeout(()=>{if(!corsa)strip.classList.remove('libera')})}; // .libera: vedi vai()
 ['wheel','touchstart','pointerdown','keydown'].forEach(t=>addEventListener(t,ferma,{passive:true}));
 function scivola(da,a,durata,sposta,dopo){
   ferma();let t0;
   const passo=t=>{
     t0??=t;const x=Math.min(1,(t-t0)/durata);
     sposta(da+(a-da)*(x<.5?4*x**3:1-(2-2*x)**3/2));
-    if(x<1)corsa=requestAnimationFrame(passo);else{corsa=0;dopo?.()}
+    if(x<1)corsa=requestAnimationFrame(passo);else{ferma();dopo?.()}
   };
   corsa=requestAnimationFrame(passo);
 }
@@ -652,7 +684,7 @@ P.forEach((p,i)=>{
   const G=FOTO[p.id],tv=i%3===1&&G.find(f=>f.v),c=tv||G[0],alt=G.find(f=>f!==c&&!!f.v===!!tv)||G[1];
   b.className='card'+(tv?' tall':'');b.dataset.id=p.id;Object.assign(b,{p,prima:c,altra:alt,alta:!!tv});
   b.innerHTML=`<figure><i></i><img loading="lazy" src="${U+c.g}" alt="${p.n}, ${p.c}"><img loading="lazy" src="${U+alt.g}" alt=""></figure><h4>${p.n}</h4><p>${p.c} · ${p.t}</p><p class="nota" hidden></p>`;
-  b.onclick=()=>openP(p);track.append(b);
+  b.onclick=()=>openP(p,b);track.append(b);
 });
 
 // filtri: tipologia e materiale insieme; si spengono le scelte che non darebbero nessun lavoro
@@ -674,15 +706,15 @@ document.getElementById('chipsMat').addEventListener('click',e=>{if(e.target.clo
 const stato=()=>{document.querySelectorAll('#chips button,#chipsMat button').forEach(b=>b.stato());
   matTasto.innerHTML='<span>Materiale</span>'+(curMat?`<em>${MATERIALI[curMat]}</em>`:'');
   matTasto.classList.toggle('scelto',!!curMat);matTasto.setAttribute('aria-label',curMat?`Materiale: ${MATERIALI[curMat]}`:'Materiale')};
-// con un materiale scelto la card mostra la foto in cui si vede meglio e la sua nota; la copertina passa sotto il mouse
+// con un materiale scelto la card mostra la foto in cui si vede meglio e la sua nota; sotto il mouse resta quella, ed è quella che si apre
 const vista=(p,k=curMat)=>[(VISTA[p.id]||{})[k]||0].flat();
 const metti=(img,f)=>{const s=U+f.g;if(img.getAttribute('src')===s)return;img.classList.add('attesa');img.onload=()=>img.classList.remove('attesa');img.src=s};
 function vesti(c){
-  const [n,pos='']=vista(c.p),f=curMat?FOTO[c.p.id][n]:c.prima,[a,b]=c.querySelectorAll('img'),nota=c.querySelector('.nota');
+  const [n,pos='']=vista(c.p),f=curMat?FOTO[c.p.id][n]:c.prima,a=c.querySelector('img'),nota=c.querySelector('.nota');
   c.classList.toggle('tall',curMat?!!f.v:c.alta);a.style.objectPosition=pos;
   // sotto la foto grande c'è subito quella piccola, così il riquadro non resta mai vuoto
   c.querySelector('i').style.background=`url(${U+f.p}) ${pos||'center'}/cover`;
-  metti(a,f);metti(b,f===c.prima?c.altra:c.prima);
+  metti(a,f);
   a.alt=`${c.p.n}, ${c.p.c}`+(curMat?`. Materiale in evidenza: ${MATERIALI[curMat].toLowerCase()}`:'');
   nota.hidden=!curMat;nota.textContent=curMat?USO[c.p.id][curMat]:'';
 }
@@ -720,30 +752,103 @@ const cards=()=>[...track.querySelectorAll('.card:not([hidden])')];
 const move=striscia(track,document.getElementById('tPrev'),document.getElementById('tNext'),x=>
   cards().forEach(c=>{const d=(c.offsetLeft+c.offsetWidth/2-x-innerWidth/2)/innerWidth;c.style.setProperty('--px',Math.max(-1,Math.min(1,d)).toFixed(3))}));
 
-// modale
-const dlg=document.getElementById('dlg'),dolce=calm?'auto':'smooth';let qui=0,sfoglia;
-function openP(p){
-  cur=p;const img=document.getElementById('dlgImg'),th=document.getElementById('thumbs'),G=FOTO[p.id];
-  const show=n=>{qui=n;img.src=U+G[n].g;img.className=G[n].v?'v':'';img.alt=`${p.n}, foto ${n+1} di ${G.length}`;[...th.children].forEach((b,i)=>b.setAttribute('aria-pressed',i===n));
-    const b=th.children[n];if(b)th.scrollTo({left:b.offsetLeft-(th.clientWidth-b.offsetWidth)/2,behavior:dlg.open?dolce:'auto'})};
-  sfoglia=d=>show((qui+d+G.length)%G.length);
-  th.innerHTML=G.map((f,n)=>`<button type="button" aria-label="Foto ${n+1}"><img loading="lazy" src="${U+f.p}" alt=""></button>`).join('');
-  [...th.children].forEach((b,n)=>b.onclick=()=>show(n));show(curMat?vista(p)[0]:0);
+// progetto a tutto schermo: le foto stanno in una striscia e si cambiano col dito, con le miniature, con le frecce della tastiera o cliccandoci sopra
+const dlg=document.getElementById('dlg'),strip=document.getElementById('strip'),mini=document.getElementById('thumbs'),dolce=calm?'auto':'smooth';
+let foto=[],qui=0,finisci=null,esce=null;
+const rett=e=>e.getBoundingClientRect();
+// tappa = quello che si vede in una volta: una foto, o due verticali insieme se il css tiene le coppie (negli schermi stretti le scioglie)
+const tappe=()=>getComputedStyle(strip.firstChild).display==='contents'?foto:[...strip.children],tappa=n=>tappe().findIndex(t=>t.contains(foto[n]));
+const meta=t=>{const a=rett(t),b=rett(strip);return Math.round(Math.max(0,Math.min(strip.scrollWidth-strip.clientWidth,strip.scrollLeft+a.left-b.left+(a.width-b.width)/2)))};
+function segna(k,modo=dolce){
+  const t=tappe();qui=foto.findIndex(i=>t[k].contains(i));
+  const scelte=[...mini.children].filter((b,n)=>{const si=t[k].contains(foto[n]);b.setAttribute('aria-pressed',si);return si}),a=scelte[0],b=scelte.at(-1);
+  mini.scrollTo({left:(a.offsetLeft+b.offsetLeft+b.offsetWidth-mini.clientWidth)/2,behavior:modo});
+  // le foto vicine si caricano subito, con sotto quella piccola: la striscia non resta mai vuota
+  foto.forEach((i,n)=>{if(i.loading==='lazy'&&t.slice(Math.max(0,k-1),k+3).some(x=>x.contains(i))){i.loading='eager';i.style.background=`url(${U+FOTO[cur.id][n].p}) center/cover`}});
+}
+const dissolvi=(e,cambia)=>{if(calm)return cambia();
+  const via=e.animate({opacity:[1,0]},{duration:160,fill:'forwards'});via.onfinish=()=>{cambia();via.cancel();e.animate({opacity:[0,1]},{duration:360})}};
+// la foto accanto scivola, una lontana arriva in dissolvenza; durante la corsa la striscia non deve agganciarsi da sola
+function vai(k){
+  finisci?.();
+  const t=tappe(),w=(k+t.length)%t.length,accanto=w===k&&Math.abs(k-tappa(qui))<2,da=strip.scrollLeft,a=meta(t[w]);
+  segna(w);
+  if(calm)strip.scrollLeft=a;
+  else if(accanto){scivola(da,a,650,x=>strip.scrollLeft=x);strip.classList.add('libera')}
+  else dissolvi(strip,()=>strip.scrollLeft=a);
+}
+const sfoglia=d=>vai(tappa(qui)+d);
+strip.addEventListener('scroll',()=>{
+  if(!dlg.open||strip.classList.contains('libera'))return;
+  const d=tappe().map(t=>Math.abs(meta(t)-strip.scrollLeft)),k=d.indexOf(Math.min(...d));if(k!==tappa(qui))segna(k);
+},{passive:true});
+strip.addEventListener('dragstart',e=>e.preventDefault());
+// mentre la foto cresce il clic non conta: di solito è il secondo di un doppio clic sulla scheda
+strip.onclick=e=>{const r=rett(strip);if(!finisci&&matchMedia('(hover:hover)').matches)sfoglia(e.clientX<r.left+r.width/2?-1:1)};
+const ferme=(n,modo)=>{segna(tappa(n),modo);strip.scrollLeft=meta(tappe()[tappa(n)])};
+addEventListener('resize',()=>{if(dlg.open){finisci?.();ferme(qui,'auto')}});
+function riempi(p,n){
+  cur=p;const G=FOTO[p.id],img=n=>`<img loading="lazy" src="${U+G[n].g}" alt="${p.n}, foto ${n+1} di ${G.length}" style="--r:${G[n].r||(G[n].v?2/3:1.5)}">`;
+  let h='';for(let i=0;i<G.length;i++){const due=G[i].v&&G[i+1]?.v;h+=`<div class="gruppo${due?' due':G[i].v||G[i].r===1?' sola':''}">${img(i)}${due?img(++i):''}</div>`}
+  strip.innerHTML=h;foto=[...strip.querySelectorAll('img')];
+  mini.innerHTML=G.map((f,n)=>`<button type="button" aria-label="Foto ${n+1}"><img loading="lazy" src="${U+f.p}" alt=""></button>`).join('');
+  [...mini.children].forEach((b,n)=>b.onclick=()=>vai(tappa(n)));
   document.getElementById('dlgTitle').textContent=p.n;document.getElementById('dlgDesc').textContent=p.d;
   // le righe senza dato non vengono mostrate
   document.getElementById('dlgFacts').innerHTML=[['Luogo',p.c],['Tipologia',p.t],['Superficie',p.m]].filter(r=>r[1]).map(r=>`<dt>${r[0]}</dt><dd>${r[1]}</dd>`).join('');
   const multi=vis().length>1;document.getElementById('prev').hidden=document.getElementById('next').hidden=!multi;
-  dlg.scrollTop=0;
-  if(!dlg.open){dlg.showModal();dlg.focus();/* se no Safari riquadra la X */document.documentElement.style.overflow='hidden'}
+  dlg.scrollTop=dlg.querySelector('.dlg-txt').scrollTop=0;ferme(n,'auto');
+  // la prima foto dei progetti vicini si scarica adesso: Precedente e Successivo non trovano il vuoto
+  if(multi)[1,-1].forEach(d=>{const q=vicino(d),f=FOTO[q.id][prima(q)];[f.p,f.g].forEach(s=>Object.assign(new Image(),{fetchPriority:'low',src:U+s}))});
 }
-// i tasti Precedente e Successivo cambiano progetto e seguono il filtro attivo; le frecce della tastiera scorrono le foto
-const step=d=>{const l=vis(),k=l.indexOf(cur);if(k>-1)openP(l[(k+d+l.length)%l.length])};
+// progetto accanto (segue il filtro attivo) e foto da cui parte
+const vicino=d=>{const l=vis();return l[(l.indexOf(cur)+d+l.length)%l.length]},prima=p=>curMat?vista(p)[0]:0;
+function openP(p,carta){
+  // si parte dalla foto che si sta guardando: sotto il mouse la scheda mostra la seconda
+  const da=[...carta.querySelectorAll('img')].reverse().find(i=>i.naturalWidth&&i.getClientRects().length&&getComputedStyle(i).opacity>.5);
+  const n=da?FOTO[p.id].findIndex(f=>U+f.g===da.getAttribute('src')):prima(p);
+  dlg.showModal();dlg.focus();/* se no Safari riquadra la X */document.documentElement.style.overflow='hidden';
+  history.pushState({scheda:1},''); // così "indietro" chiude il progetto e non il sito
+  riempi(p,n);if(!calm)apri(da,foto[n]);
+}
+// la foto della scheda cresce fino al suo posto nella striscia: una copia passa da un ritaglio all'altro
+function apri(da,a){
+  const quadro=da?.parentNode,copia=da&&cresci(da,a);
+  dlg.classList.add('apre');dlg.classList.toggle('dopo',!!copia);if(copia)quadro.style.visibility='hidden';
+  const t=setTimeout(()=>finisci?.(),copia?1050:550);
+  finisci=()=>{finisci=null;clearTimeout(t);dlg.classList.remove('apre','dopo');if(copia){copia.remove();quadro.style.visibility=''}};
+}
+function cresci(da,a){
+  const F=rett(da.parentNode),A=rett(a),S=rett(strip),su=Math.max(F.top,rett(testata).bottom),W=da.naturalWidth,H=da.naturalHeight;
+  if(F.bottom-su<40||Math.min(F.right,innerWidth)-Math.max(F.left,0)<40)return null; // scheda quasi fuori dallo schermo
+  // posto della foto intera, compresa la parte nascosta da object-fit
+  const intera=e=>{const r=rett(e),s=Math.max(r.width/W,r.height/H),[x,y]=getComputedStyle(e).objectPosition.split(' ').map(v=>parseFloat(v)/100);
+    return{x:r.left+(r.width-W*s)*x,y:r.top+(r.height-H*s)*y,w:W*s,h:H*s}};
+  const D=intera(da),T=intera(a),k=D.w/T.w;
+  const taglio=(o,k,x1,y1,x2,y2)=>`inset(${(y1-o.y)/k}px ${(o.x+o.w-x2)/k}px ${(o.y+o.h-y2)/k}px ${(x1-o.x)/k}px)`;
+  const copia=Object.assign(new Image(),{className:'cresce',alt:'',decoding:'sync',src:da.src});
+  copia.style.cssText=`left:${T.x}px;top:${T.y}px;width:${T.w}px;height:${T.h}px`;dlg.append(copia);
+  copia.animate([
+    {transform:`translate(${D.x-T.x}px,${D.y-T.y}px) scale(${k})`,clipPath:taglio(D,k,F.left,su,F.right,F.bottom)},
+    {transform:'none',clipPath:taglio(T,1,Math.max(A.left,S.left),A.top,Math.min(A.right,S.right),A.bottom)}
+  ],{duration:700,easing:'cubic-bezier(.45,.05,.15,1)',fill:'both'});
+  return copia;
+}
+function chiudi(){
+  if(esce)return;finisci?.();
+  if(calm)return dlg.close();
+  esce=dlg.animate({opacity:[1,0]},{duration:260,easing:'ease-out',fill:'forwards'});esce.onfinish=()=>dlg.close();
+}
+document.getElementById('close').onclick=chiudi;
+dlg.addEventListener('cancel',e=>{e.preventDefault();chiudi()});
+dlg.addEventListener('close',()=>{finisci?.();esce?.cancel();esce=null;document.documentElement.style.overflow='';strip.textContent='';if(history.state?.scheda)history.back()});
+if(history.state?.scheda)history.replaceState(null,''); // pagina ricaricata con un progetto aperto
+addEventListener('popstate',()=>{if(dlg.open)dlg.close()});
+// i tasti Precedente e Successivo cambiano progetto, le frecce della tastiera scorrono le foto
+const step=d=>{finisci?.();const p=vicino(d);dissolvi(dlg.querySelector('.dlg'),()=>riempi(p,prima(p)))};
 document.getElementById('prev').onclick=()=>step(-1);
 document.getElementById('next').onclick=()=>step(1);
-addEventListener('keydown',e=>{if(!dlg.open)return;const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d){e.preventDefault();sfoglia(d)}});
-document.getElementById('close').onclick=()=>dlg.close();
-dlg.addEventListener('close',()=>{document.documentElement.style.overflow=''});
-dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+addEventListener('keydown',e=>{if(!dlg.open||esce||e.metaKey||e.altKey)return;const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d){e.preventDefault();sfoglia(d)}});
 
 // press: premi e pubblicazioni da press.js
 const voceP=(l,fig,n,p)=>{const t=l?'a':'div';return `<li><${t}${l?` href="${l}" target="_blank" rel="noopener"`:''}>${fig}<b>${n}</b><span>${p}</span></${t}></li>`};

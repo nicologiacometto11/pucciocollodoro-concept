@@ -1,5 +1,6 @@
 /* Galleria completa di ogni progetto, presa dalle schede di www.pucciocollodoro.it (niente piante, disegni e strisce di testata).
    g = foto grande, p = versione piccola per miniature e card, v = 1 se verticale. La prima è la copertina.
+   r = larghezza diviso altezza, solo per le foto che non sono 3:2 o 2:3.
    I numeri non vanno cambiati: materiali.js e press.js richiamano le foto per posizione. */
 const FOTO={
  mati:[
@@ -164,7 +165,7 @@ const FOTO={
   {g:'floro/16.webp',p:'floro/16-p.webp',v:1},
   {g:'floro/17.webp',p:'floro/17-p.webp',v:0},
   {g:'floro/18.webp',p:'floro/18-p.webp',v:0},
-  {g:'floro/19.webp',p:'floro/19-p.webp',v:1}
+  {g:'floro/19.webp',p:'floro/19-p.webp',v:1,r:0.643}
  ],
  patio:[
   {g:'patio/1.webp',p:'patio/1-p.webp',v:0},
@@ -314,24 +315,24 @@ const FOTO={
  mura:[
   {g:'mura/1.webp',p:'mura/1-p.webp',v:0},
   {g:'mura/2.webp',p:'mura/2-p.webp',v:0},
-  {g:'mura/3.webp',p:'mura/3-p.webp',v:0},
-  {g:'mura/4.webp',p:'mura/4-p.webp',v:0},
-  {g:'mura/5.webp',p:'mura/5-p.webp',v:0},
+  {g:'mura/3.webp',p:'mura/3-p.webp',v:0,r:1.333},
+  {g:'mura/4.webp',p:'mura/4-p.webp',v:0,r:1.333},
+  {g:'mura/5.webp',p:'mura/5-p.webp',v:0,r:1.333},
   {g:'mura/6.webp',p:'mura/6-p.webp',v:0},
   {g:'mura/7.webp',p:'mura/7-p.webp',v:0},
-  {g:'mura/8.webp',p:'mura/8-p.webp',v:0},
-  {g:'mura/9.webp',p:'mura/9-p.webp',v:1},
-  {g:'mura/10.webp',p:'mura/10-p.webp',v:1},
+  {g:'mura/8.webp',p:'mura/8-p.webp',v:0,r:1},
+  {g:'mura/9.webp',p:'mura/9-p.webp',v:1,r:0.75},
+  {g:'mura/10.webp',p:'mura/10-p.webp',v:1,r:0.75},
   {g:'mura/11.webp',p:'mura/11-p.webp',v:1},
   {g:'mura/12.webp',p:'mura/12-p.webp',v:1},
   {g:'mura/13.webp',p:'mura/13-p.webp',v:1},
   {g:'mura/14.webp',p:'mura/14-p.webp',v:1},
-  {g:'mura/15.webp',p:'mura/15-p.webp',v:1},
-  {g:'mura/16.webp',p:'mura/16-p.webp',v:1},
+  {g:'mura/15.webp',p:'mura/15-p.webp',v:1,r:0.75},
+  {g:'mura/16.webp',p:'mura/16-p.webp',v:1,r:0.75},
   {g:'mura/17.webp',p:'mura/17-p.webp',v:1},
   {g:'mura/18.webp',p:'mura/18-p.webp',v:1},
-  {g:'mura/19.webp',p:'mura/19-p.webp',v:1},
-  {g:'mura/20.webp',p:'mura/20-p.webp',v:1}
+  {g:'mura/19.webp',p:'mura/19-p.webp',v:1,r:0.75},
+  {g:'mura/20.webp',p:'mura/20-p.webp',v:1,r:0.745}
  ],
  arcipelago:[
   {g:'arcipelago/1.webp',p:'arcipelago/1-p.webp',v:0},
@@ -343,7 +344,7 @@ const FOTO={
   {g:'arcipelago/7.webp',p:'arcipelago/7-p.webp',v:1},
   {g:'arcipelago/8.webp',p:'arcipelago/8-p.webp',v:1},
   {g:'arcipelago/9.webp',p:'arcipelago/9-p.webp',v:0},
-  {g:'arcipelago/10.webp',p:'arcipelago/10-p.webp',v:0},
+  {g:'arcipelago/10.webp',p:'arcipelago/10-p.webp',v:0,r:1.782},
   {g:'arcipelago/11.webp',p:'arcipelago/11-p.webp',v:0},
   {g:'arcipelago/12.webp',p:'arcipelago/12-p.webp',v:0},
   {g:'arcipelago/13.webp',p:'arcipelago/13-p.webp',v:0},
@@ -395,7 +396,7 @@ const FOTO={
   {g:'panto/2.webp',p:'panto/2-p.webp',v:0},
   {g:'panto/3.webp',p:'panto/3-p.webp',v:0},
   {g:'panto/4.webp',p:'panto/4-p.webp',v:0},
-  {g:'panto/5.webp',p:'panto/5-p.webp',v:0},
+  {g:'panto/5.webp',p:'panto/5-p.webp',v:0,r:1.416},
   {g:'panto/6.webp',p:'panto/6-p.webp',v:0},
   {g:'panto/7.webp',p:'panto/7-p.webp',v:0},
   {g:'panto/8.webp',p:'panto/8-p.webp',v:1},
@@ -451,7 +452,7 @@ const FOTO={
   {g:'seaview/5.webp',p:'seaview/5.webp',v:1},
   {g:'seaview/6.webp',p:'seaview/6-p.webp',v:0},
   {g:'seaview/7.webp',p:'seaview/7.webp',v:1},
-  {g:'seaview/8.webp',p:'seaview/8-p.webp',v:0},
+  {g:'seaview/8.webp',p:'seaview/8-p.webp',v:0,r:1.449},
   {g:'seaview/9.webp',p:'seaview/9-p.webp',v:1},
   {g:'seaview/10.webp',p:'seaview/10-p.webp',v:1},
   {g:'seaview/11.webp',p:'seaview/11-p.webp',v:1},
@@ -463,10 +464,10 @@ const FOTO={
  erasmus:[
   {g:'erasmus/1.webp',p:'erasmus/1-p.webp',v:0},
   {g:'erasmus/2.webp',p:'erasmus/2-p.webp',v:0},
-  {g:'erasmus/3.webp',p:'erasmus/3-p.webp',v:0},
+  {g:'erasmus/3.webp',p:'erasmus/3-p.webp',v:0,r:1.544},
   {g:'erasmus/4.webp',p:'erasmus/4-p.webp',v:0},
   {g:'erasmus/5.webp',p:'erasmus/5-p.webp',v:0},
-  {g:'erasmus/6.webp',p:'erasmus/6-p.webp',v:0},
+  {g:'erasmus/6.webp',p:'erasmus/6-p.webp',v:0,r:1.329},
   {g:'erasmus/7.webp',p:'erasmus/7-p.webp',v:0},
   {g:'erasmus/8.webp',p:'erasmus/8-p.webp',v:0},
   {g:'erasmus/9.webp',p:'erasmus/9-p.webp',v:0},
