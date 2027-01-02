@@ -32,7 +32,7 @@ const TESTI_EN={
  "Pànto, Palermo: terrazza con piante affacciata sui tetti della città":"Pànto, Palermo: a planted terrace overlooking the city's rooftops",
  "Crocchia, Palermo: insegna al neon e bancone con il marchio":"Crocchia, Palermo: neon sign and counter with the logo",
  // press
- "Premi e riconoscimenti":"Awards","Pubblicazioni":"Publications","Mostra meno":"Show less",
+ "Premi e riconoscimenti":"Awards","Pubblicazioni":"Publications","Pubblicazioni precedenti":"Previous publications","Pubblicazioni successive":"Next publications",
  "Cerchiamo persone curiose. Invia un unico PDF (max 5 MB) con cover letter, CV e alcuni esempi dei tuoi lavori a":"We are looking for curious people. Send a single PDF (max 5 MB) with a cover letter, your CV and some examples of your work to",
  // contatti
  "Parliamo del":"Let's talk about","tuo progetto":"your project",
@@ -89,7 +89,6 @@ const TESTI_EN={
 // frasi che contengono un nome o un numero
 const FORME_EN=[
  [/^(.+) · (.+)$/,(a,b)=>`${dillo(a)} · ${dillo(b)}`],
- [/^Tutte le pubblicazioni \((\d+)\)$/,n=>`All publications (${n})`],
  [/^Vincitore con (.+)$/,x=>`Winner with ${x}`],
  [/^Materiale: (.+)$/,m=>`Material: ${dillo(m)}`],
  [/^(.+)\. Materiale in evidenza: (.+)$/,(a,m)=>`${a}. Featured material: ${dillo(m[0].toUpperCase()+m.slice(1)).toLowerCase()}`],

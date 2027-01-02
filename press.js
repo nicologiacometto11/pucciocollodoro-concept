@@ -4,7 +4,7 @@
 const PREMI=[
  {n:"BIG SEE Interior Design Award 2021",p:"Vincitore con Gran Cafè Torino, Palermo",link:"https://bigsee.eu/gran-cafe-torino-palermo/",logo:"premi/big-see.webp",foto:"foto/torino/1.webp"}
 ];
-/* Pubblicazioni, le prime sei si vedono subito: r = rivista, p = didascalia, link = articolo ('' se non c'è),
+/* Pubblicazioni, su una riga che scorre in quest'ordine: r = rivista, p = didascalia, link = articolo ('' se non c'è),
    img = copertina, oppure una foto del progetto finché la copertina non c'è. */
 const PUBBLICAZIONI=[
  {r:"Ambiente Cucina",p:"Casa Matì, Palermo",link:"https://www.ambientecucinaweb.it/lanima-autentica-di-una-casa-palermitana/",img:"foto/mati/7.webp"},
