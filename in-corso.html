@@ -19,7 +19,9 @@ body{background:var(--salvia);color:var(--testo);font-family:"Inter Tight","Helv
 a{color:inherit}
 :focus-visible{outline:2px solid var(--ruggine);outline-offset:4px}
 .wrap{padding-left:clamp(20px,5vw,72px);padding-right:clamp(20px,5vw,72px)}
-.top{position:sticky;top:0;z-index:60;display:flex;justify-content:space-between;align-items:center;padding-top:20px;padding-bottom:20px;background:var(--salvia)}
+/* come in index.html: sparisce mentre si scende e torna appena si risale */
+.top{position:sticky;top:0;z-index:60;display:flex;justify-content:space-between;align-items:center;padding-top:20px;padding-bottom:20px;background:var(--salvia);transition:top .4s cubic-bezier(.2,.7,.2,1)}
+.top.via:not(:has(:focus-visible)){top:-84px}
 .logo{color:var(--mattone);display:flex;align-items:center;gap:12px}
 .simbolo{width:26px;height:40px;flex:none}
 .nome{width:168px;height:22px;flex:none}
@@ -100,6 +102,10 @@ const aperto=()=>tre.getAttribute('aria-expanded')==='true';
 tre.onclick=()=>menu(!aperto());
 addEventListener('keydown',e=>{if(e.key==='Escape'&&aperto()){menu(false);tre.focus()}});
 addEventListener('pagehide',()=>menu(false));
+const testata=document.querySelector('.top');let quota=scrollY;
+addEventListener('scroll',()=>{const y=Math.max(0,scrollY),d=y-quota;
+  if(y<80)testata.classList.remove('via');else if(Math.abs(d)<4)return;else testata.classList.toggle('via',d>0);
+  quota=y},{passive:true});
 
 // disegni che tengono il posto delle foto
 const linee=l=>l.split('|').map(d=>`<path pathLength="1" d="${d}"/>`).join('');

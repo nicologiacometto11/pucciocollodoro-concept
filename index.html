@@ -51,8 +51,13 @@ img{display:block;max-width:100%}
 :focus-visible{outline:2px solid var(--ruggine);outline-offset:4px}
 .wrap{padding-left:clamp(20px,5vw,72px);padding-right:clamp(20px,5vw,72px)}
 
-/* header */
-.top{position:fixed;z-index:60;inset:0 0 auto;display:flex;justify-content:space-between;align-items:center;padding-top:20px;padding-bottom:20px;background:var(--salvia)}
+/* header: sparisce mentre si scende e torna appena si risale (.via), nei contatti diventa terracotta (.rosso).
+   Si sposta con top e non con translate, che bloccherebbe il menu a tutto schermo del telefono */
+.top{position:fixed;z-index:60;inset:0 0 auto;display:flex;justify-content:space-between;align-items:center;padding-top:20px;padding-bottom:20px;background:var(--salvia);transition:top .4s cubic-bezier(.2,.7,.2,1),background-color .3s}
+.top.via:not(:has(:focus-visible)){top:-84px}
+.top :is(.logo,nav a,.tre){transition:color .3s}
+.top.rosso:not(:has([aria-expanded="true"])){background:var(--mattone);box-shadow:none}
+.top.rosso:not(:has([aria-expanded="true"])) :is(.logo,nav a,.tre,:focus-visible){color:#fff;outline-color:#fff}
 .logo{color:var(--mattone);display:flex;align-items:center;gap:12px}
 .simbolo{width:26px;height:40px;flex:none}
 .nome{width:168px;height:22px;flex:none}
@@ -96,16 +101,16 @@ img{display:block;max-width:100%}
 #lavori,#studio,.disc,#press{position:relative;padding-top:var(--aria)}
 #lavori::before,#studio::before,.disc::before,#press::before{content:"";position:absolute;top:0;left:clamp(20px,5vw,72px);right:clamp(20px,5vw,72px);border-top:1px solid var(--linea)}
 #lavori h2,#studio h2,.disc h2,#press h2{margin-top:-.115em}
-#lavori,#studio,#press{scroll-margin-top:calc(104px - var(--aria))}
+#lavori,#studio,#press{scroll-margin-top:calc(28px - var(--aria))}
 #lavori{margin-top:calc(var(--aria) - clamp(20px,3.2vh,34px) - .28vw)}
 #studio,#press{padding-bottom:calc(var(--aria) - 6px)}
 .disc{padding-bottom:calc(var(--aria) - 1.35vw)}
 @media (max-width:1286px){.disc{padding-bottom:calc(var(--aria) - 6px)}}
-@media (max-width:900px){#lavori,#studio,#press{scroll-margin-top:calc(88px - var(--aria))}#lavori{margin-top:calc(var(--aria) - clamp(20px,3.2vh,34px) - 5px)}}
+@media (max-width:900px){#lavori,#studio,#press{scroll-margin-top:calc(26px - var(--aria))}#lavori{margin-top:calc(var(--aria) - clamp(20px,3.2vh,34px) - 5px)}}
 @media (max-width:600px){.disc{padding-bottom:calc(var(--aria) - 1px)}}
 
 /* progetti in orizzontale */
-.track-stick{display:flex;flex-direction:column;justify-content:center;padding:0 0 calc(var(--aria) - 5px);--h:clamp(280px,calc(100vh - 336px),820px)}
+.track-stick{display:flex;flex-direction:column;justify-content:center;padding:0 0 calc(var(--aria) - 5px);--h:clamp(280px,calc(100vh - 280px),820px)}
 .track-bar{display:flex;justify-content:space-between;align-items:center;gap:clamp(10px,1.2vw,18px) 20px;flex-wrap:wrap;margin-bottom:24px}
 /* le frecce sono più alte del titolo: così non lo spingono giù */
 .track-bar .arrows{margin-block:calc((var(--titolo)*1.02 - 44px)/2)}
@@ -147,7 +152,7 @@ img{display:block;max-width:100%}
 .card p{font-size:clamp(15px,1.1vw,19px);line-height:1.35;margin-top:3px}
 .card .nota{font-size:15px;line-height:1.4;margin-top:8px;max-width:46ch;text-wrap:pretty}
 /* con le note le foto si abbassano un po', così la sezione resta in una schermata */
-@media (min-width:901px){.mat .track-stick{--h:clamp(250px,calc(100vh - 408px),820px)}}
+@media (min-width:901px){.mat .track-stick{--h:clamp(250px,calc(100vh - 352px),820px)}}
 .card[hidden]{display:none}
 
 /* modale progetto */
@@ -192,7 +197,6 @@ dialog[open]{animation:pop .45s cubic-bezier(.2,.7,.2,1)}
 .voce small{font-size:14px;color:var(--ruggine)}
 
 /* studio */
-.contact{scroll-margin-top:calc(124px - clamp(80px,7.6vw,120px))}
 .studio{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(36px,4.4vw,64px)}
 .studio h2{color:var(--mattone);font-family:var(--disp);font-weight:600;font-size:var(--titolo);letter-spacing:0;line-height:1.02;text-transform:uppercase}
 /* testo a sinistra, i due partner a destra; i paragrafi sono tutti uguali e alla stessa distanza */
@@ -240,11 +244,11 @@ dialog[open]{animation:pop .45s cubic-bezier(.2,.7,.2,1)}
 .boring p{max-width:40ch}
 .boring a{color:var(--ruggine)}
 
-/* contatti */
-.contact{background:var(--mattone);color:#fff;padding-top:clamp(80px,7.6vw,120px);padding-bottom:28px}
+/* contatti: a tutta pagina, con il testo al centro tra il menu e la riga in fondo; sugli schermi grandi i caratteri crescono */
+.contact{--voce:clamp(20px,1.4vw,30px);--nota:clamp(15px,.95vw,18px);display:flex;flex-direction:column;min-height:100vh;min-height:100svh;background:var(--mattone);color:#fff;padding-top:80px;padding-bottom:28px}
 .contact :focus-visible{outline-color:#fff}
 /* da PC: titolo e recapiti a sinistra, modulo a destra; più stretto: titolo, modulo, recapiti */
-.scrivi{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);grid-template-rows:auto 1fr;column-gap:clamp(40px,6vw,96px)}
+.scrivi{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);grid-template-rows:auto 1fr;column-gap:clamp(40px,6vw,96px);margin-block:auto;padding-block:40px}
 .scrivi form{grid-column:2;grid-row:1/3}
 /* come gli altri titoli, solo un po' più grande; gli indirizzi finiscono in fondo insieme al modulo */
 .contact h2{font-family:var(--disp);font-weight:600;font-size:calc(var(--titolo)*1.4);line-height:1.06;letter-spacing:0;text-transform:uppercase;margin-top:-.15em}
@@ -253,47 +257,47 @@ dialog[open]{animation:pop .45s cubic-bezier(.2,.7,.2,1)}
 .mail{display:inline-block;margin-top:clamp(18px,1.7vw,30px);font-family:var(--disp);font-weight:500;font-size:clamp(20px,1.6vw,31px);letter-spacing:-.01em;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.7);padding-bottom:6px;transition:border-color .2s}
 .mail+.mail{margin-top:14px}
 .mail:hover{border-color:#fff}
-.cgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 24px;margin-top:clamp(36px,4vw,60px);font-size:15px}
-.cgrid h4{font-family:var(--disp);font-size:15px;margin-bottom:6px}
+.cgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 24px;margin-top:clamp(36px,4vw,60px);font-size:var(--nota)}
+.cgrid h4{font-family:var(--disp);font-size:1em;margin-bottom:6px}
 .cgrid a{display:inline-block;padding:4px 0;text-decoration:none}
 .cgrid a:hover{text-decoration:underline}
 /* modulo: sul mattone solo testo bianco, ogni tinta più scura scende sotto 4,5:1 */
 /* due colonne finché nome ed email ci stanno affiancati */
-form{display:grid;grid-template-columns:repeat(auto-fit,minmax(max(210px,34%),1fr));gap:30px 32px;align-content:start}
+form{display:grid;grid-template-columns:repeat(auto-fit,minmax(max(210px,34%),1fr));gap:clamp(30px,2.1vw,44px) 32px;align-content:start}
 form>*{grid-column:1/-1}
 form>.meta{grid-column:auto}
 /* l'etichetta sta sulla riga; quando si scrive diventa piccola e sale */
-.campo{position:relative;display:block;font-size:20px;line-height:1.4}
+.campo{position:relative;display:block;font-size:var(--voce);line-height:1.4}
 .campo input,.campo textarea{display:block;width:100%;font:inherit;color:#fff;background:transparent;border:0;border-bottom:1px solid rgba(255,255,255,.7);border-radius:0;padding:24px 0 10px}
 .campo textarea{resize:none;overflow:hidden}
 .campo :focus{outline:none;border-color:#fff;box-shadow:0 1px 0 #fff}
 .campo input:-webkit-autofill{-webkit-text-fill-color:#fff;box-shadow:inset 0 0 0 99px var(--mattone)}
 .campo>span{position:absolute;left:0;top:24px;pointer-events:none;transition:top .2s,font-size .2s}
 .campo:focus-within>span,.campo :not(:placeholder-shown)+span{top:0;font-size:14px}
-.campo+small{display:block;margin-top:9px;font-size:15px;text-wrap:pretty}
+.campo+small{display:block;margin-top:9px;font-size:var(--nota);text-wrap:pretty}
 /* tipo di progetto: parole da scegliere, come i filtri di Progetti */
 .tipo{border:0;min-width:0;margin-bottom:-12px;container-type:inline-size}
-.tipo legend{font-size:20px;line-height:1.4;margin-bottom:4px}
+.tipo legend{font-size:var(--voce);line-height:1.4;margin-bottom:4px}
 .tipo div{display:flex;flex-wrap:wrap;gap:0 24px}
 @container (max-width:570px){.tipo div{max-width:400px}} /* tre e due, così «Altro» non resta solo */
-.tipo label{position:relative;padding:9px 0;font-size:16px;text-transform:uppercase;letter-spacing:.01em;cursor:pointer;text-decoration:underline;text-decoration-color:transparent;text-decoration-thickness:2px;text-underline-offset:6px;transition:text-decoration-color .2s}
+.tipo label{position:relative;padding:9px 0;font-size:max(16px,var(--nota));text-transform:uppercase;letter-spacing:.01em;cursor:pointer;text-decoration:underline;text-decoration-color:transparent;text-decoration-thickness:2px;text-underline-offset:6px;transition:text-decoration-color .2s}
 .tipo input{position:absolute;inset:0;opacity:0;cursor:pointer}
 .tipo label:has(:checked){text-decoration-color:#fff}
 .tipo label:has(:focus-visible){outline:2px solid #fff;outline-offset:2px}
 @media(hover:hover){.tipo label:hover{text-decoration-color:#fff}}
 .invio{display:flex;justify-content:space-between;align-items:center;gap:22px;flex-wrap:wrap}
-.consent{display:flex;align-items:center;gap:12px;font-size:15px;cursor:pointer}
+.consent{display:flex;align-items:center;gap:12px;font-size:var(--nota);cursor:pointer}
 .consent input{-webkit-appearance:none;appearance:none;display:grid;place-items:center;width:20px;height:20px;flex:none;border:1.5px solid #fff;border-radius:0;background:none;cursor:pointer}
 .consent input:checked::after{content:"";width:10px;height:10px;background:#fff}
 .consent input:focus-visible{outline:2px solid #fff;outline-offset:3px}
-.send{font:inherit;font-size:16px;font-weight:600;text-transform:uppercase;letter-spacing:.01em;color:var(--ruggine);background:var(--salvia);border:0;border-radius:0;padding:15px 28px;cursor:pointer;transition:background .2s}
+.send{font:inherit;font-size:max(16px,var(--nota));font-weight:600;text-transform:uppercase;letter-spacing:.01em;color:var(--ruggine);background:var(--salvia);border:0;border-radius:0;padding:15px 28px;cursor:pointer;transition:background .2s}
 .send::after{content:"\a0→"}
 .send:hover{background:#fff}
 .send:disabled{opacity:.6;cursor:default}
 .ok{flex:0 0 100%;font-size:17px}
 .ok:empty{margin-top:-22px}
 .ok a{color:inherit;text-decoration:underline;text-underline-offset:4px}
-.legal{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:48px;align-items:center;font-size:15px;border-top:1px solid rgba(255,255,255,.4);padding-top:20px}
+.legal{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center;font-size:var(--nota);border-top:1px solid rgba(255,255,255,.4);padding-top:20px}
 
 /* social: solo le icone; il margine negativo le allinea al bordo del testo, l'area di tocco resta larga */
 .legal .priv{display:inline-block;padding:10px 0 10px 14px}
@@ -350,6 +354,7 @@ form>.meta{grid-column:auto}
   .cgrid a,.legal a{display:inline-block;padding:8px 0}
   .boring a{padding:10px 0}
   .hero{height:100svh;padding-top:64px}
+  .contact{padding-top:64px}
   /* stessa altezza per tutte le foto, cambia solo la larghezza */
   .track-stick{--h:88vw}
   .card{width:78vw}
@@ -372,8 +377,8 @@ form>.meta{grid-column:auto}
   .disc h2{font-size:6.4vw}
   .boring{flex-wrap:nowrap}
   .boring strong{flex:none}
-  .track-stick{--h:clamp(300px,calc(100vh - 306px),88vw)}
-  .mat .track-stick{--h:clamp(280px,calc(100vh - 378px),88vw)}
+  .track-stick{--h:clamp(300px,calc(100vh - 250px),88vw)}
+  .mat .track-stick{--h:clamp(280px,calc(100vh - 322px),88vw)}
 }
 /* a metà schermo i filtri restano su una riga: del materiale scelto si vede solo il nome */
 @media (min-width:701px) and (max-width:900px){
@@ -398,7 +403,6 @@ form>.meta{grid-column:auto}
   .studio .txt figure{margin:24px 0}
   .studio .primo{margin-top:18px}
   .resto{margin-top:0}
-  .contact{padding-top:64px;scroll-margin-top:30px}
   .consent{text-wrap:balance}
   form{row-gap:22px}
   .tipo{margin-bottom:-4px}
@@ -621,8 +625,23 @@ document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',
   e.preventDefault();
   const h=a.getAttribute('href'),el=h==='#'?null:document.querySelector(h),da=scrollY;
   const fine=el?Math.min(da+el.getBoundingClientRect().top-parseFloat(getComputedStyle(el).scrollMarginTop),document.documentElement.scrollHeight-innerHeight):0;
+  testata.classList.toggle('via',!!el&&el!==contatti);
   scivola(da,fine,Math.min(1300,600+Math.abs(fine-da)*.3),y=>scrollTo(0,y),()=>{location.hash=h}); // aggiorna indirizzo e punto di partenza della tastiera
 }));
+// il menu sparisce mentre si scende e torna appena si risale; all'inizio e nei contatti c'è sempre.
+// Chi ci clicca lo ritrova nascosto all'arrivo (sopra al titolo non ci sta), e così con i salti dei link diretti
+const testata=document.getElementById('top'),contatti=document.getElementById('contatti');let quota=scrollY;
+function vediMenu(){
+  const y=Math.max(0,scrollY),d=y-quota,sotto=contatti.getBoundingClientRect().top<40;
+  testata.classList.toggle('rosso',sotto);
+  if(!corsa){
+    if(y<80||sotto)testata.classList.remove('via');
+    else if(Math.abs(d)<4)return; // tremolii: si aspetta un movimento vero
+    else testata.classList.toggle('via',d>0||d<-innerHeight/2);
+  }
+  quota=y;
+}
+addEventListener('scroll',vediMenu,{passive:true});vediMenu();
 
 const P=PROGETTI;
 const track=document.getElementById('track');
