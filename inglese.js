@@ -5,7 +5,6 @@ const EN=new URLSearchParams(location.search).get('lang')==='en';
 
 const TESTI_EN={
  // menu, tasti e apertura
- "Puccio Collodoro Architetti — Palermo e Gela":"Puccio Collodoro Architetti — Palermo and Gela",
  "Progetti":"Projects","Contatti":"Contact","Apri il menu":"Open the menu","Chiudi il menu":"Close the menu","Avvia il video":"Play the video","Chiudi":"Close",
  "Video degli interni progettati dallo studio: Casa Matì a Palermo e altri lavori":"Video of interiors designed by the studio: Casa Matì in Palermo and other projects",
  "Architetti a Palermo e Gela. Progettiamo case, locali e negozi che hanno un carattere tutto loro.":"Architects in Palermo and Gela. We design homes, restaurants and shops with a character all their own.",
