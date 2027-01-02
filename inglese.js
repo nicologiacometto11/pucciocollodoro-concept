@@ -41,6 +41,7 @@ const TESTI_EN={
  "Compila nome, email e la casella della privacy per inviare.":"Fill in your name, email and the privacy box to send.","Invio in corso…":"Sending…",
  "Grazie, la richiesta è partita. Ti rispondiamo per email.":"Thank you, your request has been sent. We will reply by email.",
  "L'invio non è riuscito.":"Your request could not be sent.","Mandala per email":"Send it by email",": il testo è già pronto.":": the text is ready.",
+ "follower":"followers",
  // pagina Lavori in corso
  "Lavori in corso — Puccio Collodoro Architetti":"In progress — Puccio Collodoro Architetti","← Tutti i progetti":"← All projects","Immagine precedente":"Previous image","Immagine successiva":"Next image",
  "Ville":"Villas","La facciata sulla strada":"The street façade","Il portico e la piscina":"The porch and the pool","Il soggiorno a doppia altezza":"The double-height living room",
@@ -91,6 +92,7 @@ const TESTI_EN={
 // frasi che contengono un nome o un numero
 const FORME_EN=[
  [/^(.+) · (.+)$/,(a,b)=>`${dillo(a)} · ${dillo(b)}`],
+ [/^(\d+),(\d+k\+)$/,(a,b)=>`${a}.${b}`], // follower: in inglese la virgola diventa punto
  [/^Vincitore con (.+)$/,x=>`Winner with ${x}`],
  [/^Materiale: (.+)$/,m=>`Material: ${dillo(m)}`],
  [/^(.+)\. Materiale in evidenza: (.+)$/,(a,m)=>`${a}. Featured material: ${dillo(m[0].toUpperCase()+m.slice(1)).toLowerCase()}`],
