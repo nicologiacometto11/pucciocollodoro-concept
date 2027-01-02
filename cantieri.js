@@ -3,7 +3,8 @@
      n = nome, c = città, d = una riga di descrizione (città e descrizione possono restare vuote)
      t = categoria: 'Ville', 'Residenziale' o 'Commerciale' ; il titolo compare nella pagina appena c'è un lavoro dentro
      foto = due o tre immagini: ['cantieri/nome-1.webp','Didascalia'] ; la didascalia può restare vuota ''
-   Se al posto del file c'è '' si vede un disegno tecnico, in attesa della foto. */
+   Se al posto del file c'è '' si vede un disegno tecnico, in attesa della foto.
+   Dopo una modifica aumenta il numero in in-corso.html (cantieri.js?v=2), se no chi è già passato vede l'elenco vecchio. */
 const CANTIERI=[
  {n:'Villa Sabri',c:'',t:'Ville',d:'',foto:[
   ['cantieri/sabri-1.webp','La facciata sulla strada'],
